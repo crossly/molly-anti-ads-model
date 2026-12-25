@@ -1,0 +1,600 @@
+{
+  "version": "7.0.0-distilled",
+  "gpu": {
+    "cuda_available": true,
+    "device": "Tesla T4",
+    "vram_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  },
+  "combined_mollybin_bytes": 867744,
+  "combined_mollybin_kb": 847.4,
+  "combined_mollybin_mb": 0.828,
+  "v4_baseline_bytes": 3668100,
+  "compression_ratio_vs_v4": 4.23,
+  "dom": {
+    "tier": "compact",
+    "arch": {
+      "name": "compact",
+      "attr_buckets": 8192,
+      "attr_dim": 20,
+      "text_buckets": 10240,
+      "text_dim": 20,
+      "num_hidden": 48,
+      "h1_dim": 96,
+      "h2_dim": 48,
+      "dropout": 0.2
+    },
+    "distill_seconds": 122.7,
+    "temperature": 0.7415,
+    "thresholds": {
+      "balanced": 0.55,
+      "safe": 0.67
+    },
+    "test_fp32": {
+      "roc_auc": 0.9874,
+      "pr_auc": 0.8642,
+      "at_balanced": {
+        "threshold": 0.55,
+        "precision": 0.7955,
+        "recall": 0.827,
+        "f1": 0.8109,
+        "fpr": 0.0122,
+        "tp": 564,
+        "fp": 145,
+        "tn": 11721,
+        "fn": 118
+      },
+      "at_safe": {
+        "threshold": 0.67,
+        "precision": 0.8508,
+        "recall": 0.7859,
+        "f1": 0.8171,
+        "fpr": 0.0079,
+        "tp": 536,
+        "fp": 94,
+        "tn": 11772,
+        "fn": 146
+      }
+    },
+    "test_int8_mollybin": {
+      "roc_auc": 0.9874,
+      "pr_auc": 0.8642,
+      "max_prob_drift_vs_fp32": 0.00301,
+      "at_balanced": {
+        "threshold": 0.55,
+        "precision": 0.7955,
+        "recall": 0.827,
+        "f1": 0.8109,
+        "fpr": 0.0122,
+        "tp": 564,
+        "fp": 145,
+        "tn": 11721,
+        "fn": 118
+      },
+      "at_safe": {
+        "threshold": 0.67,
+        "precision": 0.8508,
+        "recall": 0.7859,
+        "f1": 0.8171,
+        "fpr": 0.0079,
+        "tp": 536,
+        "fp": 94,
+        "tn": 11772,
+        "fn": 146
+      }
+    },
+    "obfuscated_zero_rule_stress_test": {
+      "roc_auc": 0.9839,
+      "pr_auc": 0.8252,
+      "at_balanced": {
+        "threshold": 0.55,
+        "precision": 0.5364,
+        "recall": 0.8959,
+        "f1": 0.6711,
+        "fpr": 0.0445,
+        "tp": 611,
+        "fp": 528,
+        "tn": 11338,
+        "fn": 71
+      }
+    },
+    "artifact": {
+      "path": "out_models/molly-dom-v1.mollybin",
+      "bytes": 510228,
+      "kb": 498.3,
+      "mb": 0.487
+    },
+    "selected_tier": "compact",
+    "teacher_ensemble": {
+      "roc_auc": 0.9893,
+      "pr_auc": 0.8587
+    },
+    "all_candidates": {
+      "tiny": {
+        "tier": "tiny",
+        "arch": {
+          "name": "tiny",
+          "attr_buckets": 4096,
+          "attr_dim": 16,
+          "text_buckets": 6144,
+          "text_dim": 16,
+          "num_hidden": 48,
+          "h1_dim": 80,
+          "h2_dim": 48,
+          "dropout": 0.18
+        },
+        "distill_seconds": 120.7,
+        "temperature": 0.7641,
+        "thresholds": {
+          "balanced": 0.55,
+          "safe": 0.67
+        },
+        "test_fp32": {
+          "roc_auc": 0.9877,
+          "pr_auc": 0.8479,
+          "at_balanced": {
+            "threshold": 0.55,
+            "precision": 0.7299,
+            "recall": 0.8123,
+            "f1": 0.7689,
+            "fpr": 0.0173,
+            "tp": 554,
+            "fp": 205,
+            "tn": 11661,
+            "fn": 128
+          },
+          "at_safe": {
+            "threshold": 0.67,
+            "precision": 0.7741,
+            "recall": 0.7639,
+            "f1": 0.769,
+            "fpr": 0.0128,
+            "tp": 521,
+            "fp": 152,
+            "tn": 11714,
+            "fn": 161
+          }
+        },
+        "test_int8_mollybin": {
+          "roc_auc": 0.9877,
+          "pr_auc": 0.8479,
+          "max_prob_drift_vs_fp32": 0.00486,
+          "at_balanced": {
+            "threshold": 0.55,
+            "precision": 0.7299,
+            "recall": 0.8123,
+            "f1": 0.7689,
+            "fpr": 0.0173,
+            "tp": 554,
+            "fp": 205,
+            "tn": 11661,
+            "fn": 128
+          },
+          "at_safe": {
+            "threshold": 0.67,
+            "precision": 0.773,
+            "recall": 0.7639,
+            "f1": 0.7684,
+            "fpr": 0.0129,
+            "tp": 521,
+            "fp": 153,
+            "tn": 11713,
+            "fn": 161
+          }
+        },
+        "obfuscated_zero_rule_stress_test": {
+          "roc_auc": 0.9855,
+          "pr_auc": 0.8179,
+          "at_balanced": {
+            "threshold": 0.55,
+            "precision": 0.5849,
+            "recall": 0.9091,
+            "f1": 0.7118,
+            "fpr": 0.0371,
+            "tp": 620,
+            "fp": 440,
+            "tn": 11426,
+            "fn": 62
+          }
+        },
+        "artifact": {
+          "path": "out_models/molly-dom-v1-tiny.mollybin",
+          "bytes": 261196,
+          "kb": 255.1,
+          "mb": 0.249
+        }
+      },
+      "compact": {
+        "tier": "compact",
+        "arch": {
+          "name": "compact",
+          "attr_buckets": 8192,
+          "attr_dim": 20,
+          "text_buckets": 10240,
+          "text_dim": 20,
+          "num_hidden": 48,
+          "h1_dim": 96,
+          "h2_dim": 48,
+          "dropout": 0.2
+        },
+        "distill_seconds": 122.7,
+        "temperature": 0.7415,
+        "thresholds": {
+          "balanced": 0.55,
+          "safe": 0.67
+        },
+        "test_fp32": {
+          "roc_auc": 0.9874,
+          "pr_auc": 0.8642,
+          "at_balanced": {
+            "threshold": 0.55,
+            "precision": 0.7955,
+            "recall": 0.827,
+            "f1": 0.8109,
+            "fpr": 0.0122,
+            "tp": 564,
+            "fp": 145,
+            "tn": 11721,
+            "fn": 118
+          },
+          "at_safe": {
+            "threshold": 0.67,
+            "precision": 0.8508,
+            "recall": 0.7859,
+            "f1": 0.8171,
+            "fpr": 0.0079,
+            "tp": 536,
+            "fp": 94,
+            "tn": 11772,
+            "fn": 146
+          }
+        },
+        "test_int8_mollybin": {
+          "roc_auc": 0.9874,
+          "pr_auc": 0.8642,
+          "max_prob_drift_vs_fp32": 0.00301,
+          "at_balanced": {
+            "threshold": 0.55,
+            "precision": 0.7955,
+            "recall": 0.827,
+            "f1": 0.8109,
+            "fpr": 0.0122,
+            "tp": 564,
+            "fp": 145,
+            "tn": 11721,
+            "fn": 118
+          },
+          "at_safe": {
+            "threshold": 0.67,
+            "precision": 0.8508,
+            "recall": 0.7859,
+            "f1": 0.8171,
+            "fpr": 0.0079,
+            "tp": 536,
+            "fp": 94,
+            "tn": 11772,
+            "fn": 146
+          }
+        },
+        "obfuscated_zero_rule_stress_test": {
+          "roc_auc": 0.9839,
+          "pr_auc": 0.8252,
+          "at_balanced": {
+            "threshold": 0.55,
+            "precision": 0.5364,
+            "recall": 0.8959,
+            "f1": 0.6711,
+            "fpr": 0.0445,
+            "tp": 611,
+            "fp": 528,
+            "tn": 11338,
+            "fn": 71
+          }
+        },
+        "artifact": {
+          "path": "out_models/molly-dom-v1-compact.mollybin",
+          "bytes": 510228,
+          "kb": 498.3,
+          "mb": 0.487
+        }
+      }
+    },
+    "samples": {
+      "train": 80002,
+      "val": 11867,
+      "test": 12548
+    },
+    "total_seconds": 455.8,
+    "onnx_exported": true
+  },
+  "net": {
+    "tier": "compact",
+    "arch": {
+      "name": "compact",
+      "url_buckets": 12288,
+      "url_dim": 20,
+      "num_hidden": 48,
+      "h1_dim": 96,
+      "h2_dim": 48,
+      "dropout": 0.2
+    },
+    "distill_seconds": 99.4,
+    "temperature": 1.0258,
+    "thresholds": {
+      "balanced": 0.54,
+      "safe": 0.83
+    },
+    "test_fp32": {
+      "roc_auc": 0.9375,
+      "pr_auc": 0.6888,
+      "at_balanced": {
+        "threshold": 0.54,
+        "precision": 0.5621,
+        "recall": 0.6207,
+        "f1": 0.59,
+        "fpr": 0.0421,
+        "tp": 846,
+        "fp": 659,
+        "tn": 14990,
+        "fn": 517
+      },
+      "at_safe": {
+        "threshold": 0.83,
+        "precision": 0.6899,
+        "recall": 0.5092,
+        "f1": 0.5859,
+        "fpr": 0.0199,
+        "tp": 694,
+        "fp": 312,
+        "tn": 15337,
+        "fn": 669
+      }
+    },
+    "test_int8_mollybin": {
+      "roc_auc": 0.9375,
+      "pr_auc": 0.6889,
+      "max_prob_drift_vs_fp32": 0.00307,
+      "at_balanced": {
+        "threshold": 0.54,
+        "precision": 0.5621,
+        "recall": 0.6207,
+        "f1": 0.59,
+        "fpr": 0.0421,
+        "tp": 846,
+        "fp": 659,
+        "tn": 14990,
+        "fn": 517
+      },
+      "at_safe": {
+        "threshold": 0.83,
+        "precision": 0.6896,
+        "recall": 0.5084,
+        "f1": 0.5853,
+        "fpr": 0.0199,
+        "tp": 693,
+        "fp": 312,
+        "tn": 15337,
+        "fn": 670
+      }
+    },
+    "domain_masked_cname_stress_test": {
+      "roc_auc": 0.9412,
+      "pr_auc": 0.7021,
+      "at_balanced": {
+        "threshold": 0.54,
+        "precision": 0.5466,
+        "recall": 0.7579,
+        "f1": 0.6351,
+        "fpr": 0.0548,
+        "tp": 1033,
+        "fp": 857,
+        "tn": 14792,
+        "fn": 330
+      }
+    },
+    "artifact": {
+      "path": "out_models/molly-net-v1.mollybin",
+      "bytes": 357516,
+      "kb": 349.1,
+      "mb": 0.341
+    },
+    "selected_tier": "compact",
+    "teacher_ensemble": {
+      "roc_auc": 0.944,
+      "pr_auc": 0.7265
+    },
+    "all_candidates": {
+      "tiny": {
+        "tier": "tiny",
+        "arch": {
+          "name": "tiny",
+          "url_buckets": 8192,
+          "url_dim": 16,
+          "num_hidden": 48,
+          "h1_dim": 80,
+          "h2_dim": 48,
+          "dropout": 0.18
+        },
+        "distill_seconds": 97.5,
+        "temperature": 1.0276,
+        "thresholds": {
+          "balanced": 0.61,
+          "safe": 0.9
+        },
+        "test_fp32": {
+          "roc_auc": 0.9369,
+          "pr_auc": 0.6527,
+          "at_balanced": {
+            "threshold": 0.61,
+            "precision": 0.5024,
+            "recall": 0.6985,
+            "f1": 0.5844,
+            "fpr": 0.0603,
+            "tp": 952,
+            "fp": 943,
+            "tn": 14706,
+            "fn": 411
+          },
+          "at_safe": {
+            "threshold": 0.9,
+            "precision": 0.5816,
+            "recall": 0.5437,
+            "f1": 0.562,
+            "fpr": 0.0341,
+            "tp": 741,
+            "fp": 533,
+            "tn": 15116,
+            "fn": 622
+          }
+        },
+        "test_int8_mollybin": {
+          "roc_auc": 0.9369,
+          "pr_auc": 0.6527,
+          "max_prob_drift_vs_fp32": 0.00407,
+          "at_balanced": {
+            "threshold": 0.61,
+            "precision": 0.5024,
+            "recall": 0.6985,
+            "f1": 0.5844,
+            "fpr": 0.0603,
+            "tp": 952,
+            "fp": 943,
+            "tn": 14706,
+            "fn": 411
+          },
+          "at_safe": {
+            "threshold": 0.9,
+            "precision": 0.5816,
+            "recall": 0.5437,
+            "f1": 0.562,
+            "fpr": 0.0341,
+            "tp": 741,
+            "fp": 533,
+            "tn": 15116,
+            "fn": 622
+          }
+        },
+        "domain_masked_cname_stress_test": {
+          "roc_auc": 0.9372,
+          "pr_auc": 0.6329,
+          "at_balanced": {
+            "threshold": 0.61,
+            "precision": 0.4348,
+            "recall": 0.8709,
+            "f1": 0.58,
+            "fpr": 0.0986,
+            "tp": 1187,
+            "fp": 1543,
+            "tn": 14106,
+            "fn": 176
+          }
+        },
+        "artifact": {
+          "path": "out_models/molly-net-v1-tiny.mollybin",
+          "bytes": 214980,
+          "kb": 209.9,
+          "mb": 0.205
+        }
+      },
+      "compact": {
+        "tier": "compact",
+        "arch": {
+          "name": "compact",
+          "url_buckets": 12288,
+          "url_dim": 20,
+          "num_hidden": 48,
+          "h1_dim": 96,
+          "h2_dim": 48,
+          "dropout": 0.2
+        },
+        "distill_seconds": 99.4,
+        "temperature": 1.0258,
+        "thresholds": {
+          "balanced": 0.54,
+          "safe": 0.83
+        },
+        "test_fp32": {
+          "roc_auc": 0.9375,
+          "pr_auc": 0.6888,
+          "at_balanced": {
+            "threshold": 0.54,
+            "precision": 0.5621,
+            "recall": 0.6207,
+            "f1": 0.59,
+            "fpr": 0.0421,
+            "tp": 846,
+            "fp": 659,
+            "tn": 14990,
+            "fn": 517
+          },
+          "at_safe": {
+            "threshold": 0.83,
+            "precision": 0.6899,
+            "recall": 0.5092,
+            "f1": 0.5859,
+            "fpr": 0.0199,
+            "tp": 694,
+            "fp": 312,
+            "tn": 15337,
+            "fn": 669
+          }
+        },
+        "test_int8_mollybin": {
+          "roc_auc": 0.9375,
+          "pr_auc": 0.6889,
+          "max_prob_drift_vs_fp32": 0.00307,
+          "at_balanced": {
+            "threshold": 0.54,
+            "precision": 0.5621,
+            "recall": 0.6207,
+            "f1": 0.59,
+            "fpr": 0.0421,
+            "tp": 846,
+            "fp": 659,
+            "tn": 14990,
+            "fn": 517
+          },
+          "at_safe": {
+            "threshold": 0.83,
+            "precision": 0.6896,
+            "recall": 0.5084,
+            "f1": 0.5853,
+            "fpr": 0.0199,
+            "tp": 693,
+            "fp": 312,
+            "tn": 15337,
+            "fn": 670
+          }
+        },
+        "domain_masked_cname_stress_test": {
+          "roc_auc": 0.9412,
+          "pr_auc": 0.7021,
+          "at_balanced": {
+            "threshold": 0.54,
+            "precision": 0.5466,
+            "recall": 0.7579,
+            "f1": 0.6351,
+            "fpr": 0.0548,
+            "tp": 1033,
+            "fp": 857,
+            "tn": 14792,
+            "fn": 330
+          }
+        },
+        "artifact": {
+          "path": "out_models/molly-net-v1-compact.mollybin",
+          "bytes": 357516,
+          "kb": 349.1,
+          "mb": 0.341
+        }
+      }
+    },
+    "samples": {
+      "train": 101211,
+      "val": 18997,
+      "test": 17012
+    },
+    "total_seconds": 385.0,
+    "onnx_exported": true
+  }
+}

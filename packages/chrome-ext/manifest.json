@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Molly AI Anti-Ads Shield",
+  "version": "1.0.0",
+  "description": "Compact on-device AI ad detector (DOM + Network) that catches ads missed by EasyList/uBlock rules.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "webRequest",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Molly AI Anti-Ads Shield",
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["models/molly-dom-v1.mollybin"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

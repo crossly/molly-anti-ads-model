@@ -1,0 +1,7148 @@
+{
+  "generatedAt": "2026-12-25T08:04:52.929Z",
+  "total": 1020,
+  "cnCount": 332,
+  "globalCount": 688,
+  "sites": [
+    {
+      "url": "https://cn.bing.com/",
+      "host": "cn.bing.com",
+      "etld": "bing.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://manhuabika.com/",
+      "host": "manhuabika.com",
+      "etld": "manhuabika.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://airlinegeeks.com/",
+      "host": "airlinegeeks.com",
+      "etld": "airlinegeeks.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://antdv.com/",
+      "host": "antdv.com",
+      "etld": "antdv.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://huarenjie.net/",
+      "host": "huarenjie.net",
+      "etld": "huarenjie.net",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://filext.com/",
+      "host": "filext.com",
+      "etld": "filext.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.webkaka.com/",
+      "host": "www.webkaka.com",
+      "etld": "webkaka.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://r3sub.com/",
+      "host": "r3sub.com",
+      "etld": "r3sub.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.askmen.com/",
+      "host": "www.askmen.com",
+      "etld": "askmen.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://iduba.com/",
+      "host": "iduba.com",
+      "etld": "iduba.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://m.hao123.com/",
+      "host": "m.hao123.com",
+      "etld": "hao123.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "http://www.oh100.com/",
+      "host": "www.oh100.com",
+      "etld": "oh100.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://chinacsbs.com/",
+      "host": "chinacsbs.com",
+      "etld": "chinacsbs.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://lifehacker.com/",
+      "host": "lifehacker.com",
+      "etld": "lifehacker.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://vgtimes.com/",
+      "host": "vgtimes.com",
+      "etld": "vgtimes.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://hvg.hu/",
+      "host": "hvg.hu",
+      "etld": "hvg.hu",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://apps.jeurissen.co/",
+      "host": "apps.jeurissen.co",
+      "etld": "jeurissen.co",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.digit.in/",
+      "host": "www.digit.in",
+      "etld": "digit.in",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.bloggingtheboys.com/",
+      "host": "www.bloggingtheboys.com",
+      "etld": "bloggingtheboys.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "http://hermo-zeb.com/zokvisitor/980f6bb7-0039-11f2-89e9-12ffc2120d1b/72092e88-2c53-401c-b988-51ef43ce1034?campaignid=981b2b81-0039-11f2-89e9-12ffc2120d1b",
+      "host": "hermo-zeb.com",
+      "etld": "hermo-zeb.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://dltk-holidays.com/",
+      "host": "dltk-holidays.com",
+      "etld": "dltk-holidays.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.israelnationalnews.com/",
+      "host": "www.israelnationalnews.com",
+      "etld": "israelnationalnews.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.youtube.com/?app=desktop",
+      "host": "www.youtube.com",
+      "etld": "youtube.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.storyboard18.com/",
+      "host": "www.storyboard18.com",
+      "etld": "storyboard18.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.wjx.cn/",
+      "host": "www.wjx.cn",
+      "etld": "wjx.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.chemicalbook.com/",
+      "host": "www.chemicalbook.com",
+      "etld": "chemicalbook.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.huffingtonpost.co.uk/",
+      "host": "www.huffingtonpost.co.uk",
+      "etld": "huffingtonpost.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.theburningplatform.com/",
+      "host": "www.theburningplatform.com",
+      "etld": "theburningplatform.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://artru.net/",
+      "host": "artru.net",
+      "etld": "artru.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://thesportsgrail.com/",
+      "host": "thesportsgrail.com",
+      "etld": "thesportsgrail.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://exiledonline.com/",
+      "host": "exiledonline.com",
+      "etld": "exiledonline.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.fordstnation.com/",
+      "host": "www.fordstnation.com",
+      "etld": "fordstnation.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.sdo.com/",
+      "host": "www.sdo.com",
+      "etld": "sdo.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.instagram.com/hiphopdx",
+      "host": "www.instagram.com",
+      "etld": "instagram.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.trovit.my/",
+      "host": "www.trovit.my",
+      "etld": "trovit.my",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://hollywoodunlocked.com/",
+      "host": "hollywoodunlocked.com",
+      "etld": "hollywoodunlocked.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.honglingjin.co.uk/",
+      "host": "www.honglingjin.co.uk",
+      "etld": "honglingjin.co.uk",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.fxykx.com/",
+      "host": "www.fxykx.com",
+      "etld": "fxykx.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.njdaily.cn/",
+      "host": "www.njdaily.cn",
+      "etld": "njdaily.cn",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://mamibuy.com.tw/",
+      "host": "mamibuy.com.tw",
+      "etld": "mamibuy.com.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.nationalrail.co.uk/",
+      "host": "www.nationalrail.co.uk",
+      "etld": "nationalrail.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://hitime5.com/",
+      "host": "hitime5.com",
+      "etld": "hitime5.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.phillyvoice.com/",
+      "host": "www.phillyvoice.com",
+      "etld": "phillyvoice.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://enorth.com.cn/",
+      "host": "enorth.com.cn",
+      "etld": "enorth.com.cn",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://you85.net/",
+      "host": "you85.net",
+      "etld": "you85.net",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.mvcat.com/",
+      "host": "www.mvcat.com",
+      "etld": "mvcat.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://preventionrd.com/",
+      "host": "preventionrd.com",
+      "etld": "preventionrd.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://robuxtousd.com/",
+      "host": "robuxtousd.com",
+      "etld": "robuxtousd.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.sportsmole.co.uk/",
+      "host": "www.sportsmole.co.uk",
+      "etld": "sportsmole.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.andhrajyothy.com/",
+      "host": "www.andhrajyothy.com",
+      "etld": "andhrajyothy.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.theworld.cn/",
+      "host": "www.theworld.cn",
+      "etld": "theworld.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://bbs.ntpcb.com/",
+      "host": "bbs.ntpcb.com",
+      "etld": "ntpcb.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://fikfok.net/",
+      "host": "fikfok.net",
+      "etld": "fikfok.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.24kplus.com/",
+      "host": "www.24kplus.com",
+      "etld": "24kplus.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.blockaway.net/",
+      "host": "www.blockaway.net",
+      "etld": "blockaway.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://physicsworld.com/",
+      "host": "physicsworld.com",
+      "etld": "physicsworld.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://huaren.live/",
+      "host": "huaren.live",
+      "etld": "huaren.live",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.yeshuyuan.com/",
+      "host": "www.yeshuyuan.com",
+      "etld": "yeshuyuan.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://hk.on.cc/hk/news/index.html",
+      "host": "hk.on.cc",
+      "etld": "on.cc",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.downza.cn/",
+      "host": "www.downza.cn",
+      "etld": "downza.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://thetimes.com.au/",
+      "host": "thetimes.com.au",
+      "etld": "thetimes.com.au",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://cwlasvegas.com/",
+      "host": "cwlasvegas.com",
+      "etld": "cwlasvegas.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.digitalspy.com/",
+      "host": "www.digitalspy.com",
+      "etld": "digitalspy.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://doubibackup.com/",
+      "host": "doubibackup.com",
+      "etld": "doubibackup.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.shinyshiny.tv/",
+      "host": "www.shinyshiny.tv",
+      "etld": "shinyshiny.tv",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://7review.com/",
+      "host": "7review.com",
+      "etld": "7review.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.belfastlive.co.uk/",
+      "host": "www.belfastlive.co.uk",
+      "etld": "belfastlive.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://chchzhan.com/forum.php",
+      "host": "chchzhan.com",
+      "etld": "chchzhan.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://archivebate.live/",
+      "host": "archivebate.live",
+      "etld": "archivebate.live",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://foxreno.com/",
+      "host": "foxreno.com",
+      "etld": "foxreno.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.guru99.com/",
+      "host": "www.guru99.com",
+      "etld": "guru99.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://wordtojpeg.com/",
+      "host": "wordtojpeg.com",
+      "etld": "wordtojpeg.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.moe48.com/",
+      "host": "www.moe48.com",
+      "etld": "moe48.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.fffdm.com/",
+      "host": "www.fffdm.com",
+      "etld": "fffdm.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://playarcady.com/",
+      "host": "playarcady.com",
+      "etld": "playarcady.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.meizhou.cn/",
+      "host": "www.meizhou.cn",
+      "etld": "meizhou.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.downkr.com/",
+      "host": "www.downkr.com",
+      "etld": "downkr.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://sanv.org/",
+      "host": "sanv.org",
+      "etld": "sanv.org",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.sina.com.tw/",
+      "host": "www.sina.com.tw",
+      "etld": "sina.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.soundonsound.com/",
+      "host": "www.soundonsound.com",
+      "etld": "soundonsound.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ww8.readbleachmanga.com/",
+      "host": "ww8.readbleachmanga.com",
+      "etld": "readbleachmanga.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.tmall.com/",
+      "host": "www.tmall.com",
+      "etld": "tmall.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.sidereel.com/",
+      "host": "www.sidereel.com",
+      "etld": "sidereel.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://playco-opgame.com/",
+      "host": "playco-opgame.com",
+      "etld": "playco-opgame.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.mgtv.com/",
+      "host": "www.mgtv.com",
+      "etld": "mgtv.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.mgtow.tv/",
+      "host": "www.mgtow.tv",
+      "etld": "mgtow.tv",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://boylove.cc/",
+      "host": "boylove.cc",
+      "etld": "boylove.cc",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.bingdou.com.cn/",
+      "host": "www.bingdou.com.cn",
+      "etld": "bingdou.com.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.wqad.com/",
+      "host": "www.wqad.com",
+      "etld": "wqad.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://modivo.lv/",
+      "host": "modivo.lv",
+      "etld": "modivo.lv",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ke.soccerway.com/",
+      "host": "ke.soccerway.com",
+      "etld": "soccerway.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://cbndata.com/",
+      "host": "cbndata.com",
+      "etld": "cbndata.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.nyctourism.com/",
+      "host": "www.nyctourism.com",
+      "etld": "nyctourism.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://bitcointalk.org/",
+      "host": "bitcointalk.org",
+      "etld": "bitcointalk.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.getsurrey.co.uk/",
+      "host": "www.getsurrey.co.uk",
+      "etld": "getsurrey.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://terracestandard.com/",
+      "host": "terracestandard.com",
+      "etld": "terracestandard.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://drochka.me/",
+      "host": "drochka.me",
+      "etld": "drochka.me",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.stingrayforums.com/",
+      "host": "www.stingrayforums.com",
+      "etld": "stingrayforums.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.austinbassfishing.com/",
+      "host": "www.austinbassfishing.com",
+      "etld": "austinbassfishing.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.chinatruck.org/",
+      "host": "www.chinatruck.org",
+      "etld": "chinatruck.org",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://appuals.com/",
+      "host": "appuals.com",
+      "etld": "appuals.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.fox29.com/",
+      "host": "www.fox29.com",
+      "etld": "fox29.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://orzice.com/",
+      "host": "orzice.com",
+      "etld": "orzice.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.up-4ever.net/",
+      "host": "www.up-4ever.net",
+      "etld": "up-4ever.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://boxthislap.org/",
+      "host": "boxthislap.org",
+      "etld": "boxthislap.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://homes.co.nz/",
+      "host": "homes.co.nz",
+      "etld": "co.nz",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://115.com/",
+      "host": "115.com",
+      "etld": "115.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.photopea.com/",
+      "host": "www.photopea.com",
+      "etld": "photopea.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.isharebest.com/",
+      "host": "www.isharebest.com",
+      "etld": "isharebest.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.hqew.com/",
+      "host": "www.hqew.com",
+      "etld": "hqew.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.le.com/",
+      "host": "www.le.com",
+      "etld": "le.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://telugupeople.com/",
+      "host": "telugupeople.com",
+      "etld": "telugupeople.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://thefederalist.com/",
+      "host": "thefederalist.com",
+      "etld": "thefederalist.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.bluewin.ch/de",
+      "host": "www.bluewin.ch",
+      "etld": "bluewin.ch",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ptthito.com/",
+      "host": "ptthito.com",
+      "etld": "ptthito.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://lesbigo.com/",
+      "host": "lesbigo.com",
+      "etld": "lesbigo.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.12306.cn/index/",
+      "host": "www.12306.cn",
+      "etld": "12306.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.bnext.com.tw/",
+      "host": "www.bnext.com.tw",
+      "etld": "bnext.com.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.junk-call.com/",
+      "host": "www.junk-call.com",
+      "etld": "junk-call.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.hockeypatrol.com/",
+      "host": "www.hockeypatrol.com",
+      "etld": "hockeypatrol.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://vivaldi.com/",
+      "host": "vivaldi.com",
+      "etld": "vivaldi.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://fastssh.com/",
+      "host": "fastssh.com",
+      "etld": "fastssh.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.irishnews.com/",
+      "host": "www.irishnews.com",
+      "etld": "irishnews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.jianshen114.com/",
+      "host": "www.jianshen114.com",
+      "etld": "jianshen114.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.goodfon.com/",
+      "host": "www.goodfon.com",
+      "etld": "goodfon.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://resultslandersearch.com/",
+      "host": "resultslandersearch.com",
+      "etld": "resultslandersearch.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.indiatimes.com/",
+      "host": "www.indiatimes.com",
+      "etld": "indiatimes.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.chinamedevice.cn/",
+      "host": "www.chinamedevice.cn",
+      "etld": "chinamedevice.cn",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://wiemy.to/",
+      "host": "wiemy.to",
+      "etld": "wiemy.to",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://tingroom.com/index.html",
+      "host": "tingroom.com",
+      "etld": "tingroom.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.housefeel.com.tw/",
+      "host": "www.housefeel.com.tw",
+      "etld": "housefeel.com.tw",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.9upk.com/",
+      "host": "www.9upk.com",
+      "etld": "9upk.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.esmmagazine.com/",
+      "host": "www.esmmagazine.com",
+      "etld": "esmmagazine.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://element-plus.org/",
+      "host": "element-plus.org",
+      "etld": "element-plus.org",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.wcjbb.com/",
+      "host": "www.wcjbb.com",
+      "etld": "wcjbb.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://hutool.cn/",
+      "host": "hutool.cn",
+      "etld": "hutool.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://dzienniknarodowy.pl/",
+      "host": "dzienniknarodowy.pl",
+      "etld": "dzienniknarodowy.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://1cloudfile.com/",
+      "host": "1cloudfile.com",
+      "etld": "1cloudfile.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.ratemyprofessors.com/",
+      "host": "www.ratemyprofessors.com",
+      "etld": "ratemyprofessors.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://alistgo.com/",
+      "host": "alistgo.com",
+      "etld": "alistgo.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://sasknow.com/",
+      "host": "sasknow.com",
+      "etld": "sasknow.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://forzaitalianfootball.com/",
+      "host": "forzaitalianfootball.com",
+      "etld": "forzaitalianfootball.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.conoscereilrischioclinico.it/",
+      "host": "www.conoscereilrischioclinico.it",
+      "etld": "conoscereilrischioclinico.it",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.pathfindertalk.com/",
+      "host": "www.pathfindertalk.com",
+      "etld": "pathfindertalk.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://vmlib.com/",
+      "host": "vmlib.com",
+      "etld": "vmlib.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cgdirector.com/",
+      "host": "www.cgdirector.com",
+      "etld": "cgdirector.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.gtainside.com/",
+      "host": "www.gtainside.com",
+      "etld": "gtainside.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.bella.tw/",
+      "host": "www.bella.tw",
+      "etld": "bella.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.ruian.com/",
+      "host": "www.ruian.com",
+      "etld": "ruian.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.y1118.com/",
+      "host": "www.y1118.com",
+      "etld": "y1118.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://qq3009qq.link/frontpage.html",
+      "host": "qq3009qq.link",
+      "etld": "qq3009qq.link",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://litecoin-faucet.com/",
+      "host": "litecoin-faucet.com",
+      "etld": "litecoin-faucet.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.yeeyi.com/",
+      "host": "www.yeeyi.com",
+      "etld": "yeeyi.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://cyol.com/",
+      "host": "cyol.com",
+      "etld": "cyol.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.twz.com/",
+      "host": "www.twz.com",
+      "etld": "twz.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.corvetteforums.com/forum/",
+      "host": "www.corvetteforums.com",
+      "etld": "corvetteforums.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.axios-http.cn/",
+      "host": "www.axios-http.cn",
+      "etld": "axios-http.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://ip.cn/",
+      "host": "ip.cn",
+      "etld": "ip.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.leggo.it/",
+      "host": "www.leggo.it",
+      "etld": "leggo.it",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://tbxt.com/",
+      "host": "tbxt.com",
+      "etld": "tbxt.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://seowebstat.com/",
+      "host": "seowebstat.com",
+      "etld": "seowebstat.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.nownews.com/",
+      "host": "www.nownews.com",
+      "etld": "nownews.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.atlasobscura.com/",
+      "host": "www.atlasobscura.com",
+      "etld": "atlasobscura.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://thedailysight.com/",
+      "host": "thedailysight.com",
+      "etld": "thedailysight.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://dave.sport/",
+      "host": "dave.sport",
+      "etld": "dave.sport",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://foxbaltimore.com/",
+      "host": "foxbaltimore.com",
+      "etld": "foxbaltimore.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://hindinut.com/",
+      "host": "hindinut.com",
+      "etld": "hindinut.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.puzzle-killer-sudoku.com/",
+      "host": "www.puzzle-killer-sudoku.com",
+      "etld": "puzzle-killer-sudoku.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.surreycomet.co.uk/",
+      "host": "www.surreycomet.co.uk",
+      "etld": "surreycomet.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.freedidi.com/",
+      "host": "www.freedidi.com",
+      "etld": "freedidi.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://gamezone.com/",
+      "host": "gamezone.com",
+      "etld": "gamezone.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://wxredian.com/",
+      "host": "wxredian.com",
+      "etld": "wxredian.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.financialexpress.com/",
+      "host": "www.financialexpress.com",
+      "etld": "financialexpress.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.healthdigest.com/",
+      "host": "www.healthdigest.com",
+      "etld": "healthdigest.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://youtube4kdownloader.com/",
+      "host": "youtube4kdownloader.com",
+      "etld": "youtube4kdownloader.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.allfordmustangs.com/",
+      "host": "www.allfordmustangs.com",
+      "etld": "allfordmustangs.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://citybuzz.pl/",
+      "host": "citybuzz.pl",
+      "etld": "citybuzz.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.austinchronicle.com/",
+      "host": "www.austinchronicle.com",
+      "etld": "austinchronicle.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://cryptobriefing.com/",
+      "host": "cryptobriefing.com",
+      "etld": "cryptobriefing.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.brighteyedbaker.com/",
+      "host": "www.brighteyedbaker.com",
+      "etld": "brighteyedbaker.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.yuntue.com/",
+      "host": "www.yuntue.com",
+      "etld": "yuntue.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://warecracks.com/",
+      "host": "warecracks.com",
+      "etld": "warecracks.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.eccn.com/",
+      "host": "www.eccn.com",
+      "etld": "eccn.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://lasvegasweekly.com/",
+      "host": "lasvegasweekly.com",
+      "etld": "lasvegasweekly.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://duowan.com/",
+      "host": "duowan.com",
+      "etld": "duowan.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.gpsuu.com/",
+      "host": "www.gpsuu.com",
+      "etld": "gpsuu.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.setlist.fm/",
+      "host": "www.setlist.fm",
+      "etld": "setlist.fm",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.cycleforums.com/",
+      "host": "www.cycleforums.com",
+      "etld": "cycleforums.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://decripto.org/",
+      "host": "decripto.org",
+      "etld": "decripto.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://brawlinsights.com/en",
+      "host": "brawlinsights.com",
+      "etld": "brawlinsights.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://imageupscaler.com/",
+      "host": "imageupscaler.com",
+      "etld": "imageupscaler.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.puzzle-thermometers.com/",
+      "host": "www.puzzle-thermometers.com",
+      "etld": "puzzle-thermometers.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.fordmuscleforums.com/",
+      "host": "www.fordmuscleforums.com",
+      "etld": "fordmuscleforums.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.faqforge.com/",
+      "host": "www.faqforge.com",
+      "etld": "faqforge.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://bezprawnik.pl/",
+      "host": "bezprawnik.pl",
+      "etld": "bezprawnik.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.nutritioninsight.com/",
+      "host": "www.nutritioninsight.com",
+      "etld": "nutritioninsight.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.qizuang.com/",
+      "host": "www.qizuang.com",
+      "etld": "qizuang.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://uploadgig.com/",
+      "host": "uploadgig.com",
+      "etld": "uploadgig.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://yoima2.hatenablog.com/",
+      "host": "yoima2.hatenablog.com",
+      "etld": "hatenablog.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.imobie.com/",
+      "host": "www.imobie.com",
+      "etld": "imobie.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://lanzou.com/",
+      "host": "lanzou.com",
+      "etld": "lanzou.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://talkingpointsmemo.com/",
+      "host": "talkingpointsmemo.com",
+      "etld": "talkingpointsmemo.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://net.hr/",
+      "host": "net.hr",
+      "etld": "net.hr",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.chortle.co.uk/",
+      "host": "www.chortle.co.uk",
+      "etld": "chortle.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://informatikamu.id/",
+      "host": "informatikamu.id",
+      "etld": "informatikamu.id",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://maritimeprofessional.com/",
+      "host": "maritimeprofessional.com",
+      "etld": "maritimeprofessional.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://unischolars.com/",
+      "host": "unischolars.com",
+      "etld": "unischolars.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://2dfan.com/",
+      "host": "2dfan.com",
+      "etld": "2dfan.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.uefa.com/",
+      "host": "www.uefa.com",
+      "etld": "uefa.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.haorooms.com/",
+      "host": "www.haorooms.com",
+      "etld": "haorooms.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://time.is/",
+      "host": "time.is",
+      "etld": "time.is",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.51ztzj.com/",
+      "host": "www.51ztzj.com",
+      "etld": "51ztzj.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://axutongxue.com/",
+      "host": "axutongxue.com",
+      "etld": "axutongxue.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.ibbs.pro/",
+      "host": "www.ibbs.pro",
+      "etld": "ibbs.pro",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.handgunsmag.com/",
+      "host": "www.handgunsmag.com",
+      "etld": "handgunsmag.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.2345.com/",
+      "host": "www.2345.com",
+      "etld": "2345.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.13wmaz.com/",
+      "host": "www.13wmaz.com",
+      "etld": "13wmaz.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.pigai.org/",
+      "host": "www.pigai.org",
+      "etld": "pigai.org",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.sciencenet.cn/",
+      "host": "www.sciencenet.cn",
+      "etld": "sciencenet.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://calculateaspectratio.com/",
+      "host": "calculateaspectratio.com",
+      "etld": "calculateaspectratio.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://salesforcegeek.in/",
+      "host": "salesforcegeek.in",
+      "etld": "salesforcegeek.in",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://operawire.com/",
+      "host": "operawire.com",
+      "etld": "operawire.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.echo-news.co.uk/",
+      "host": "www.echo-news.co.uk",
+      "etld": "echo-news.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://keanradio.com/",
+      "host": "keanradio.com",
+      "etld": "keanradio.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://monkeytype.com/",
+      "host": "monkeytype.com",
+      "etld": "monkeytype.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ddys.app/",
+      "host": "ddys.app",
+      "etld": "ddys.app",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.examinerlive.co.uk/",
+      "host": "www.examinerlive.co.uk",
+      "etld": "examinerlive.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.gotrip.hk/",
+      "host": "www.gotrip.hk",
+      "etld": "gotrip.hk",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.huffpost.com/",
+      "host": "www.huffpost.com",
+      "etld": "huffpost.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.mydigit.cn/",
+      "host": "www.mydigit.cn",
+      "etld": "mydigit.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://hao.360.com/",
+      "host": "hao.360.com",
+      "etld": "360.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.heise.de/",
+      "host": "www.heise.de",
+      "etld": "heise.de",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://jrj.com.cn/",
+      "host": "jrj.com.cn",
+      "etld": "jrj.com.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.pudelek.pl/",
+      "host": "www.pudelek.pl",
+      "etld": "pudelek.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.mtrend.cn/",
+      "host": "www.mtrend.cn",
+      "etld": "mtrend.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.regielive.ro/",
+      "host": "www.regielive.ro",
+      "etld": "regielive.ro",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.52fzwg.com/",
+      "host": "www.52fzwg.com",
+      "etld": "52fzwg.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://thefinancialexpress.com.bd/",
+      "host": "thefinancialexpress.com.bd",
+      "etld": "com.bd",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.lkong.com/",
+      "host": "www.lkong.com",
+      "etld": "lkong.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://romhustler.org/",
+      "host": "romhustler.org",
+      "etld": "romhustler.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.nightdreambabe.com/",
+      "host": "www.nightdreambabe.com",
+      "etld": "nightdreambabe.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.marieclaire.com/",
+      "host": "www.marieclaire.com",
+      "etld": "marieclaire.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.funnygames.gr/",
+      "host": "www.funnygames.gr",
+      "etld": "funnygames.gr",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://modelviewer.lol/",
+      "host": "modelviewer.lol",
+      "etld": "modelviewer.lol",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://csqaq.com/",
+      "host": "csqaq.com",
+      "etld": "csqaq.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://rychlost.cz/",
+      "host": "rychlost.cz",
+      "etld": "rychlost.cz",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.showtv.com.tw/",
+      "host": "www.showtv.com.tw",
+      "etld": "showtv.com.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.lanrentuku.com/",
+      "host": "www.lanrentuku.com",
+      "etld": "lanrentuku.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://rugbyonslaught.com/",
+      "host": "rugbyonslaught.com",
+      "etld": "rugbyonslaught.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://romsworlds.com/",
+      "host": "romsworlds.com",
+      "etld": "romsworlds.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.winandmac.com/",
+      "host": "www.winandmac.com",
+      "etld": "winandmac.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.screengeek.net/",
+      "host": "www.screengeek.net",
+      "etld": "screengeek.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://cannabishealthnews.co.uk/",
+      "host": "cannabishealthnews.co.uk",
+      "etld": "cannabishealthnews.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://pcworks.cn/",
+      "host": "pcworks.cn",
+      "etld": "pcworks.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://bamsmackpow.com/",
+      "host": "bamsmackpow.com",
+      "etld": "bamsmackpow.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.foxcincinnati.com/",
+      "host": "www.foxcincinnati.com",
+      "etld": "foxcincinnati.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://english.mathrubhumi.com/",
+      "host": "english.mathrubhumi.com",
+      "etld": "mathrubhumi.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ww6.readkingdom.com/",
+      "host": "ww6.readkingdom.com",
+      "etld": "readkingdom.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.parkers.co.uk/",
+      "host": "www.parkers.co.uk",
+      "etld": "parkers.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.fakemail.net/",
+      "host": "www.fakemail.net",
+      "etld": "fakemail.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.swoodoo.com/",
+      "host": "www.swoodoo.com",
+      "etld": "swoodoo.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.latintimes.com/",
+      "host": "www.latintimes.com",
+      "etld": "latintimes.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.ggcj.com/",
+      "host": "www.ggcj.com",
+      "etld": "ggcj.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://lcxw.cn/",
+      "host": "lcxw.cn",
+      "etld": "lcxw.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.pulse.ng/sports",
+      "host": "www.pulse.ng",
+      "etld": "pulse.ng",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://m.so.com/",
+      "host": "m.so.com",
+      "etld": "so.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://manga18fx.com/",
+      "host": "manga18fx.com",
+      "etld": "manga18fx.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://makepolo.com/",
+      "host": "makepolo.com",
+      "etld": "makepolo.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.xup.in/",
+      "host": "www.xup.in",
+      "etld": "xup.in",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://coinarbitragebot.com/",
+      "host": "coinarbitragebot.com",
+      "etld": "coinarbitragebot.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://1ydt.com/",
+      "host": "1ydt.com",
+      "etld": "1ydt.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cbg.cn/",
+      "host": "www.cbg.cn",
+      "etld": "cbg.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://chillinghistory.com/",
+      "host": "chillinghistory.com",
+      "etld": "chillinghistory.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ccoo.cn/",
+      "host": "www.ccoo.cn",
+      "etld": "ccoo.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.gametower.com.tw/index.aspx",
+      "host": "www.gametower.com.tw",
+      "etld": "gametower.com.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.abcya.com/",
+      "host": "www.abcya.com",
+      "etld": "abcya.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "http://www.ce.cn/",
+      "host": "www.ce.cn",
+      "etld": "ce.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.plowsite.com/",
+      "host": "www.plowsite.com",
+      "etld": "plowsite.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://3g.cn/",
+      "host": "3g.cn",
+      "etld": "3g.cn",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://thesportsrush.com/",
+      "host": "thesportsrush.com",
+      "etld": "thesportsrush.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.bmcx.com/",
+      "host": "www.bmcx.com",
+      "etld": "bmcx.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cricket365.com/",
+      "host": "www.cricket365.com",
+      "etld": "cricket365.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://linkvertise.com/",
+      "host": "linkvertise.com",
+      "etld": "linkvertise.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.nowinypolnocne.pl/",
+      "host": "www.nowinypolnocne.pl",
+      "etld": "nowinypolnocne.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ebb.io/",
+      "host": "ebb.io",
+      "etld": "ebb.io",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://wn789.com/",
+      "host": "wn789.com",
+      "etld": "wn789.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://faces4watch.com/",
+      "host": "faces4watch.com",
+      "etld": "faces4watch.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.kq7.com/",
+      "host": "www.kq7.com",
+      "etld": "kq7.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://fishermap.org/",
+      "host": "fishermap.org",
+      "etld": "fishermap.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://companiesmarketcap.com/",
+      "host": "companiesmarketcap.com",
+      "etld": "companiesmarketcap.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.thescore1260.com/",
+      "host": "www.thescore1260.com",
+      "etld": "thescore1260.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://123.chinaso.com/",
+      "host": "123.chinaso.com",
+      "etld": "chinaso.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://femdompicstgp.com/",
+      "host": "femdompicstgp.com",
+      "etld": "femdompicstgp.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.coolaler.com/",
+      "host": "www.coolaler.com",
+      "etld": "coolaler.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://readgaming.co/",
+      "host": "readgaming.co",
+      "etld": "readgaming.co",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.soopat.com/",
+      "host": "www.soopat.com",
+      "etld": "soopat.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.mg21.com/",
+      "host": "www.mg21.com",
+      "etld": "mg21.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://genory.dev/",
+      "host": "genory.dev",
+      "etld": "genory.dev",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.chinabidding.com.cn/",
+      "host": "www.chinabidding.com.cn",
+      "etld": "chinabidding.com.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://kxdao.net/",
+      "host": "kxdao.net",
+      "etld": "kxdao.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://html-online.com/",
+      "host": "html-online.com",
+      "etld": "html-online.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://neuna.net/",
+      "host": "neuna.net",
+      "etld": "neuna.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.gadgetreview.com/",
+      "host": "www.gadgetreview.com",
+      "etld": "gadgetreview.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://chaicp.com/",
+      "host": "chaicp.com",
+      "etld": "chaicp.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.swoole.com/",
+      "host": "www.swoole.com",
+      "etld": "swoole.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.out.com/",
+      "host": "www.out.com",
+      "etld": "out.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://northpennnow.com/",
+      "host": "northpennnow.com",
+      "etld": "northpennnow.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.tauronliga.pl/strona-glowna/nocookies/1.html",
+      "host": "www.tauronliga.pl",
+      "etld": "tauronliga.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://news.net/",
+      "host": "news.net",
+      "etld": "news.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.osradar.com/",
+      "host": "www.osradar.com",
+      "etld": "osradar.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.wusa9.com/",
+      "host": "www.wusa9.com",
+      "etld": "wusa9.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.hockey-reference.com/?&cf=1953",
+      "host": "www.hockey-reference.com",
+      "etld": "hockey-reference.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.techug.com/",
+      "host": "www.techug.com",
+      "etld": "techug.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.iheart.com/",
+      "host": "www.iheart.com",
+      "etld": "iheart.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://localgovernmentlawyer.co.uk/",
+      "host": "localgovernmentlawyer.co.uk",
+      "etld": "localgovernmentlawyer.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://adblockstrtape.link/",
+      "host": "adblockstrtape.link",
+      "etld": "adblockstrtape.link",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.gdmm.com/",
+      "host": "www.gdmm.com",
+      "etld": "gdmm.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.xunlei.com/",
+      "host": "www.xunlei.com",
+      "etld": "xunlei.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://soranews24.com/",
+      "host": "soranews24.com",
+      "etld": "soranews24.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.bio1000.com/",
+      "host": "www.bio1000.com",
+      "etld": "bio1000.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.koco.com/",
+      "host": "www.koco.com",
+      "etld": "koco.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ynet.co.il/home/0,7340,L-8,00.html",
+      "host": "www.ynet.co.il",
+      "etld": "co.il",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.medstudentz.com/",
+      "host": "www.medstudentz.com",
+      "etld": "medstudentz.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.upload-apk.com/en",
+      "host": "www.upload-apk.com",
+      "etld": "upload-apk.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ckpgtoday.ca/",
+      "host": "ckpgtoday.ca",
+      "etld": "ckpgtoday.ca",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://nanai.tw/",
+      "host": "nanai.tw",
+      "etld": "nanai.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://club.6parkbbs.com/",
+      "host": "club.6parkbbs.com",
+      "etld": "6parkbbs.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.newcger.com/",
+      "host": "www.newcger.com",
+      "etld": "newcger.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://radiome.gt/",
+      "host": "radiome.gt",
+      "etld": "radiome.gt",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://gamelevate.com/",
+      "host": "gamelevate.com",
+      "etld": "gamelevate.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://feelgoodknees.com/",
+      "host": "feelgoodknees.com",
+      "etld": "feelgoodknees.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.supercloudsms.com/",
+      "host": "www.supercloudsms.com",
+      "etld": "supercloudsms.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.douyu.com/",
+      "host": "www.douyu.com",
+      "etld": "douyu.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://iobroker.net/",
+      "host": "iobroker.net",
+      "etld": "iobroker.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.dahe.cn/",
+      "host": "www.dahe.cn",
+      "etld": "dahe.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://readcricket.com/",
+      "host": "readcricket.com",
+      "etld": "readcricket.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.flugblattangebote.at/",
+      "host": "www.flugblattangebote.at",
+      "etld": "flugblattangebote.at",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.cbr250.com/",
+      "host": "www.cbr250.com",
+      "etld": "cbr250.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.kongregate.com/en",
+      "host": "www.kongregate.com",
+      "etld": "kongregate.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.yimenapp.com/",
+      "host": "www.yimenapp.com",
+      "etld": "yimenapp.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://gunaz.az/",
+      "host": "gunaz.az",
+      "etld": "gunaz.az",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://chinapdf.com/",
+      "host": "chinapdf.com",
+      "etld": "chinapdf.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.techiecorner.com/",
+      "host": "www.techiecorner.com",
+      "etld": "techiecorner.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://rouman5.com/",
+      "host": "rouman5.com",
+      "etld": "rouman5.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://aha-music.com/",
+      "host": "aha-music.com",
+      "etld": "aha-music.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://bingfong.com/forum.php",
+      "host": "bingfong.com",
+      "etld": "bingfong.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://korinthostv.gr/",
+      "host": "korinthostv.gr",
+      "etld": "korinthostv.gr",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.myutils.me/",
+      "host": "www.myutils.me",
+      "etld": "myutils.me",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://dartmouthsports.com/",
+      "host": "dartmouthsports.com",
+      "etld": "dartmouthsports.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.duba.com/",
+      "host": "www.duba.com",
+      "etld": "duba.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.shipsnostalgia.com/",
+      "host": "www.shipsnostalgia.com",
+      "etld": "shipsnostalgia.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.wbal.com/",
+      "host": "www.wbal.com",
+      "etld": "wbal.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.chromecj.com/",
+      "host": "www.chromecj.com",
+      "etld": "chromecj.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://mixkit.co/",
+      "host": "mixkit.co",
+      "etld": "mixkit.co",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.healthgrades.com/",
+      "host": "www.healthgrades.com",
+      "etld": "healthgrades.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ruten.com.tw/",
+      "host": "www.ruten.com.tw",
+      "etld": "ruten.com.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.espnrichmond.com/",
+      "host": "www.espnrichmond.com",
+      "etld": "espnrichmond.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://fm-arena.com/",
+      "host": "fm-arena.com",
+      "etld": "fm-arena.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.daytondailynews.com/",
+      "host": "www.daytondailynews.com",
+      "etld": "daytondailynews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://foreignpolicy.com/",
+      "host": "foreignpolicy.com",
+      "etld": "foreignpolicy.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.ltn.com.tw/",
+      "host": "www.ltn.com.tw",
+      "etld": "ltn.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://cnool.net/",
+      "host": "cnool.net",
+      "etld": "cnool.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://wuxiaworld.site/",
+      "host": "wuxiaworld.site",
+      "etld": "wuxiaworld.site",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.yxdown.com/",
+      "host": "www.yxdown.com",
+      "etld": "yxdown.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.boce.com/",
+      "host": "www.boce.com",
+      "etld": "boce.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://ipchaxun.com/tb001.xyz/",
+      "host": "ipchaxun.com",
+      "etld": "ipchaxun.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.redocn.com/",
+      "host": "www.redocn.com",
+      "etld": "redocn.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.eol.cn/",
+      "host": "www.eol.cn",
+      "etld": "eol.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "http://www.playno1.com/forbid.htm",
+      "host": "www.playno1.com",
+      "etld": "playno1.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.3h3.com/",
+      "host": "www.3h3.com",
+      "etld": "3h3.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://thestonedsociety.com/",
+      "host": "thestonedsociety.com",
+      "etld": "thestonedsociety.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://denunciando.com/",
+      "host": "denunciando.com",
+      "etld": "denunciando.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://abcnews.com/",
+      "host": "abcnews.com",
+      "etld": "abcnews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "http://www.topboard.org/",
+      "host": "www.topboard.org",
+      "etld": "topboard.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://onetvasia.com/",
+      "host": "onetvasia.com",
+      "etld": "onetvasia.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.wharfedaleobserver.co.uk/",
+      "host": "www.wharfedaleobserver.co.uk",
+      "etld": "wharfedaleobserver.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://zp365.com/",
+      "host": "zp365.com",
+      "etld": "zp365.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://analyticsindiamag.com/",
+      "host": "analyticsindiamag.com",
+      "etld": "analyticsindiamag.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.middleeastmonitor.com/",
+      "host": "www.middleeastmonitor.com",
+      "etld": "middleeastmonitor.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.starfocus.news/",
+      "host": "www.starfocus.news",
+      "etld": "starfocus.news",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.jitashe.org/",
+      "host": "www.jitashe.org",
+      "etld": "jitashe.org",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://modivo.cz/",
+      "host": "modivo.cz",
+      "etld": "modivo.cz",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://datenna.com/",
+      "host": "datenna.com",
+      "etld": "datenna.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.tundratalk.net/",
+      "host": "www.tundratalk.net",
+      "etld": "tundratalk.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.hemitruckclub.com/",
+      "host": "www.hemitruckclub.com",
+      "etld": "hemitruckclub.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.forteturbo.org/",
+      "host": "www.forteturbo.org",
+      "etld": "forteturbo.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.postandcourier.com/",
+      "host": "www.postandcourier.com",
+      "etld": "postandcourier.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.gmw.cn/",
+      "host": "www.gmw.cn",
+      "etld": "gmw.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://thefreepress.ca/",
+      "host": "thefreepress.ca",
+      "etld": "thefreepress.ca",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.recorder.ca/",
+      "host": "www.recorder.ca",
+      "etld": "recorder.ca",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://17house.com/",
+      "host": "17house.com",
+      "etld": "17house.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://newtalk.tw/",
+      "host": "newtalk.tw",
+      "etld": "newtalk.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.hellozdrowie.pl/",
+      "host": "www.hellozdrowie.pl",
+      "etld": "hellozdrowie.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ijiandao.com/",
+      "host": "ijiandao.com",
+      "etld": "ijiandao.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://uwupad.me/",
+      "host": "uwupad.me",
+      "etld": "uwupad.me",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://caq98i.top/",
+      "host": "caq98i.top",
+      "etld": "caq98i.top",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://ntv.cx/matches/raptor",
+      "host": "ntv.cx",
+      "etld": "ntv.cx",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.baiten.cn/",
+      "host": "www.baiten.cn",
+      "etld": "baiten.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://huavod.cc/",
+      "host": "huavod.cc",
+      "etld": "huavod.cc",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://cnfol.com/",
+      "host": "cnfol.com",
+      "etld": "cnfol.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.benzworld.org/",
+      "host": "www.benzworld.org",
+      "etld": "benzworld.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.liverpool.com/",
+      "host": "www.liverpool.com",
+      "etld": "liverpool.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://search.bilibili.com/",
+      "host": "search.bilibili.com",
+      "etld": "bilibili.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.myk3.com/",
+      "host": "www.myk3.com",
+      "etld": "myk3.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.mekan0.com/",
+      "host": "www.mekan0.com",
+      "etld": "mekan0.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://cointiply.com/",
+      "host": "cointiply.com",
+      "etld": "cointiply.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.huntspost.co.uk/",
+      "host": "www.huntspost.co.uk",
+      "etld": "huntspost.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://searchfiles.de/",
+      "host": "searchfiles.de",
+      "etld": "searchfiles.de",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://tvcancelrenew.com/",
+      "host": "tvcancelrenew.com",
+      "etld": "tvcancelrenew.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.yxbao.com/",
+      "host": "www.yxbao.com",
+      "etld": "yxbao.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://federalnewsnetwork.com/",
+      "host": "federalnewsnetwork.com",
+      "etld": "federalnewsnetwork.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.guokr.com/",
+      "host": "www.guokr.com",
+      "etld": "guokr.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://getmodsapk.com/",
+      "host": "getmodsapk.com",
+      "etld": "getmodsapk.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.snopes.com/",
+      "host": "www.snopes.com",
+      "etld": "snopes.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://newrepublic.com/",
+      "host": "newrepublic.com",
+      "etld": "newrepublic.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.sogi.com.tw/",
+      "host": "www.sogi.com.tw",
+      "etld": "sogi.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "http://www.anhuinews.com/",
+      "host": "www.anhuinews.com",
+      "etld": "anhuinews.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.x-mol.com/",
+      "host": "www.x-mol.com",
+      "etld": "x-mol.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://cmyy.dblawqg.com/",
+      "host": "cmyy.dblawqg.com",
+      "etld": "dblawqg.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cnyw.net/",
+      "host": "www.cnyw.net",
+      "etld": "cnyw.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.fastadmin.net/",
+      "host": "www.fastadmin.net",
+      "etld": "fastadmin.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.mrds66.com/",
+      "host": "www.mrds66.com",
+      "etld": "mrds66.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cosmopolitan.com/",
+      "host": "www.cosmopolitan.com",
+      "etld": "cosmopolitan.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://pistonpowered.com/",
+      "host": "pistonpowered.com",
+      "etld": "pistonpowered.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.infinitiqx80.org/",
+      "host": "www.infinitiqx80.org",
+      "etld": "infinitiqx80.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "http://chat.qan.az/chat/",
+      "host": "chat.qan.az",
+      "etld": "qan.az",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://forgemods.de/",
+      "host": "forgemods.de",
+      "etld": "forgemods.de",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://cwtreasurevalley.com/",
+      "host": "cwtreasurevalley.com",
+      "etld": "cwtreasurevalley.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.amtonline.com.br/",
+      "host": "www.amtonline.com.br",
+      "etld": "amtonline.com.br",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://timecn.cn/",
+      "host": "timecn.cn",
+      "etld": "timecn.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://jisuxz.com/",
+      "host": "jisuxz.com",
+      "etld": "jisuxz.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://thehackernews.com/",
+      "host": "thehackernews.com",
+      "etld": "thehackernews.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://op.gg/",
+      "host": "op.gg",
+      "etld": "op.gg",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://showsnob.com/",
+      "host": "showsnob.com",
+      "etld": "showsnob.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://nanrenwo.net/",
+      "host": "nanrenwo.net",
+      "etld": "nanrenwo.net",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.livescore.com/en/",
+      "host": "www.livescore.com",
+      "etld": "livescore.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.yourweather.co.uk/",
+      "host": "www.yourweather.co.uk",
+      "etld": "yourweather.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://carsauce.com/",
+      "host": "carsauce.com",
+      "etld": "carsauce.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://enews.tw/",
+      "host": "enews.tw",
+      "etld": "enews.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.meituan.com/",
+      "host": "www.meituan.com",
+      "etld": "meituan.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.broadsheet.com.au/",
+      "host": "www.broadsheet.com.au",
+      "etld": "broadsheet.com.au",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://geotastic.net/",
+      "host": "geotastic.net",
+      "etld": "geotastic.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.creaders.net/",
+      "host": "www.creaders.net",
+      "etld": "creaders.net",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.puzzle-light-up.com/",
+      "host": "www.puzzle-light-up.com",
+      "etld": "puzzle-light-up.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.thespeedtriple.com/",
+      "host": "www.thespeedtriple.com",
+      "etld": "thespeedtriple.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.elecinfo.com/",
+      "host": "www.elecinfo.com",
+      "etld": "elecinfo.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.thenewx.org/",
+      "host": "www.thenewx.org",
+      "etld": "thenewx.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.19lou.com/",
+      "host": "www.19lou.com",
+      "etld": "19lou.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://krakowportal.pl/",
+      "host": "krakowportal.pl",
+      "etld": "krakowportal.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.farmersjournal.ie/",
+      "host": "www.farmersjournal.ie",
+      "etld": "farmersjournal.ie",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://gas.goodlife.tw/",
+      "host": "gas.goodlife.tw",
+      "etld": "goodlife.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://caribpress.com/",
+      "host": "caribpress.com",
+      "etld": "caribpress.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "http://www.cssmoban.com/",
+      "host": "www.cssmoban.com",
+      "etld": "cssmoban.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://ld246.com/",
+      "host": "ld246.com",
+      "etld": "ld246.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "http://www.95262.com/",
+      "host": "www.95262.com",
+      "etld": "95262.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://ww12.tokyoghoulre.com/",
+      "host": "ww12.tokyoghoulre.com",
+      "etld": "tokyoghoulre.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.bhg.com.au/",
+      "host": "www.bhg.com.au",
+      "etld": "bhg.com.au",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ww17.dyxs23.com/",
+      "host": "ww17.dyxs23.com",
+      "etld": "dyxs23.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.jiemian.com/",
+      "host": "www.jiemian.com",
+      "etld": "jiemian.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.chelmsfordcitynews.co.uk/",
+      "host": "www.chelmsfordcitynews.co.uk",
+      "etld": "chelmsfordcitynews.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.arageek.com/",
+      "host": "www.arageek.com",
+      "etld": "arageek.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://kursors.lv/",
+      "host": "kursors.lv",
+      "etld": "kursors.lv",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.a1-forum.co.uk/",
+      "host": "www.a1-forum.co.uk",
+      "etld": "a1-forum.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.cna.com.tw/",
+      "host": "www.cna.com.tw",
+      "etld": "cna.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://bitcomarket.net/",
+      "host": "bitcomarket.net",
+      "etld": "bitcomarket.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://kk665403.pixnet.net/blog",
+      "host": "kk665403.pixnet.net",
+      "etld": "pixnet.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.trovit.com.pe/",
+      "host": "www.trovit.com.pe",
+      "etld": "com.pe",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.techcentral.ie/",
+      "host": "www.techcentral.ie",
+      "etld": "techcentral.ie",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://codapedia.com/",
+      "host": "codapedia.com",
+      "etld": "codapedia.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://libvio.me/",
+      "host": "libvio.me",
+      "etld": "libvio.me",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://u7u9.com/",
+      "host": "u7u9.com",
+      "etld": "u7u9.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://rok.guide/",
+      "host": "rok.guide",
+      "etld": "rok.guide",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.hybase.com/",
+      "host": "www.hybase.com",
+      "etld": "hybase.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://spidersweb.pl/",
+      "host": "spidersweb.pl",
+      "etld": "spidersweb.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.v6performance.net/",
+      "host": "www.v6performance.net",
+      "etld": "v6performance.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://roadtovr.com/",
+      "host": "roadtovr.com",
+      "etld": "roadtovr.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.smh.com.au/",
+      "host": "www.smh.com.au",
+      "etld": "smh.com.au",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.chessgames.com/",
+      "host": "www.chessgames.com",
+      "etld": "chessgames.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://superlife.ca/",
+      "host": "superlife.ca",
+      "etld": "superlife.ca",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.fznews.com.cn/",
+      "host": "www.fznews.com.cn",
+      "etld": "fznews.com.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.google.com/",
+      "host": "www.google.com",
+      "etld": "google.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.qiuyi.cn/",
+      "host": "www.qiuyi.cn",
+      "etld": "qiuyi.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.okfirenze.com/",
+      "host": "www.okfirenze.com",
+      "etld": "okfirenze.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://amasian.tv/video",
+      "host": "amasian.tv",
+      "etld": "amasian.tv",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.cool18.com/",
+      "host": "www.cool18.com",
+      "etld": "cool18.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://js0573.com/",
+      "host": "js0573.com",
+      "etld": "js0573.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.bellinghamherald.com/",
+      "host": "www.bellinghamherald.com",
+      "etld": "bellinghamherald.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.1688.com/",
+      "host": "www.1688.com",
+      "etld": "1688.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://sogou.com/",
+      "host": "sogou.com",
+      "etld": "sogou.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.hibiquan.com/",
+      "host": "www.hibiquan.com",
+      "etld": "hibiquan.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://roundtable.io/",
+      "host": "roundtable.io",
+      "etld": "roundtable.io",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.joemygod.com/",
+      "host": "www.joemygod.com",
+      "etld": "joemygod.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://nj.focus.cn/",
+      "host": "nj.focus.cn",
+      "etld": "focus.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://metager.org/",
+      "host": "metager.org",
+      "etld": "metager.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://morrisons.com/",
+      "host": "morrisons.com",
+      "etld": "morrisons.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.businessweekly.com.tw/",
+      "host": "www.businessweekly.com.tw",
+      "etld": "businessweekly.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://islamchannel.tv/",
+      "host": "islamchannel.tv",
+      "etld": "islamchannel.tv",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://usersdrive.com/",
+      "host": "usersdrive.com",
+      "etld": "usersdrive.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://nyaa.land/",
+      "host": "nyaa.land",
+      "etld": "nyaa.land",
+      "region": "random_cn",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://povpoof.com/",
+      "host": "povpoof.com",
+      "etld": "povpoof.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://house.jschina.com.cn/",
+      "host": "house.jschina.com.cn",
+      "etld": "jschina.com.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://vilevideos.com/",
+      "host": "vilevideos.com",
+      "etld": "vilevideos.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.jianshu.com/",
+      "host": "www.jianshu.com",
+      "etld": "jianshu.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.investmentwatchblog.com/",
+      "host": "www.investmentwatchblog.com",
+      "etld": "investmentwatchblog.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://androidphone.fr/cgi-sys/suspendedpage.cgi",
+      "host": "androidphone.fr",
+      "etld": "androidphone.fr",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.iteye.com/",
+      "host": "www.iteye.com",
+      "etld": "iteye.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://dytt5.net/",
+      "host": "dytt5.net",
+      "etld": "dytt5.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.ixigua.com/",
+      "host": "www.ixigua.com",
+      "etld": "ixigua.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://mahoupao.com/",
+      "host": "mahoupao.com",
+      "etld": "mahoupao.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.read77.com/",
+      "host": "www.read77.com",
+      "etld": "read77.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.preface.ai/",
+      "host": "www.preface.ai",
+      "etld": "preface.ai",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.newzit.com/",
+      "host": "www.newzit.com",
+      "etld": "newzit.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.digitalfoundry.net/",
+      "host": "www.digitalfoundry.net",
+      "etld": "digitalfoundry.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://mpost.io/",
+      "host": "mpost.io",
+      "etld": "mpost.io",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://tiktits.com/",
+      "host": "tiktits.com",
+      "etld": "tiktits.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.jettajunkie.com/",
+      "host": "www.jettajunkie.com",
+      "etld": "jettajunkie.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.masok.cn/",
+      "host": "www.masok.cn",
+      "etld": "masok.cn",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.99.com.cn/",
+      "host": "www.99.com.cn",
+      "etld": "99.com.cn",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.xtratime.org/",
+      "host": "www.xtratime.org",
+      "etld": "xtratime.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://vdl.np-downloader.com/",
+      "host": "vdl.np-downloader.com",
+      "etld": "np-downloader.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://news.sbs.co.kr/",
+      "host": "news.sbs.co.kr",
+      "etld": "sbs.co.kr",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.weatherbug.com/",
+      "host": "www.weatherbug.com",
+      "etld": "weatherbug.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.noon.com/uae-en/",
+      "host": "www.noon.com",
+      "etld": "noon.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.catalogosofertas.cl/",
+      "host": "www.catalogosofertas.cl",
+      "etld": "catalogosofertas.cl",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://mangabz.com/",
+      "host": "mangabz.com",
+      "etld": "mangabz.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://jokerlu.com/",
+      "host": "jokerlu.com",
+      "etld": "jokerlu.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.who.com.au/",
+      "host": "www.who.com.au",
+      "etld": "who.com.au",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://zi.media/",
+      "host": "zi.media",
+      "etld": "zi.media",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.ultimatespecs.com/",
+      "host": "www.ultimatespecs.com",
+      "etld": "ultimatespecs.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://receivesms.co/",
+      "host": "receivesms.co",
+      "etld": "receivesms.co",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.phoenixtv.com/",
+      "host": "www.phoenixtv.com",
+      "etld": "phoenixtv.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://wkdq.com/",
+      "host": "wkdq.com",
+      "etld": "wkdq.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://mamul.am/",
+      "host": "mamul.am",
+      "etld": "mamul.am",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.androiddevtools.cn/",
+      "host": "www.androiddevtools.cn",
+      "etld": "androiddevtools.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://edmontonjournal.com/",
+      "host": "edmontonjournal.com",
+      "etld": "edmontonjournal.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://histock.tw/",
+      "host": "histock.tw",
+      "etld": "histock.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.videogamer.com/",
+      "host": "www.videogamer.com",
+      "etld": "videogamer.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://xc6b.com/",
+      "host": "xc6b.com",
+      "etld": "xc6b.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://forums.whathifi.com/.stile/challenge?rung=js&band=suspect&return=%2F&sig=f05da2ca2cfd27ea01e54c91e8bdaa01ee0bc8f5b3b843623e3934ba10a301ad&aud=forums.whathifi.com&aid=05f6f62b00bbb60f15f6ca604a50d707",
+      "host": "forums.whathifi.com",
+      "etld": "whathifi.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.theblaze.com/",
+      "host": "www.theblaze.com",
+      "etld": "theblaze.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.28hse.com/",
+      "host": "www.28hse.com",
+      "etld": "28hse.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://ww17.wizardsubs.com/",
+      "host": "ww17.wizardsubs.com",
+      "etld": "wizardsubs.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://xia1ge.com/",
+      "host": "xia1ge.com",
+      "etld": "xia1ge.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://freegftgp.com/",
+      "host": "freegftgp.com",
+      "etld": "freegftgp.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://abbynews.com/",
+      "host": "abbynews.com",
+      "etld": "abbynews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://noahreport.com/",
+      "host": "noahreport.com",
+      "etld": "noahreport.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.mercedsunstar.com/",
+      "host": "www.mercedsunstar.com",
+      "etld": "mercedsunstar.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://bitcoinarabic.com/",
+      "host": "bitcoinarabic.com",
+      "etld": "bitcoinarabic.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://sudugu.cc/",
+      "host": "sudugu.cc",
+      "etld": "sudugu.cc",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.freegames.com/",
+      "host": "www.freegames.com",
+      "etld": "freegames.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://tw.live/",
+      "host": "tw.live",
+      "etld": "tw.live",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.ask.com/",
+      "host": "www.ask.com",
+      "etld": "ask.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.esecurityplanet.com/",
+      "host": "www.esecurityplanet.com",
+      "etld": "esecurityplanet.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.enternity.gr/",
+      "host": "www.enternity.gr",
+      "etld": "enternity.gr",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://silisili.in/",
+      "host": "silisili.in",
+      "etld": "silisili.in",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.pzzc.net/portal.php",
+      "host": "www.pzzc.net",
+      "etld": "pzzc.net",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://ibf.tw/",
+      "host": "ibf.tw",
+      "etld": "ibf.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://keylol.com/",
+      "host": "keylol.com",
+      "etld": "keylol.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://iotwreport.com/",
+      "host": "iotwreport.com",
+      "etld": "iotwreport.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ebc.net.tw/",
+      "host": "ebc.net.tw",
+      "etld": "net.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.semafor.com/",
+      "host": "www.semafor.com",
+      "etld": "semafor.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.aof.tc/",
+      "host": "www.aof.tc",
+      "etld": "aof.tc",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://demaxiya.com/",
+      "host": "demaxiya.com",
+      "etld": "demaxiya.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.memuplay.com/",
+      "host": "www.memuplay.com",
+      "etld": "memuplay.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.trovit.com.co/",
+      "host": "www.trovit.com.co",
+      "etld": "com.co",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.51xiazai.cn/",
+      "host": "www.51xiazai.cn",
+      "etld": "51xiazai.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.autolist.com/",
+      "host": "www.autolist.com",
+      "etld": "autolist.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ymcinema.com/",
+      "host": "ymcinema.com",
+      "etld": "ymcinema.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://thetoyinsider.com/",
+      "host": "thetoyinsider.com",
+      "etld": "thetoyinsider.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://nnhanman.net/",
+      "host": "nnhanman.net",
+      "etld": "nnhanman.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://baozimh.org/",
+      "host": "baozimh.org",
+      "etld": "baozimh.org",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.lionsroar.com/",
+      "host": "www.lionsroar.com",
+      "etld": "lionsroar.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.thefastmode.com/",
+      "host": "www.thefastmode.com",
+      "etld": "thefastmode.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://toumpano.net/",
+      "host": "toumpano.net",
+      "etld": "toumpano.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.daijiworld.com/",
+      "host": "www.daijiworld.com",
+      "etld": "daijiworld.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://topkickass.org/",
+      "host": "topkickass.org",
+      "etld": "topkickass.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://hoofoot.net/",
+      "host": "hoofoot.net",
+      "etld": "hoofoot.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.clubtitan.org/",
+      "host": "www.clubtitan.org",
+      "etld": "clubtitan.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://sci-hub.org.cn/",
+      "host": "sci-hub.org.cn",
+      "etld": "sci-hub.org.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://life.tw/",
+      "host": "life.tw",
+      "etld": "life.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://freegames.org/",
+      "host": "freegames.org",
+      "etld": "freegames.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://lahoo.ca/",
+      "host": "lahoo.ca",
+      "etld": "lahoo.ca",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.redferret.net/",
+      "host": "www.redferret.net",
+      "etld": "redferret.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://twword.com/",
+      "host": "twword.com",
+      "etld": "twword.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.salisburyjournal.co.uk/",
+      "host": "www.salisburyjournal.co.uk",
+      "etld": "salisburyjournal.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ufacash.gg/",
+      "host": "ufacash.gg",
+      "etld": "ufacash.gg",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.ledger-enquirer.com/",
+      "host": "www.ledger-enquirer.com",
+      "etld": "ledger-enquirer.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ecoticias.com/",
+      "host": "www.ecoticias.com",
+      "etld": "ecoticias.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://clarksonathletics.com/",
+      "host": "clarksonathletics.com",
+      "etld": "clarksonathletics.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://sararun.net/",
+      "host": "sararun.net",
+      "etld": "sararun.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.gezila.com/",
+      "host": "www.gezila.com",
+      "etld": "gezila.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.164580.com/",
+      "host": "www.164580.com",
+      "etld": "164580.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://bbs.tropica.cn/",
+      "host": "bbs.tropica.cn",
+      "etld": "tropica.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.mjakmalopolska.pl/",
+      "host": "www.mjakmalopolska.pl",
+      "etld": "mjakmalopolska.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.dorsetecho.co.uk/",
+      "host": "www.dorsetecho.co.uk",
+      "etld": "dorsetecho.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://proprivacy.com/",
+      "host": "proprivacy.com",
+      "etld": "proprivacy.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.wwltv.com/",
+      "host": "www.wwltv.com",
+      "etld": "wwltv.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://babylonbee.com/",
+      "host": "babylonbee.com",
+      "etld": "babylonbee.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://howwe.biz/",
+      "host": "howwe.biz",
+      "etld": "howwe.biz",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.maseratilife.com/",
+      "host": "www.maseratilife.com",
+      "etld": "maseratilife.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://wierdjapan.com/",
+      "host": "wierdjapan.com",
+      "etld": "wierdjapan.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ahmedmode.com/",
+      "host": "ahmedmode.com",
+      "etld": "ahmedmode.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://archivebate.com/",
+      "host": "archivebate.com",
+      "etld": "archivebate.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.techbook-magazine.com/",
+      "host": "www.techbook-magazine.com",
+      "etld": "techbook-magazine.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://mm-cg.com/",
+      "host": "mm-cg.com",
+      "etld": "mm-cg.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://stadiumtalk.com/",
+      "host": "stadiumtalk.com",
+      "etld": "stadiumtalk.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.home-barista.com/",
+      "host": "www.home-barista.com",
+      "etld": "home-barista.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://114la.com/",
+      "host": "114la.com",
+      "etld": "114la.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.belgie.fm/",
+      "host": "www.belgie.fm",
+      "etld": "belgie.fm",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.keybr.com/",
+      "host": "www.keybr.com",
+      "etld": "keybr.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.cinemablend.com/",
+      "host": "www.cinemablend.com",
+      "etld": "cinemablend.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://heho.com.tw/",
+      "host": "heho.com.tw",
+      "etld": "heho.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://ez3c.tw/",
+      "host": "ez3c.tw",
+      "etld": "ez3c.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.qwant.com/",
+      "host": "www.qwant.com",
+      "etld": "qwant.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.irp.uz/",
+      "host": "www.irp.uz",
+      "etld": "irp.uz",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://forum.rclone.org/",
+      "host": "forum.rclone.org",
+      "etld": "rclone.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://xx.knit.bid/",
+      "host": "xx.knit.bid",
+      "etld": "knit.bid",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://xbooru.com/",
+      "host": "xbooru.com",
+      "etld": "xbooru.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://2cycomic.com/",
+      "host": "2cycomic.com",
+      "etld": "2cycomic.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.puzzle-skyscrapers.com/",
+      "host": "www.puzzle-skyscrapers.com",
+      "etld": "puzzle-skyscrapers.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.whitescreen.online/",
+      "host": "www.whitescreen.online",
+      "etld": "whitescreen.online",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.bersapistolforum.com/",
+      "host": "www.bersapistolforum.com",
+      "etld": "bersapistolforum.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.kuai8.com/",
+      "host": "www.kuai8.com",
+      "etld": "kuai8.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.thescottishfarmer.co.uk/",
+      "host": "www.thescottishfarmer.co.uk",
+      "etld": "thescottishfarmer.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.vwt4forum.co.uk/",
+      "host": "www.vwt4forum.co.uk",
+      "etld": "vwt4forum.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.storm.mg/",
+      "host": "www.storm.mg",
+      "etld": "storm.mg",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cspdailynews.com/",
+      "host": "www.cspdailynews.com",
+      "etld": "cspdailynews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.disneydining.com/",
+      "host": "www.disneydining.com",
+      "etld": "disneydining.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://xoilac-xembongda.vip/",
+      "host": "xoilac-xembongda.vip",
+      "etld": "xoilac-xembongda.vip",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.knowmore.cc/",
+      "host": "www.knowmore.cc",
+      "etld": "knowmore.cc",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://dnslytics.com/",
+      "host": "dnslytics.com",
+      "etld": "dnslytics.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.hodinkee.com/",
+      "host": "www.hodinkee.com",
+      "etld": "hodinkee.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://5278.cc/",
+      "host": "5278.cc",
+      "etld": "5278.cc",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.123.com.cn/",
+      "host": "www.123.com.cn",
+      "etld": "123.com.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.my0511.com/",
+      "host": "www.my0511.com",
+      "etld": "my0511.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.toutiao.com/",
+      "host": "www.toutiao.com",
+      "etld": "toutiao.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.music-news.com/",
+      "host": "www.music-news.com",
+      "etld": "music-news.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://pograne.eu/",
+      "host": "pograne.eu",
+      "etld": "pograne.eu",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.21ic.com/",
+      "host": "www.21ic.com",
+      "etld": "21ic.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.saturnoutlookforum.net/",
+      "host": "www.saturnoutlookforum.net",
+      "etld": "saturnoutlookforum.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.moneyweekly.com.tw/",
+      "host": "www.moneyweekly.com.tw",
+      "etld": "moneyweekly.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://codepub.com/",
+      "host": "codepub.com",
+      "etld": "codepub.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.catalogosofertas.com.br/",
+      "host": "www.catalogosofertas.com.br",
+      "etld": "catalogosofertas.com.br",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://allaboutfpl.com/",
+      "host": "allaboutfpl.com",
+      "etld": "allaboutfpl.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ktm2day.com/",
+      "host": "www.ktm2day.com",
+      "etld": "ktm2day.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://sunnylife.tw/",
+      "host": "sunnylife.tw",
+      "etld": "sunnylife.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://easou.com/",
+      "host": "easou.com",
+      "etld": "easou.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.pcsoft.com.cn/",
+      "host": "www.pcsoft.com.cn",
+      "etld": "pcsoft.com.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://mashable.com/",
+      "host": "mashable.com",
+      "etld": "mashable.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.cp24.com/",
+      "host": "www.cp24.com",
+      "etld": "cp24.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://readceltic.com/",
+      "host": "readceltic.com",
+      "etld": "readceltic.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.gq.com/",
+      "host": "www.gq.com",
+      "etld": "gq.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.haian.cn/",
+      "host": "www.haian.cn",
+      "etld": "haian.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://ripplecoinnews.com/",
+      "host": "ripplecoinnews.com",
+      "etld": "ripplecoinnews.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.bestbuy.com/",
+      "host": "www.bestbuy.com",
+      "etld": "bestbuy.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.subarubrzforum.com/",
+      "host": "www.subarubrzforum.com",
+      "etld": "subarubrzforum.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.aol.com/",
+      "host": "www.aol.com",
+      "etld": "aol.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://euobserver.com/",
+      "host": "euobserver.com",
+      "etld": "euobserver.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://lzacg.app/",
+      "host": "lzacg.app",
+      "etld": "lzacg.app",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.mobilemagazinehk.com/",
+      "host": "www.mobilemagazinehk.com",
+      "etld": "mobilemagazinehk.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://waw4free.pl/",
+      "host": "waw4free.pl",
+      "etld": "waw4free.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.flyzy2005.com/",
+      "host": "www.flyzy2005.com",
+      "etld": "flyzy2005.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.7itv.com/",
+      "host": "www.7itv.com",
+      "etld": "7itv.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://zybang.com/",
+      "host": "zybang.com",
+      "etld": "zybang.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://gotowww.aipages.dev/8d/?cilimao.co",
+      "host": "gotowww.aipages.dev",
+      "etld": "aipages.dev",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://chicagoprowrestling.com/",
+      "host": "chicagoprowrestling.com",
+      "etld": "chicagoprowrestling.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.dudleynews.co.uk/",
+      "host": "www.dudleynews.co.uk",
+      "etld": "dudleynews.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.morningagclips.com/",
+      "host": "www.morningagclips.com",
+      "etld": "morningagclips.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://outofmemory.cn/",
+      "host": "outofmemory.cn",
+      "etld": "outofmemory.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.passedoutphotos.com/",
+      "host": "www.passedoutphotos.com",
+      "etld": "passedoutphotos.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://twistedvoxel.com/",
+      "host": "twistedvoxel.com",
+      "etld": "twistedvoxel.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ussoccer.com/",
+      "host": "www.ussoccer.com",
+      "etld": "ussoccer.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://assamtribune.com/",
+      "host": "assamtribune.com",
+      "etld": "assamtribune.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.ncnews.com.cn/",
+      "host": "www.ncnews.com.cn",
+      "etld": "ncnews.com.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.outsideonline.com/featured?scope=anon",
+      "host": "www.outsideonline.com",
+      "etld": "outsideonline.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.cnplugins.com/",
+      "host": "www.cnplugins.com",
+      "etld": "cnplugins.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://gazette.com/",
+      "host": "gazette.com",
+      "etld": "gazette.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "http://ww19.torrent9.uno/",
+      "host": "ww19.torrent9.uno",
+      "etld": "torrent9.uno",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.meizhou.com/",
+      "host": "www.meizhou.com",
+      "etld": "meizhou.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://upload18.to/",
+      "host": "upload18.to",
+      "etld": "upload18.to",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://forum.hkgolden.com/channel/BW",
+      "host": "forum.hkgolden.com",
+      "etld": "hkgolden.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.huntingpa.com/",
+      "host": "www.huntingpa.com",
+      "etld": "huntingpa.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.xsool.com/",
+      "host": "www.xsool.com",
+      "etld": "xsool.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.tahua.net/",
+      "host": "www.tahua.net",
+      "etld": "tahua.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://emalm.com/",
+      "host": "emalm.com",
+      "etld": "emalm.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.looktothestars.org/",
+      "host": "www.looktothestars.org",
+      "etld": "looktothestars.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.12377.cn/",
+      "host": "www.12377.cn",
+      "etld": "12377.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.moerats.com/",
+      "host": "www.moerats.com",
+      "etld": "moerats.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://cooldl.net/",
+      "host": "cooldl.net",
+      "etld": "cooldl.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://interpals.net/",
+      "host": "interpals.net",
+      "etld": "interpals.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://hotmovs.tube/",
+      "host": "hotmovs.tube",
+      "etld": "hotmovs.tube",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://imagevenue.com/",
+      "host": "imagevenue.com",
+      "etld": "imagevenue.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.india.com/",
+      "host": "www.india.com",
+      "etld": "india.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://onebox.mydown.com/",
+      "host": "onebox.mydown.com",
+      "etld": "mydown.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.eprice.com.hk/",
+      "host": "www.eprice.com.hk",
+      "etld": "eprice.com.hk",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://mobiforge.com/",
+      "host": "mobiforge.com",
+      "etld": "mobiforge.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://vuejs.org/",
+      "host": "vuejs.org",
+      "etld": "vuejs.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.filecatchers.com/",
+      "host": "www.filecatchers.com",
+      "etld": "filecatchers.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ckk.ai/",
+      "host": "ckk.ai",
+      "etld": "ckk.ai",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://medibang.com/",
+      "host": "medibang.com",
+      "etld": "medibang.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://en-us.topographic-map.com/",
+      "host": "en-us.topographic-map.com",
+      "etld": "topographic-map.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.sinoca.com/",
+      "host": "www.sinoca.com",
+      "etld": "sinoca.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://futmind.com/",
+      "host": "futmind.com",
+      "etld": "futmind.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://am5.com/",
+      "host": "am5.com",
+      "etld": "am5.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.erogarga.com/",
+      "host": "www.erogarga.com",
+      "etld": "erogarga.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.hdblog.it/",
+      "host": "www.hdblog.it",
+      "etld": "hdblog.it",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://oeeee.com/",
+      "host": "oeeee.com",
+      "etld": "oeeee.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://apkmagic.com.ar/",
+      "host": "apkmagic.com.ar",
+      "etld": "com.ar",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.pspad.com/",
+      "host": "www.pspad.com",
+      "etld": "pspad.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://aiyingshi.tv/",
+      "host": "aiyingshi.tv",
+      "etld": "aiyingshi.tv",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.360che.com/",
+      "host": "www.360che.com",
+      "etld": "360che.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.howgo.cc/",
+      "host": "www.howgo.cc",
+      "etld": "howgo.cc",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://maxfoodfun.com/",
+      "host": "maxfoodfun.com",
+      "etld": "maxfoodfun.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://baomidou.com/",
+      "host": "baomidou.com",
+      "etld": "baomidou.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.harrowtimes.co.uk/",
+      "host": "www.harrowtimes.co.uk",
+      "etld": "harrowtimes.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://dayanzai.me/",
+      "host": "dayanzai.me",
+      "etld": "dayanzai.me",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.trovit.com.pa/",
+      "host": "www.trovit.com.pa",
+      "etld": "com.pa",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://freewebarcade.com/",
+      "host": "freewebarcade.com",
+      "etld": "freewebarcade.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.onlydudes.tv/",
+      "host": "www.onlydudes.tv",
+      "etld": "onlydudes.tv",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://mikesmoneytalks.ca/",
+      "host": "mikesmoneytalks.ca",
+      "etld": "mikesmoneytalks.ca",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.fooish.com/",
+      "host": "www.fooish.com",
+      "etld": "fooish.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.linuxliteos.com/",
+      "host": "www.linuxliteos.com",
+      "etld": "linuxliteos.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ieforex.com/",
+      "host": "ieforex.com",
+      "etld": "ieforex.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://weiyun001.com/?regionredirected=true",
+      "host": "weiyun001.com",
+      "etld": "weiyun001.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://b105country.com/",
+      "host": "b105country.com",
+      "etld": "b105country.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.wmzhe.com/",
+      "host": "www.wmzhe.com",
+      "etld": "wmzhe.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.hummerforums.com/forum/",
+      "host": "www.hummerforums.com",
+      "etld": "hummerforums.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://mainichi.jp/",
+      "host": "mainichi.jp",
+      "etld": "mainichi.jp",
+      "region": "random_cn",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.heraldsun.com.au/nocookies?a=A.flavipes",
+      "host": "www.heraldsun.com.au",
+      "etld": "heraldsun.com.au",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.cineverse.com/",
+      "host": "www.cineverse.com",
+      "etld": "cineverse.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://kikinote.net/",
+      "host": "kikinote.net",
+      "etld": "kikinote.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.satelliteguys.us/xen/",
+      "host": "www.satelliteguys.us",
+      "etld": "satelliteguys.us",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.uc123.com/",
+      "host": "www.uc123.com",
+      "etld": "uc123.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.meaningfulspaces.com/",
+      "host": "www.meaningfulspaces.com",
+      "etld": "meaningfulspaces.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://pcgameszone.com/",
+      "host": "pcgameszone.com",
+      "etld": "pcgameszone.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.wenxuecity.com/",
+      "host": "www.wenxuecity.com",
+      "etld": "wenxuecity.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://msdos-games.com/",
+      "host": "msdos-games.com",
+      "etld": "msdos-games.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.clickhole.com/",
+      "host": "www.clickhole.com",
+      "etld": "clickhole.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.zhihu.com/signin?next=%2F",
+      "host": "www.zhihu.com",
+      "etld": "zhihu.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://radiome.bo/",
+      "host": "radiome.bo",
+      "etld": "radiome.bo",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://audiobookbay.lu/",
+      "host": "audiobookbay.lu",
+      "etld": "audiobookbay.lu",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.thinkphp.cn/",
+      "host": "www.thinkphp.cn",
+      "etld": "thinkphp.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.ydwgame.net/",
+      "host": "www.ydwgame.net",
+      "etld": "ydwgame.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://10086.cn/",
+      "host": "10086.cn",
+      "etld": "10086.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.cbs19.tv/",
+      "host": "www.cbs19.tv",
+      "etld": "cbs19.tv",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://eyuyao.com/",
+      "host": "eyuyao.com",
+      "etld": "eyuyao.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.tvbs.com.tw/",
+      "host": "www.tvbs.com.tw",
+      "etld": "tvbs.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.line.me/en/",
+      "host": "www.line.me",
+      "etld": "line.me",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.bitchute.com/",
+      "host": "www.bitchute.com",
+      "etld": "bitchute.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.eastlothiancourier.com/",
+      "host": "www.eastlothiancourier.com",
+      "etld": "eastlothiancourier.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.metacritic.com/",
+      "host": "www.metacritic.com",
+      "etld": "metacritic.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.4399.com/",
+      "host": "www.4399.com",
+      "etld": "4399.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://kostool.cn/",
+      "host": "kostool.cn",
+      "etld": "kostool.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.jagranjosh.com/",
+      "host": "www.jagranjosh.com",
+      "etld": "jagranjosh.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://openalternative.co/",
+      "host": "openalternative.co",
+      "etld": "openalternative.co",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.resohangout.com/pages/default.asp",
+      "host": "www.resohangout.com",
+      "etld": "resohangout.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://flowmountainbike.com/",
+      "host": "flowmountainbike.com",
+      "etld": "flowmountainbike.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://steam.design/",
+      "host": "steam.design",
+      "etld": "steam.design",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.doc88.com/",
+      "host": "www.doc88.com",
+      "etld": "doc88.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.barryblogs.com/",
+      "host": "www.barryblogs.com",
+      "etld": "barryblogs.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.junauza.com/",
+      "host": "www.junauza.com",
+      "etld": "junauza.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://longisland.news12.com/",
+      "host": "longisland.news12.com",
+      "etld": "news12.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://brutal.io/",
+      "host": "brutal.io",
+      "etld": "brutal.io",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.mi-reporter.com/",
+      "host": "www.mi-reporter.com",
+      "etld": "mi-reporter.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://pp.ua/",
+      "host": "pp.ua",
+      "etld": "pp.ua",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://atv.az/",
+      "host": "atv.az",
+      "etld": "atv.az",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://techposts.org/",
+      "host": "techposts.org",
+      "etld": "techposts.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.douglas.es/es",
+      "host": "www.douglas.es",
+      "etld": "douglas.es",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.shacknews.com/",
+      "host": "www.shacknews.com",
+      "etld": "shacknews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.geo.tv/",
+      "host": "www.geo.tv",
+      "etld": "geo.tv",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://politifact.com/",
+      "host": "politifact.com",
+      "etld": "politifact.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://breakingac.com/",
+      "host": "breakingac.com",
+      "etld": "breakingac.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://banglahunt.com/",
+      "host": "banglahunt.com",
+      "etld": "banglahunt.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://nypost.com/ca/",
+      "host": "nypost.com",
+      "etld": "nypost.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.myandroid.org/",
+      "host": "www.myandroid.org",
+      "etld": "myandroid.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://centos.org/",
+      "host": "centos.org",
+      "etld": "centos.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://kino.coigdzie.pl/aktualnosci",
+      "host": "kino.coigdzie.pl",
+      "etld": "coigdzie.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.speedtest.cn/",
+      "host": "www.speedtest.cn",
+      "etld": "speedtest.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://lankanewsweb.net/",
+      "host": "lankanewsweb.net",
+      "etld": "lankanewsweb.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.esnai.cn/",
+      "host": "www.esnai.cn",
+      "etld": "esnai.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.techpout.com/",
+      "host": "www.techpout.com",
+      "etld": "techpout.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://wantmymtv.org/",
+      "host": "wantmymtv.org",
+      "etld": "wantmymtv.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "http://www.tvsou.com/",
+      "host": "www.tvsou.com",
+      "etld": "tvsou.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://down.mdiaload.com/",
+      "host": "down.mdiaload.com",
+      "etld": "mdiaload.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.99re.com/",
+      "host": "www.99re.com",
+      "etld": "99re.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.nen.com.cn/",
+      "host": "www.nen.com.cn",
+      "etld": "nen.com.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.weekendhk.com/",
+      "host": "www.weekendhk.com",
+      "etld": "weekendhk.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cirkev.cz/",
+      "host": "www.cirkev.cz",
+      "etld": "cirkev.cz",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "http://www.buzzhand.com/",
+      "host": "www.buzzhand.com",
+      "etld": "buzzhand.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.yesky.com/",
+      "host": "www.yesky.com",
+      "etld": "yesky.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://convert.guru/",
+      "host": "convert.guru",
+      "etld": "convert.guru",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.epicdope.com/",
+      "host": "www.epicdope.com",
+      "etld": "epicdope.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.msdn.hk/",
+      "host": "www.msdn.hk",
+      "etld": "msdn.hk",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://capemaynjdaily.com/",
+      "host": "capemaynjdaily.com",
+      "etld": "capemaynjdaily.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.brighteon.com/",
+      "host": "www.brighteon.com",
+      "etld": "brighteon.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://offerinfo.net/",
+      "host": "offerinfo.net",
+      "etld": "offerinfo.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.oilchem.net/",
+      "host": "www.oilchem.net",
+      "etld": "oilchem.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.997wpro.com/",
+      "host": "www.997wpro.com",
+      "etld": "997wpro.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.jyacht.com/",
+      "host": "www.jyacht.com",
+      "etld": "jyacht.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.yovizag.com/",
+      "host": "www.yovizag.com",
+      "etld": "yovizag.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://free.com.tw/",
+      "host": "free.com.tw",
+      "etld": "free.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://stratechery.com/",
+      "host": "stratechery.com",
+      "etld": "stratechery.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.lastpass.com/",
+      "host": "www.lastpass.com",
+      "etld": "lastpass.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.youth.cn/",
+      "host": "www.youth.cn",
+      "etld": "youth.cn",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://169bbs.com/",
+      "host": "169bbs.com",
+      "etld": "169bbs.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.wrp.pl/",
+      "host": "www.wrp.pl",
+      "etld": "wrp.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://cheerfulcook.com/",
+      "host": "cheerfulcook.com",
+      "etld": "cheerfulcook.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.puzzle-sudoku.com/",
+      "host": "www.puzzle-sudoku.com",
+      "etld": "puzzle-sudoku.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.mabiji.com/",
+      "host": "www.mabiji.com",
+      "etld": "mabiji.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.harpersbazaar.in/",
+      "host": "www.harpersbazaar.in",
+      "etld": "harpersbazaar.in",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://record-video-online.com/",
+      "host": "record-video-online.com",
+      "etld": "record-video-online.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.vweosclub.com/",
+      "host": "www.vweosclub.com",
+      "etld": "vweosclub.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://qqdsw8.cn/",
+      "host": "qqdsw8.cn",
+      "etld": "qqdsw8.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.retailgazette.co.uk/",
+      "host": "www.retailgazette.co.uk",
+      "etld": "retailgazette.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.douyin.com/",
+      "host": "www.douyin.com",
+      "etld": "douyin.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.cqnews.net/",
+      "host": "www.cqnews.net",
+      "etld": "cqnews.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://hackinformer.com/",
+      "host": "hackinformer.com",
+      "etld": "hackinformer.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://teddysun.com/",
+      "host": "teddysun.com",
+      "etld": "teddysun.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://ottawazine.com/",
+      "host": "ottawazine.com",
+      "etld": "ottawazine.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://streamtape.net/",
+      "host": "streamtape.net",
+      "etld": "streamtape.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.loveshang.com/",
+      "host": "www.loveshang.com",
+      "etld": "loveshang.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.navratdoreality.cz/",
+      "host": "www.navratdoreality.cz",
+      "etld": "navratdoreality.cz",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.heartsstandard.co.uk/",
+      "host": "www.heartsstandard.co.uk",
+      "etld": "heartsstandard.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.ezneering.com/",
+      "host": "www.ezneering.com",
+      "etld": "ezneering.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.technobaboy.com/",
+      "host": "www.technobaboy.com",
+      "etld": "technobaboy.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.123pan.com/",
+      "host": "www.123pan.com",
+      "etld": "123pan.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.checkhookboxing.com/",
+      "host": "www.checkhookboxing.com",
+      "etld": "checkhookboxing.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.winnipegfreepress.com/",
+      "host": "www.winnipegfreepress.com",
+      "etld": "winnipegfreepress.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://raenonx.cc/en",
+      "host": "raenonx.cc",
+      "etld": "raenonx.cc",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://xiaolz.cn/",
+      "host": "xiaolz.cn",
+      "etld": "xiaolz.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://mavink.com/",
+      "host": "mavink.com",
+      "etld": "mavink.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.sassymamahk.com/",
+      "host": "www.sassymamahk.com",
+      "etld": "sassymamahk.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.4shared.com/",
+      "host": "www.4shared.com",
+      "etld": "4shared.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.completesports.com/",
+      "host": "www.completesports.com",
+      "etld": "completesports.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.dm5.com/",
+      "host": "www.dm5.com",
+      "etld": "dm5.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.crictracker.com/",
+      "host": "www.crictracker.com",
+      "etld": "crictracker.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.securenetsystems.net/",
+      "host": "www.securenetsystems.net",
+      "etld": "securenetsystems.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.985kissfm.net/",
+      "host": "www.985kissfm.net",
+      "etld": "985kissfm.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ulta.com/",
+      "host": "www.ulta.com",
+      "etld": "ulta.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://jmsnode.com/",
+      "host": "jmsnode.com",
+      "etld": "jmsnode.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://forum.benchmark.pl/",
+      "host": "forum.benchmark.pl",
+      "etld": "benchmark.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://fcbayern.com/en/",
+      "host": "fcbayern.com",
+      "etld": "fcbayern.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.antpedia.com/",
+      "host": "www.antpedia.com",
+      "etld": "antpedia.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.juxia.com/",
+      "host": "www.juxia.com",
+      "etld": "juxia.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.realtytoday.com/",
+      "host": "www.realtytoday.com",
+      "etld": "realtytoday.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.astro.com/horoscope",
+      "host": "www.astro.com",
+      "etld": "astro.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://pilot007.org/",
+      "host": "pilot007.org",
+      "etld": "pilot007.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://whatvwant.com/",
+      "host": "whatvwant.com",
+      "etld": "whatvwant.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.canadiantire.ca/en.html",
+      "host": "www.canadiantire.ca",
+      "etld": "canadiantire.ca",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://wifinetnews.com/",
+      "host": "wifinetnews.com",
+      "etld": "wifinetnews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.moviemaker.com/",
+      "host": "www.moviemaker.com",
+      "etld": "moviemaker.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://booksourcemagazine.com/",
+      "host": "booksourcemagazine.com",
+      "etld": "booksourcemagazine.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://cwyuni.tw/",
+      "host": "cwyuni.tw",
+      "etld": "cwyuni.tw",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://upjoke.com/",
+      "host": "upjoke.com",
+      "etld": "upjoke.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://wdhafm.com/",
+      "host": "wdhafm.com",
+      "etld": "wdhafm.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://boke112.com/",
+      "host": "boke112.com",
+      "etld": "boke112.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://lzep.cn/",
+      "host": "lzep.cn",
+      "etld": "lzep.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://neatstudio.com/",
+      "host": "neatstudio.com",
+      "etld": "neatstudio.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://radiome.com.gr/",
+      "host": "radiome.com.gr",
+      "etld": "com.gr",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://modivo.hr/",
+      "host": "modivo.hr",
+      "etld": "modivo.hr",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.gs.by/",
+      "host": "www.gs.by",
+      "etld": "gs.by",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://anime-odcinki.pl/",
+      "host": "anime-odcinki.pl",
+      "etld": "anime-odcinki.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.chicagobears.com/",
+      "host": "www.chicagobears.com",
+      "etld": "chicagobears.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.pedestrian.tv/",
+      "host": "www.pedestrian.tv",
+      "etld": "pedestrian.tv",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.aconvert.com/",
+      "host": "www.aconvert.com",
+      "etld": "aconvert.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.eweiqi.com/",
+      "host": "www.eweiqi.com",
+      "etld": "eweiqi.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://helloyishi.com.tw/",
+      "host": "helloyishi.com.tw",
+      "etld": "helloyishi.com.tw",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://gcaptain.com/",
+      "host": "gcaptain.com",
+      "etld": "gcaptain.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.fcdmcb.top/",
+      "host": "www.fcdmcb.top",
+      "etld": "fcdmcb.top",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://tgbus.com/",
+      "host": "tgbus.com",
+      "etld": "tgbus.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.trovit.fr/",
+      "host": "www.trovit.fr",
+      "etld": "trovit.fr",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.xueqiu.com/",
+      "host": "www.xueqiu.com",
+      "etld": "xueqiu.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://uprotector.xyz/",
+      "host": "uprotector.xyz",
+      "etld": "uprotector.xyz",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://meteofor.lt/",
+      "host": "meteofor.lt",
+      "etld": "meteofor.lt",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://theportalist.com/",
+      "host": "theportalist.com",
+      "etld": "theportalist.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://bbs.oneplus.com/",
+      "host": "bbs.oneplus.com",
+      "etld": "oneplus.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://39.net/",
+      "host": "39.net",
+      "etld": "39.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://mirrorkomik.id/",
+      "host": "mirrorkomik.id",
+      "etld": "mirrorkomik.id",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.plurk.com/portal/",
+      "host": "www.plurk.com",
+      "etld": "plurk.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://nationaltoday.com/",
+      "host": "nationaltoday.com",
+      "etld": "nationaltoday.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.muzhuangnet.com/",
+      "host": "www.muzhuangnet.com",
+      "etld": "muzhuangnet.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.trovit.jp/",
+      "host": "www.trovit.jp",
+      "etld": "trovit.jp",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.eefocus.com/",
+      "host": "www.eefocus.com",
+      "etld": "eefocus.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://elfaro.net/",
+      "host": "elfaro.net",
+      "etld": "elfaro.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.52ch.net/",
+      "host": "www.52ch.net",
+      "etld": "52ch.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.seventeen.com/",
+      "host": "www.seventeen.com",
+      "etld": "seventeen.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.greatbritishlife.co.uk/magazines/devon/",
+      "host": "www.greatbritishlife.co.uk",
+      "etld": "greatbritishlife.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://vite.dev/",
+      "host": "vite.dev",
+      "etld": "vite.dev",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.germanautoforums.com/forum/",
+      "host": "www.germanautoforums.com",
+      "etld": "germanautoforums.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.timeout.com/",
+      "host": "www.timeout.com",
+      "etld": "timeout.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.track718.us/",
+      "host": "www.track718.us",
+      "etld": "track718.us",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.ithome.com.tw/",
+      "host": "www.ithome.com.tw",
+      "etld": "ithome.com.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://wacowla.com/",
+      "host": "wacowla.com",
+      "etld": "wacowla.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.businessfleet.com/",
+      "host": "www.businessfleet.com",
+      "etld": "businessfleet.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.diyfail.com/",
+      "host": "www.diyfail.com",
+      "etld": "diyfail.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.16888.com/",
+      "host": "www.16888.com",
+      "etld": "16888.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://nubiapage.com/",
+      "host": "nubiapage.com",
+      "etld": "nubiapage.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.astrologyanswers.com/",
+      "host": "www.astrologyanswers.com",
+      "etld": "astrologyanswers.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://thegoodchoice.ca/",
+      "host": "thegoodchoice.ca",
+      "etld": "thegoodchoice.ca",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://sina.cn/",
+      "host": "sina.cn",
+      "etld": "sina.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://zouaw.com/",
+      "host": "zouaw.com",
+      "etld": "zouaw.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.expatforum.com/",
+      "host": "www.expatforum.com",
+      "etld": "expatforum.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.wlz-online.de/",
+      "host": "www.wlz-online.de",
+      "etld": "wlz-online.de",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://flexyhit.com/",
+      "host": "flexyhit.com",
+      "etld": "flexyhit.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.cotswoldjournal.co.uk/",
+      "host": "www.cotswoldjournal.co.uk",
+      "etld": "cotswoldjournal.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.thisiscm.com/",
+      "host": "www.thisiscm.com",
+      "etld": "thisiscm.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://rou.video/",
+      "host": "rou.video",
+      "etld": "rou.video",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://meduza.io/",
+      "host": "meduza.io",
+      "etld": "meduza.io",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://fsdpp.cn/",
+      "host": "fsdpp.cn",
+      "etld": "fsdpp.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://protocol.com/",
+      "host": "protocol.com",
+      "etld": "protocol.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.chinanews.com.cn/",
+      "host": "www.chinanews.com.cn",
+      "etld": "chinanews.com.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.17173.com/",
+      "host": "www.17173.com",
+      "etld": "17173.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://fumettologica.it/",
+      "host": "fumettologica.it",
+      "etld": "fumettologica.it",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://atyun.com/",
+      "host": "atyun.com",
+      "etld": "atyun.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.ottumwacourier.com/",
+      "host": "www.ottumwacourier.com",
+      "etld": "ottumwacourier.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://ctinews.com/",
+      "host": "ctinews.com",
+      "etld": "ctinews.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.adweek.com/",
+      "host": "www.adweek.com",
+      "etld": "adweek.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.avlang.com/",
+      "host": "www.avlang.com",
+      "etld": "avlang.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.pc6.com/",
+      "host": "www.pc6.com",
+      "etld": "pc6.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://2conv.com/",
+      "host": "2conv.com",
+      "etld": "2conv.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.wiltsglosstandard.co.uk/",
+      "host": "www.wiltsglosstandard.co.uk",
+      "etld": "wiltsglosstandard.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.zuowen.com/",
+      "host": "www.zuowen.com",
+      "etld": "zuowen.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "http://www.anjian.com/",
+      "host": "www.anjian.com",
+      "etld": "anjian.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://profitechnika.pl/",
+      "host": "profitechnika.pl",
+      "etld": "profitechnika.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.radio-espana.es/",
+      "host": "www.radio-espana.es",
+      "etld": "radio-espana.es",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.linuxxray.com/",
+      "host": "www.linuxxray.com",
+      "etld": "linuxxray.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://cincyontheprowl.com/",
+      "host": "cincyontheprowl.com",
+      "etld": "cincyontheprowl.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.the-express.com/",
+      "host": "www.the-express.com",
+      "etld": "the-express.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.ymovies.vip/",
+      "host": "www.ymovies.vip",
+      "etld": "ymovies.vip",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.bincodes.com/",
+      "host": "www.bincodes.com",
+      "etld": "bincodes.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.vice.com/",
+      "host": "www.vice.com",
+      "etld": "vice.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.avclub.com/",
+      "host": "www.avclub.com",
+      "etld": "avclub.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.cnwnews.com/",
+      "host": "www.cnwnews.com",
+      "etld": "cnwnews.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://huaban.com/",
+      "host": "huaban.com",
+      "etld": "huaban.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.ukrinform.de/",
+      "host": "www.ukrinform.de",
+      "etld": "ukrinform.de",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.ipswichstar.co.uk/",
+      "host": "www.ipswichstar.co.uk",
+      "etld": "ipswichstar.co.uk",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://kshot.com/",
+      "host": "kshot.com",
+      "etld": "kshot.com",
+      "region": "random_global",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://yts.pw/",
+      "host": "yts.pw",
+      "etld": "yts.pw",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.unecne.com/",
+      "host": "www.unecne.com",
+      "etld": "unecne.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://recipes.net/",
+      "host": "recipes.net",
+      "etld": "recipes.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.techbang.com/",
+      "host": "www.techbang.com",
+      "etld": "techbang.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.arkadium.com/",
+      "host": "www.arkadium.com",
+      "etld": "arkadium.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.dayoo.com/",
+      "host": "www.dayoo.com",
+      "etld": "dayoo.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://coinedition.com/",
+      "host": "coinedition.com",
+      "etld": "coinedition.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://missoulian.com/",
+      "host": "missoulian.com",
+      "etld": "missoulian.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.writedroid.eu.org/",
+      "host": "www.writedroid.eu.org",
+      "etld": "eu.org",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.pch.com/",
+      "host": "www.pch.com",
+      "etld": "pch.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.bcsportbikes.com/",
+      "host": "www.bcsportbikes.com",
+      "etld": "bcsportbikes.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "http://eudic.net/v4/en/app/eudic",
+      "host": "eudic.net",
+      "etld": "eudic.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://anagram-solver.io/",
+      "host": "anagram-solver.io",
+      "etld": "anagram-solver.io",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.tuttoabruzzo.it/",
+      "host": "www.tuttoabruzzo.it",
+      "etld": "tuttoabruzzo.it",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://auto-tech-news.com/",
+      "host": "auto-tech-news.com",
+      "etld": "auto-tech-news.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://w4nker.com/",
+      "host": "w4nker.com",
+      "etld": "w4nker.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.9news.com/",
+      "host": "www.9news.com",
+      "etld": "9news.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.westsiderag.com/",
+      "host": "www.westsiderag.com",
+      "etld": "westsiderag.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://tool.lu/",
+      "host": "tool.lu",
+      "etld": "tool.lu",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://blaskonline.pl/",
+      "host": "blaskonline.pl",
+      "etld": "blaskonline.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://myqqjd.com/",
+      "host": "myqqjd.com",
+      "etld": "myqqjd.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.click108.com.tw/",
+      "host": "www.click108.com.tw",
+      "etld": "click108.com.tw",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://pqbnews.com/",
+      "host": "pqbnews.com",
+      "etld": "pqbnews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://percentagecalculator.net/",
+      "host": "percentagecalculator.net",
+      "etld": "percentagecalculator.net",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.catcountry951.com/",
+      "host": "www.catcountry951.com",
+      "etld": "catcountry951.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.bucksfreepress.co.uk/",
+      "host": "www.bucksfreepress.co.uk",
+      "etld": "bucksfreepress.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.freetetris.org/",
+      "host": "www.freetetris.org",
+      "etld": "freetetris.org",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.douglas.lv/",
+      "host": "www.douglas.lv",
+      "etld": "douglas.lv",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://mgsgirls.com/",
+      "host": "mgsgirls.com",
+      "etld": "mgsgirls.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://news.nextapple.com/",
+      "host": "news.nextapple.com",
+      "etld": "nextapple.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.sarayanews.com/",
+      "host": "www.sarayanews.com",
+      "etld": "sarayanews.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.sltrib.com/",
+      "host": "www.sltrib.com",
+      "etld": "sltrib.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.getdroidtips.com/",
+      "host": "www.getdroidtips.com",
+      "etld": "getdroidtips.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://telanganatoday.com/",
+      "host": "telanganatoday.com",
+      "etld": "telanganatoday.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.islingtongazette.co.uk/",
+      "host": "www.islingtongazette.co.uk",
+      "etld": "islingtongazette.co.uk",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.maritimejobs.com/",
+      "host": "www.maritimejobs.com",
+      "etld": "maritimejobs.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.78dm.net/",
+      "host": "www.78dm.net",
+      "etld": "78dm.net",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.flysat.com/",
+      "host": "www.flysat.com",
+      "etld": "flysat.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.xitongzhijia.net/",
+      "host": "www.xitongzhijia.net",
+      "etld": "xitongzhijia.net",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.mm111.net/",
+      "host": "www.mm111.net",
+      "etld": "mm111.net",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.dailygh.com/",
+      "host": "www.dailygh.com",
+      "etld": "dailygh.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.wbaltv.com/",
+      "host": "www.wbaltv.com",
+      "etld": "wbaltv.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://wealwomen.com/",
+      "host": "wealwomen.com",
+      "etld": "wealwomen.com",
+      "region": "random_global",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.thelocal.es/",
+      "host": "www.thelocal.es",
+      "etld": "thelocal.es",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://lusongsong.com/",
+      "host": "lusongsong.com",
+      "etld": "lusongsong.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.antarvasna3.com/",
+      "host": "www.antarvasna3.com",
+      "etld": "antarvasna3.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.brightsideofthesun.com/",
+      "host": "www.brightsideofthesun.com",
+      "etld": "brightsideofthesun.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://nightingaledvs.com/",
+      "host": "nightingaledvs.com",
+      "etld": "nightingaledvs.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.them.us/",
+      "host": "www.them.us",
+      "etld": "them.us",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://spacenews.com/",
+      "host": "spacenews.com",
+      "etld": "spacenews.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.kpopstarz.com/",
+      "host": "www.kpopstarz.com",
+      "etld": "kpopstarz.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.evotuners.net/",
+      "host": "www.evotuners.net",
+      "etld": "evotuners.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://psdhtml.cn/",
+      "host": "psdhtml.cn",
+      "etld": "psdhtml.cn",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.kawasakininja300.com/",
+      "host": "www.kawasakininja300.com",
+      "etld": "kawasakininja300.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://daohangtx.com/",
+      "host": "daohangtx.com",
+      "etld": "daohangtx.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.hbzhan.com/",
+      "host": "www.hbzhan.com",
+      "etld": "hbzhan.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://tumutanzi.com/",
+      "host": "tumutanzi.com",
+      "etld": "tumutanzi.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://liaoxuefeng.com/index.html",
+      "host": "liaoxuefeng.com",
+      "etld": "liaoxuefeng.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.cntour2.com/",
+      "host": "www.cntour2.com",
+      "etld": "cntour2.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://sportsspectrum.com/",
+      "host": "sportsspectrum.com",
+      "etld": "sportsspectrum.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://d44t95.com/",
+      "host": "d44t95.com",
+      "etld": "d44t95.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://jdbbs.com/__challenge?to=%2F",
+      "host": "jdbbs.com",
+      "etld": "jdbbs.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://fermanaghherald.com/",
+      "host": "fermanaghherald.com",
+      "etld": "fermanaghherald.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://htforum.net/",
+      "host": "htforum.net",
+      "etld": "htforum.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.mlbtraderumors.com/",
+      "host": "www.mlbtraderumors.com",
+      "etld": "mlbtraderumors.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://ww8.read7deadlysins.com/",
+      "host": "ww8.read7deadlysins.com",
+      "etld": "read7deadlysins.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.imagineforest.com/",
+      "host": "www.imagineforest.com",
+      "etld": "imagineforest.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.51.ca/",
+      "host": "www.51.ca",
+      "etld": "51.ca",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://doncorgi.com/",
+      "host": "doncorgi.com",
+      "etld": "doncorgi.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.linuxv2ray.com/",
+      "host": "www.linuxv2ray.com",
+      "etld": "linuxv2ray.com",
+      "region": "random_cn",
+      "source": "cn_adguard"
+    },
+    {
+      "url": "https://www.dollargeneral.com/",
+      "host": "www.dollargeneral.com",
+      "etld": "dollargeneral.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://roll20.net/",
+      "host": "roll20.net",
+      "etld": "roll20.net",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.chron.com/",
+      "host": "www.chron.com",
+      "etld": "chron.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.sportingnews.com/us",
+      "host": "www.sportingnews.com",
+      "etld": "sportingnews.com",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.dobreprogramy.pl/",
+      "host": "www.dobreprogramy.pl",
+      "etld": "dobreprogramy.pl",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://www.cinemaexpress.com/",
+      "host": "www.cinemaexpress.com",
+      "etld": "cinemaexpress.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.novilist.hr/",
+      "host": "www.novilist.hr",
+      "etld": "novilist.hr",
+      "region": "random_global",
+      "source": "global_adguard"
+    },
+    {
+      "url": "https://gd.games/",
+      "host": "gd.games",
+      "etld": "gd.games",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://quiz4fun.com/",
+      "host": "quiz4fun.com",
+      "etld": "quiz4fun.com",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.mousetester.cn/",
+      "host": "www.mousetester.cn",
+      "etld": "mousetester.cn",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://gameplay.tips/",
+      "host": "gameplay.tips",
+      "etld": "gameplay.tips",
+      "region": "random_global",
+      "source": "global_easylist"
+    },
+    {
+      "url": "https://www.imydl.com/",
+      "host": "www.imydl.com",
+      "etld": "imydl.com",
+      "region": "random_cn",
+      "source": "cn_easylist"
+    },
+    {
+      "url": "https://www.trovit.dk/",
+      "host": "www.trovit.dk",
+      "etld": "trovit.dk",
+      "region": "random_global",
+      "source": "global_easylist"
+    }
+  ]
+}

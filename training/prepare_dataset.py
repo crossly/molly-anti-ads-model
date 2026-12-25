@@ -1,0 +1,829 @@
+#!/usr/bin/env python3
+"""
+Builds strict domain-disjoint Train / Val / Test datasets (v2 — distribution-matched & shortcut-free!):
+  1. molly-dom-v1: real crawled DOM blocks + SYMMETRIC class-obfuscation augmentation (both pos & neg!)
+     + balanced Chinese/English mobile sticky/native/popup ads + realistic hard-negative UI widgets.
+  2. molly-net-v1: anchored on REAL crawled web requests (~21.8k deduplicated real requests across 330 pages)
+     + SYMMETRIC domain-masked pos/neg pairs (zero synthetic-TLD leakage!) + modest real-path rule enrichment.
+
+Validation and Test sets remain 100% pure real crawled samples from completely unseen eTLD+1 domains.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import re
+import tarfile
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data" / "clean_raw"
+MOVIE_RAW_DIR = ROOT / "data" / "clean_raw"
+DIVERSE_RAW_DIR = ROOT / "data" / "clean_raw"
+MOVIE_SPLIT_FILE = ROOT / "data" / "movie_raw" / "movie_domain_splits.json"
+RULES_DIR = ROOT / "data" / "rules"
+PACK_DIR = ROOT / "data" / "packed"
+
+MAJOR_CONTENT_CDNS = {
+    "sinaimg.cn", "sinajs.cn", "alicdn.com", "aliyuncs.com", "tbcdn.cn", "taobaocdn.com",
+    "zhimg.com", "hdslb.com", "biliapi.net", "byteimg.com", "pstatp.com", "douyinpic.com",
+    "qpic.cn", "gtimg.cn", "qlogo.cn", "bdstatic.com", "bdimg.com", "baidu.com",
+    "126.net", "127.net", "xhscdn.com", "360buyimg.com", "jd.com", "csdnimg.cn",
+    "imgur.com", "cloudfront.net", "akamaihd.net", "amazonaws.com", "fastly.net",
+    "b-cdn.net", "jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com", "gstatic.com",
+    "googleapis.com", "googleusercontent.com", "twimg.com", "fbcdn.net", "ytimg.com",
+    "wikimedia.org", "githubusercontent.com", "unsplash.com", "pexels.com", "shopify.com",
+    "taobao.com", "weibo.cn", "weibo.com", "bilibili.com", "zhihu.com", "douban.com",
+}
+
+
+def assign_movie_split(domain: str) -> str:
+    """Matches tests/benchmark_streaming_ab.mjs split (70% train / 10% val / 20% unseen test)."""
+    b = domain_bucket(domain)
+    if b < 0.70:
+        return "train"
+    if b < 0.80:
+        return "val"
+    return "test"
+
+
+def domain_bucket(domain: str) -> float:
+    h = hashlib.sha256((domain or "unknown").encode("utf-8")).digest()
+    val = int.from_bytes(h[:4], "big")
+    return val / 0xFFFFFFFF
+
+
+def assign_split(domain: str) -> str:
+    b = domain_bucket(domain)
+    if b < 0.72:
+        return "train"
+    if b < 0.86:
+        return "val"
+    return "test"
+
+
+def load_jsonl(paths: list[Path]) -> list[dict]:
+    rows = []
+    for p in paths:
+        if not p.exists():
+            continue
+        with p.open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except Exception:
+                    pass
+    return rows
+
+
+def random_obf_class(rng: random.Random) -> str:
+    alphabet = "abcdefghijklmnopqrstuvwxyz0123456789"
+    n_toks = rng.randint(1, 3)
+    toks = []
+    for _ in range(n_toks):
+        prefix = rng.choice(["c_", "m-", "x", "css-", "sc-", "v_", ""])
+        toks.append(prefix + "".join(rng.choices(alphabet, k=rng.randint(5, 10))))
+    return " ".join(toks)
+
+
+def generate_dom_train_augmentations(real_train: list[dict]) -> list[dict]:
+    """
+    Symmetric, shortcut-free training augmentations for molly-dom-v1:
+      - Obfuscates id/class symmetrically on BOTH real positives AND real negatives (prevents random-class shortcut!)
+      - Adds balanced CN/EN mobile sticky download bars, native feed cards, and hard-negative UI widgets
+    """
+    rng = random.Random(42)
+    aug: list[dict] = []
+
+    real_pos = [r for r in real_train if r["label"] == 1]
+    real_neg = [r for r in real_train if r["label"] == 0]
+
+    # 1. Symmetric obfuscated-class clones on real positives AND real negatives!
+    for r in real_pos:
+        c = dict(r)
+        c["id"] = random_obf_class(rng).split()[0] if rng.random() < 0.5 else ""
+        c["className"] = random_obf_class(rng)
+        c["attrs"] = ""
+        c["hasDataAdAttr"] = 0
+        c["labelSource"] = "aug_real_pos_obf"
+        aug.append(c)
+
+    sampled_neg = rng.sample(real_neg, min(len(real_neg), max(2500, len(real_pos) * 3)))
+    for r in sampled_neg:
+        c = dict(r)
+        c["id"] = random_obf_class(rng).split()[0] if rng.random() < 0.5 else ""
+        c["className"] = random_obf_class(rng)
+        c["attrs"] = ""
+        c["hasDataAdAttr"] = 0
+        c["labelSource"] = "aug_real_neg_obf"
+        aug.append(c)
+
+    # 2. Balanced CN/EN mobile sticky & native feed ads (modest count so real data dominates!)
+    cn_ad_texts = [
+        "广告 · 立即下载App领188元新人福利",
+        "推广 传奇手游一刀999 免费开玩 点击下载",
+        "品牌广告 限时特惠 领券立减50元 立即抢购",
+        "打开App查看完整高清内容 立即打开 ×",
+        "广告 贷款最高20万 极速放款 点击申请",
+        "赞助内容 2026新款SUV限时直降 了解详情",
+        "热门游戏推荐 零氪爽玩 下载即送VIP10 广告",
+        "精选推广 免费听书看小说 下载官方客户端",
+        "跳过广告 3s 品牌特卖 立即前往",
+        "商业推广 专业牙齿矫正 预约立享优惠",
+    ]
+    en_ad_texts = [
+        "Sponsored · Save 40% today with our cloud VPN. Learn More",
+        "Advertisement · Download the App for instant access ×",
+        "Promoted by Taboola · Best Deals 2026",
+        "Ad · Start your free 30-day trial now! Click Here",
+        "Recommended for you · Sponsored · Top Credit Cards",
+        "Skip Ad · Limited Time Offer · Shop Now",
+        "AdChoices · Compare Auto Insurance Rates & Save",
+        "Open in App · Faster browsing experience · Download Now",
+    ]
+    ad_links = [
+        "https://click.partner-ad.net/go?slot=feed_1&cid=9a8f",
+        "https://m.app-dl.cn/landing?utm_source=banner&cb=8123",
+        "https://cdn.union-media.com/creative/320x50.jpg",
+        "https://ssp.native-feed.net/imp?pos=bottom&sz=300x250",
+    ]
+
+    for i in range(360):
+        is_cn = i % 2 == 0
+        vw, vh = (390, 844) if rng.random() < 0.7 else (1440, 900)
+        is_sticky = i % 3 != 0
+        if is_sticky:
+            w = int(vw * rng.uniform(0.85, 1.0))
+            h = rng.randint(48, 100)
+            y = vh - h - rng.randint(0, 12) if rng.random() < 0.75 else rng.randint(0, 10)
+            pos = rng.choice(["fixed", "sticky"])
+            z = rng.choice([99, 999, 9999])
+        else:
+            w = int(vw * rng.uniform(0.88, 0.96)) if vw < 500 else rng.randint(300, 720)
+            h = rng.randint(95, 280)
+            y = rng.randint(150, 1600)
+            pos = "static"
+            z = 0
+        aug.append({
+            "label": 1,
+            "labelSource": "aug_cn_en_ad",
+            "viewport": "mobile" if vw < 500 else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": rng.choice(["div", "aside", "section", "li"]),
+            "id": random_obf_class(rng).split()[0] if rng.random() < 0.4 else "",
+            "className": random_obf_class(rng),
+            "attrs": "",
+            "links": rng.choice(ad_links),
+            "imgs": rng.choice(ad_links) if rng.random() < 0.7 else "",
+            "text": rng.choice(cn_ad_texts if is_cn else en_ad_texts),
+            "x": int((vw - w) / 2), "y": y, "w": w, "h": h,
+            "position": pos, "zIndex": z, "opacity": 1.0,
+            "hasShadowOrBorder": 1, "depth": rng.randint(3, 11),
+            "childCount": rng.randint(2, 6), "textLen": rng.randint(14, 70),
+            "linkCount": rng.randint(1, 3), "crossOriginLinks": rng.randint(1, 2),
+            "imgCount": rng.randint(1, 2), "imgAreaRatio": rng.uniform(0.2, 0.85),
+            "iframeCount": 1 if rng.random() < 0.25 else 0,
+            "crossOriginIframe": 1 if rng.random() < 0.2 else 0,
+            "hasTargetBlank": 1,
+            "hasRelSponsored": 1 if rng.random() < 0.35 else 0,
+            "hasRelNofollow": 1 if rng.random() < 0.5 else 0,
+            "hasCloseButtonLike": 1 if (is_sticky or rng.random() < 0.5) else 0,
+            "siblingCount": rng.randint(2, 12),
+            "siblingDissimilarity": rng.uniform(0.55, 1.0),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    # 3. Hard negative UI blocks (fixed navbars, article cards, login modals — matching same obf classes!)
+    hard_neg_texts = [
+        "首页 新闻 科技 财经 体育 发现 我的",
+        "Home Docs API Guides Blog Pricing Sign In",
+        "Download v2.4.1 Source Code · GitHub Release",
+        "阅读全文 评论 42 点赞 128 收藏 分享",
+        "如何优化鸿蒙 ArkWeb 渲染性能与内存占用：完整实战指南",
+        "Understanding Browser Security, CSP, and HTTP Headers",
+        "Sign in to your account · Email Address · Password",
+        "Search documentation... Press / to search",
+        "下载最新固件更新包 Release Notes SHA256 校验码",
+        "相关文章推荐：TypeScript 5.7 编译器新特性深度解析",
+    ]
+    for i in range(600):
+        vw, vh = (390, 844) if rng.random() < 0.5 else (1440, 900)
+        kind = i % 3
+        if kind == 0:
+            w, h = vw, rng.randint(48, 68)
+            y = 0 if rng.random() < 0.6 else vh - h
+            tag = rng.choice(["header", "nav", "div"])
+            pos, z = rng.choice(["fixed", "sticky"]), rng.choice([10, 50, 100, 1000])
+        elif kind == 1:
+            w = int(vw * 0.92) if vw < 500 else rng.randint(320, 800)
+            h = rng.randint(110, 300)
+            y = rng.randint(120, 1800)
+            tag, pos, z = rng.choice(["article", "li", "div", "section"]), "static", 0
+        else:
+            w = int(vw * rng.uniform(0.5, 0.88))
+            h = rng.randint(180, 400)
+            y = rng.randint(80, 400)
+            tag, pos, z = rng.choice(["form", "main", "footer", "div"]), rng.choice(["fixed", "static"]), 100
+        aug.append({
+            "label": 0, "labelSource": "aug_hard_neg",
+            "viewport": "mobile" if vw < 500 else "desktop",
+            "vw": vw, "vh": vh, "tag": tag,
+            "id": random_obf_class(rng).split()[0] if rng.random() < 0.5 else "nav",
+            "className": random_obf_class(rng) if rng.random() < 0.6 else "site-nav article-card",
+            "attrs": rng.choice(["role:navigation", "role:main", ""]),
+            "links": "https://docs.site.org/guide/download https://docs.site.org/articles/42",
+            "imgs": "https://docs.site.org/assets/cover.webp" if rng.random() < 0.5 else "",
+            "text": rng.choice(hard_neg_texts),
+            "x": int((vw - w) / 2), "y": y, "w": w, "h": h,
+            "position": pos, "zIndex": z, "opacity": 1.0,
+            "hasShadowOrBorder": rng.choice([0, 1]), "depth": rng.randint(2, 10),
+            "childCount": rng.randint(2, 10), "textLen": rng.randint(20, 220),
+            "linkCount": rng.randint(2, 8), "crossOriginLinks": 0,
+            "imgCount": rng.randint(0, 2), "imgAreaRatio": rng.uniform(0.0, 0.4),
+            "iframeCount": 0, "crossOriginIframe": 0,
+            "hasTargetBlank": 0, "hasRelSponsored": 0, "hasRelNofollow": 0,
+            "hasCloseButtonLike": 1 if (kind == 2 and pos == "fixed") else 0,
+            "siblingCount": rng.randint(2, 14), "siblingDissimilarity": rng.uniform(0.0, 0.25),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    # 4. Balanced Cross-Origin Video Player Iframes & Wrappers (label=0) vs Cross-Origin Ad Iframes (label=1)!
+    #    Uses random unseen class names & random hosts so the model learns true structural features
+    #    (fullscreen/media permissions, widescreen player aspect ratio, in-flow layout) with ZERO site memorization!
+    player_hosts = [
+        "jx.vplayer-cdn.net", "play.anime-stream.org", "embed.videohub.io",
+        "v.m3u8cloud.cn", "p1.dplayer-edge.com", "player.streambox.tv",
+        "embed.cinema-node.net", "vip.vodparse.cc",
+    ]
+    for i in range(900):
+        is_mobile = rng.random() < 0.65
+        vw, vh = (390, 844) if is_mobile else (1440, 900)
+        is_wrapper = i % 2 == 0
+        pw = vw if is_mobile else rng.randint(640, 1080)
+        ph = int(round(pw / rng.choice([1.7778, 1.7778, 1.6, 1.3333])))
+        ph = max(160, min(ph, int(vh * 0.75)))
+        has_fs = 1 if rng.random() < 0.88 else 0
+        has_allow = 1 if rng.random() < 0.65 else 0
+        p_host = rng.choice(player_hosts)
+        token_hex = "".join(rng.choices("0123456789ABCDEF", k=rng.randint(24, 64)))
+        src_url = f"https://{p_host}/?url={token_hex}" if rng.random() < 0.6 else f"https://{p_host}/embed/{rng.randint(1000,99999)}"
+        attrs_toks = []
+        if has_fs:
+            attrs_toks.append("allowfullscreen")
+        if has_allow:
+            attrs_toks.append("allow:autoplay; fullscreen; encrypted-media; picture-in-picture")
+        aug.append({
+            "label": 0,
+            "labelSource": "aug_video_player_neg",
+            "viewport": "mobile" if is_mobile else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": "div" if is_wrapper else "iframe",
+            "id": random_obf_class(rng).split()[0] if rng.random() < 0.4 else "",
+            "className": random_obf_class(rng) if rng.random() < 0.7 else rng.choice(["p_box", "player-wrap", "video-box", "MacPlayer", ""]),
+            "attrs": " ".join(attrs_toks),
+            "links": src_url,
+            "imgs": "",
+            "text": "",
+            "x": 0 if is_mobile else rng.randint(40, 220),
+            "y": rng.randint(60, 260),
+            "w": pw, "h": ph,
+            "position": rng.choice(["relative", "static", "absolute"]),
+            "zIndex": rng.choice([0, 1, 2, 10]),
+            "opacity": 1.0,
+            "hasShadowOrBorder": rng.choice([0, 1]),
+            "depth": rng.randint(3, 9),
+            "childCount": 1 if is_wrapper else 0,
+            "textLen": 0,
+            "linkCount": 0, "crossOriginLinks": 0,
+            "imgCount": 0, "imgAreaRatio": 0.0,
+            "iframeCount": 1, "crossOriginIframe": 1 if rng.random() < 0.85 else 0,
+            "hasFullscreenIframe": has_fs,
+            "iframeAllowMedia": has_allow,
+            "iframeMaxW": pw,
+            "iframeMaxH": ph,
+            "hasTargetBlank": 0, "hasRelSponsored": 0, "hasRelNofollow": 0,
+            "hasCloseButtonLike": 0,
+            "siblingCount": rng.randint(1, 6),
+            "siblingDissimilarity": rng.uniform(0.5, 1.0),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    # 4b. Contrastive Cross-Origin Ad Iframes & Wrappers (label=1, NO fullscreen, IAB/floating sizes!)
+    ad_iframe_hosts = [
+        "googleads.g.doubleclick.net", "tpc.googlesyndication.com", "pos.baidu.com",
+        "ad.ssp-network.example", "creative.promo-bid.net", "cdn.rtb-banner.org",
+    ]
+    ad_iframe_sizes = [(320, 50), (320, 100), (300, 250), (336, 280), (728, 90), (160, 600), (390, 68), (360, 80)]
+    for i in range(450):
+        is_mobile = rng.random() < 0.65
+        vw, vh = (390, 844) if is_mobile else (1440, 900)
+        aw, ah = rng.choice(ad_iframe_sizes[:4] + ad_iframe_sizes[6:] if is_mobile else ad_iframe_sizes)
+        is_wrapper = i % 2 == 0
+        is_fixed = rng.random() < 0.45
+        ahost = rng.choice(ad_iframe_hosts)
+        aug.append({
+            "label": 1,
+            "labelSource": "aug_ad_iframe_pos",
+            "viewport": "mobile" if is_mobile else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": "div" if is_wrapper else "iframe",
+            "id": random_obf_class(rng).split()[0] if rng.random() < 0.4 else "",
+            "className": random_obf_class(rng),
+            "attrs": "",
+            "links": f"https://{ahost}/pagead/ads?sz={aw}x{ah}&cb={rng.randint(10000,99999)}",
+            "imgs": "",
+            "text": "",
+            "x": int((vw - aw) / 2),
+            "y": (vh - ah - 4) if is_fixed else rng.randint(80, 900),
+            "w": aw, "h": ah,
+            "position": "fixed" if is_fixed else rng.choice(["static", "relative"]),
+            "zIndex": rng.choice([999, 9999]) if is_fixed else 0,
+            "opacity": 1.0,
+            "hasShadowOrBorder": rng.choice([0, 1]),
+            "depth": rng.randint(3, 10),
+            "childCount": 1 if is_wrapper else 0,
+            "textLen": 0,
+            "linkCount": 0, "crossOriginLinks": 0,
+            "imgCount": 0, "imgAreaRatio": 0.0,
+            "iframeCount": 1, "crossOriginIframe": 1,
+            "hasFullscreenIframe": 0,
+            "iframeAllowMedia": 0,
+            "iframeMaxW": aw,
+            "iframeMaxH": ah,
+            "hasTargetBlank": 0, "hasRelSponsored": 0, "hasRelNofollow": 0,
+            "hasCloseButtonLike": 1 if is_fixed else 0,
+            "siblingCount": rng.randint(1, 8),
+            "siblingDissimilarity": rng.uniform(0.5, 1.0),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    # 5. Hard-negative homogeneous same-origin episode/chapter/pagination <li> buttons (label=0)
+    for i in range(600):
+        is_mobile = rng.random() < 0.7
+        vw, vh = (390, 844) if is_mobile else (1440, 900)
+        ep_num = rng.randint(1, 1500)
+        ep_text = rng.choice([
+            str(ep_num), f"第{ep_num}集", f"EP{ep_num:02d}", f"线路{rng.randint(1,6)}", "HD", "正片", f"第{ep_num}话"
+        ])
+        aug.append({
+            "label": 0,
+            "labelSource": "aug_episode_li_neg",
+            "viewport": "mobile" if is_mobile else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": "li",
+            "id": "",
+            "className": rng.choice(["", "ep-item", "active", random_obf_class(rng)]),
+            "attrs": "",
+            "links": f"https://watch.site.example/p/{rng.randint(1,999)}-1-{ep_num}.html",
+            "imgs": "",
+            "text": ep_text,
+            "x": rng.randint(8, vw - 70),
+            "y": rng.randint(360, 1200),
+            "w": rng.randint(44, 96),
+            "h": rng.randint(28, 44),
+            "position": "static",
+            "zIndex": 0,
+            "opacity": 1.0,
+            "hasShadowOrBorder": rng.choice([0, 1]),
+            "depth": rng.randint(5, 11),
+            "childCount": 1,
+            "textLen": len(ep_text),
+            "linkCount": 1, "crossOriginLinks": 0,
+            "imgCount": 0, "imgAreaRatio": 0.0,
+            "iframeCount": 0, "crossOriginIframe": 0,
+            "hasFullscreenIframe": 0, "iframeAllowMedia": 0, "iframeMaxW": 0, "iframeMaxH": 0,
+            "hasTargetBlank": 0, "hasRelSponsored": 0, "hasRelNofollow": 0,
+            "hasCloseButtonLike": 0,
+            "siblingCount": rng.randint(12, 120),
+            "siblingDissimilarity": rng.uniform(0.0, 0.12),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    return aug
+
+
+def parse_rule_domains_and_paths() -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """
+    Cleanly parses global EasyList/AdGuard/uBlock network rules with:
+      - Two-pass `$badfilter` cancellation
+      - Strict exclusion of domain-scoped (`domain=`, `from=`, `to=`), cosmetic (`elemhide`/`generichide`),
+        param-strip (`removeparam`), redirect/rewrite/header/cookie/popup/document/1p rules
+      - Preserved declared resource type (`script`, `image`, `sub_frame`, `xhr`, etc.)
+    """
+    domains: dict[str, str] = {}
+    paths: dict[str, str] = {}
+    dom_re = re.compile(r"^\|\|([a-z0-9.-]+\.[a-z]{2,})(\^|\/.*)?$", re.I)
+
+    skip_prefixes = (
+        "domain=", "from=", "to=", "csp=", "denyallow=", "removeparam",
+        "redirect=", "redirect-rule=", "replace=", "cookie=", "header=",
+        "permissions=", "referrerpolicy=",
+    )
+    skip_exact = {
+        "popup", "popunder", "badfilter", "document", "doc", "~third-party",
+        "~3p", "first-party", "1p", "elemhide", "ehide", "generichide", "ghide",
+        "specifichide", "shide", "stealth", "jsinject", "urlblock", "content",
+        "all", "noop", "media", "font", "stylesheet", "websocket",
+    }
+    rt_map = {
+        "script": "script", "image": "image", "subdocument": "sub_frame",
+        "xmlhttprequest": "xhr", "xhr": "xhr", "ping": "ping",
+    }
+
+    def etld1_local(h: str) -> str:
+        parts = h.lower().split(".")
+        if len(parts) <= 2:
+            return h.lower()
+        l2 = ".".join(parts[-2:])
+        if l2 in {"com.cn", "net.cn", "org.cn", "co.uk", "co.jp", "com.hk", "com.tw"} and len(parts) >= 3:
+            return ".".join(parts[-3:])
+        return l2
+
+    def canon_key(line_s: str) -> str:
+        if "$" not in line_s or line_s.startswith("/"):
+            return line_s.lower()
+        b, o = line_s.rsplit("$", 1)
+        op = sorted(x.strip().lower() for x in o.split(",") if x.strip() and x.strip().lower() != "badfilter")
+        return f"{b.lower()}${','.join(op)}" if op else b.lower()
+
+    all_lines: list[str] = []
+    badfilter_keys: set[str] = set()
+    for p in sorted(RULES_DIR.glob("*.txt")):
+        with p.open("r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith(("!", "[", "@@", "#")) or "##" in s or "#@#" in s or "#?#" in s or "#$#" in s or "#%#" in s:
+                    continue
+                all_lines.append(s)
+                if "$" in s and not s.startswith("/"):
+                    op_list = [x.strip().lower() for x in s.rsplit("$", 1)[1].split(",")]
+                    if "badfilter" in op_list:
+                        badfilter_keys.add(canon_key(s))
+
+    for s in all_lines:
+        if canon_key(s) in badfilter_keys:
+            continue
+        parts = s.rsplit("$", 1) if ("$" in s and not s.startswith("/")) else [s]
+        body = parts[0]
+        opts = parts[1].lower() if len(parts) > 1 else ""
+        opt_list = [x.strip() for x in opts.split(",") if x.strip()] if opts else []
+        if any(o in skip_exact or any(o.startswith(px) for px in skip_prefixes) for o in opt_list):
+            continue
+        declared_rts = [rt_map[o] for o in opt_list if o in rt_map]
+        declared_rt = declared_rts[0] if declared_rts else ""
+
+        m = dom_re.match(body)
+        if m:
+            d = m.group(1).lower()
+            tail = m.group(2) or ""
+            if "*" in d or len(d) > 64:
+                continue
+            if etld1_local(d) in MAJOR_CONTENT_CDNS:
+                continue
+            if not tail or tail == "^":
+                if d not in domains:
+                    domains[d] = declared_rt
+            elif tail.startswith("/") and "*" not in tail and len(tail) >= 5:
+                clean_tail = tail[:-1] if tail.endswith("^") else tail
+                if "^" not in clean_tail:
+                    url = f"https://{d}{clean_tail}"
+                    if url not in paths:
+                        paths[url] = declared_rt
+    return sorted(domains.items()), sorted(paths.items())
+
+
+def generate_net_train_enrichment(
+    real_train: list[dict],
+    heldout_req_etlds: set[str],
+) -> list[dict]:
+    """
+    Distribution-matched & shortcut-free network training enrichment:
+      1. REAL crawled requests are the primary backbone (no massive synthetic-path override!)
+      2. SYMMETRIC domain-masked augmentation on BOTH real positives AND real negatives
+         using identical neutral host pool (eliminates synthetic-host shortcut completely!)
+      3. Modest filter-list domain enrichment (4,000 domains) paired with REAL crawled ad paths
+         (not artificial templates!)
+      4. Modest hard-negative lexical traps (1,500) using realistic diverse hostnames.
+    """
+    rng = random.Random(1337)
+    extra: list[dict] = []
+
+    def etld1(host: str) -> str:
+        parts = host.lower().split(".")
+        if len(parts) <= 2:
+            return host.lower()
+        l2 = ".".join(parts[-2:])
+        if l2 in {"com.cn", "net.cn", "org.cn", "co.uk", "co.jp", "com.hk", "com.tw"} and len(parts) >= 3:
+            return ".".join(parts[-3:])
+        return l2
+
+    real_pos = [r for r in real_train if r["label"] == 1]
+    real_neg = [r for r in real_train if r["label"] == 0]
+
+    # Collect genuine ad path+query tails from real crawled positives
+    real_ad_tails: list[tuple[str, str]] = []
+    for r in real_pos:
+        parts = r["url"].split("/", 3)
+        if len(parts) == 4 and len(parts[3]) >= 6:
+            real_ad_tails.append(("/" + parts[3], r["resourceType"]))
+
+    # 1. Symmetric domain-masked clones of REAL positives AND REAL negatives!
+    #    Using the EXACT SAME neutral host pool for both classes forces pure path+query+context learning!
+    neutral_hosts = [
+        "cdn.alpha-web.net", "static.beta-media.com", "edge.gamma-hub.org",
+        "img.delta-news.cn", "api.epsilon-cloud.io", "s1.zeta-portal.net",
+        "assets.eta-site.com", "res.theta-app.cn",
+    ]
+    for r in rng.sample(real_pos, min(len(real_pos), 2200)):
+        parts = r["url"].split("/", 3)
+        if len(parts) < 4 or len(parts[3]) < 6:
+            continue
+        extra.append({
+            "url": f"https://{rng.choice(neutral_hosts)}/{parts[3]}",
+            "resourceType": r["resourceType"],
+            "isThirdParty": r["isThirdParty"],
+            "label": 1,
+            "reqEtld1": "sym_mask",
+            "labelSource": "aug_sym_mask_pos",
+        })
+    for r in rng.sample(real_neg, min(len(real_neg), 3500)):
+        parts = r["url"].split("/", 3)
+        if len(parts) < 4 or len(parts[3]) < 6:
+            continue
+        extra.append({
+            "url": f"https://{rng.choice(neutral_hosts)}/{parts[3]}",
+            "resourceType": r["resourceType"],
+            "isThirdParty": r["isThirdParty"],
+            "label": 0,
+            "reqEtld1": "sym_mask",
+            "labelSource": "aug_sym_mask_neg",
+        })
+
+    # 2. Modest EasyList/AdGuard domain corpus paired with REAL crawled ad tails (2,200 pos)
+    domains, host_paths = parse_rule_domains_and_paths()
+    safe_domains = [(d, rt) for d, rt in domains if etld1(d) not in heldout_req_etlds]
+    rng.shuffle(safe_domains)
+    for d, declared_rt in safe_domains[:2200]:
+        tail, tail_rt = rng.choice(real_ad_tails) if real_ad_tails else ("/ad.js", "script")
+        extra.append({
+            "url": f"https://{d}{tail}",
+            "resourceType": declared_rt or tail_rt,
+            "isThirdParty": 1,
+            "label": 1,
+            "reqEtld1": etld1(d),
+            "labelSource": "rule_domain_real_tail",
+        })
+
+    # 2b. Canonical ad/tracking path+query patterns on neutral hosts (CNAME-cloaking invariance!)
+    cname_ad_tails = [
+        ("/gampad/ads?iu=/12345/mobile_top&sz=320x50&gdfp_req=1&correlator=918273", "xhr"),
+        ("/gampad/ads?iu=/8812/home_banner&sz=300x250&gdfp_req=1&cust_params=slot%3D1", "xhr"),
+        ("/pagead/js/adsbygoogle.js?client=ca-pub-1234567890", "script"),
+        ("/pagead/aclk?sa=L&ai=C89a&adurl=https://promo.net", "xhr"),
+        ("/tag/js/gpt.js", "script"),
+        ("/openrtb2/auction?bidid=9a8f12c3&slot=sidebar&sz=300x250", "xhr"),
+        ("/px.gif?ch=1&e=0.4192837&imp=1&ord=881273", "image"),
+        ("/pixel.gif?imp=1&cb=9182736&utm_source=feed&cid=4412", "image"),
+        ("/v2/collect?tid=G-91827364&cid=99182.112&ec=impression&beacon=1", "ping"),
+        ("/cpro/ui/cm.js?tu=u391283&di=u391283&posid=12", "script"),
+        ("/api/v1/adslot/fetch?posid=320x50&adid=8812&uid=44f1a2b3", "xhr"),
+        ("/track/event?beacon=1&sid=918273645&fbclid=IwAR12345678901234567890", "ping"),
+        ("/creative/banner_728x90.html?clickid=ab912f30&adunit=top", "sub_frame"),
+    ]
+    for _ in range(1200):
+        tail, rt = rng.choice(cname_ad_tails)
+        extra.append({
+            "url": f"https://{rng.choice(neutral_hosts)}{tail}",
+            "resourceType": rt,
+            "isThirdParty": rng.choice([0, 1]),
+            "label": 1,
+            "reqEtld1": "sym_mask",
+            "labelSource": "aug_cname_ad_path",
+        })
+
+    # 3. Modest explicit host+path rules (1,500 pos) — honoring declared resourceType!
+    rng.shuffle(host_paths)
+    added_hp = 0
+    for u, declared_rt in host_paths:
+        if added_hp >= 1500:
+            break
+        host = u.split("/")[2]
+        if etld1(host) in heldout_req_etlds:
+            continue
+        extra.append({
+            "url": u,
+            "resourceType": declared_rt or rng.choice(["script", "image", "xhr", "sub_frame"]),
+            "isThirdParty": 1,
+            "label": 1,
+            "reqEtld1": etld1(host),
+            "labelSource": "rule_hostpath",
+        })
+        added_hp += 1
+
+    # 4. Balanced hard-negative benign 3P CDN scripts/styles/images (5,000 neg, including CN & Global CDNs!)
+    benign_hosts = [
+        "cdn.jsdelivr.net", "unpkg.com", "fonts.gstatic.com", "fonts.googleapis.com",
+        "images.unsplash.com", "avatars.githubusercontent.com", "docs.python.org",
+        "static.rust-lang.org", "media.wikimedia.org", "static.zhimg.com", "pic1.zhimg.com",
+        "p3-juejin.byteimg.com", "s1.hdslb.com", "i0.hdslb.com", "cdn.bootcdn.net", "res.wx.qq.com",
+        "wx1.sinaimg.cn", "wx2.sinaimg.cn", "wx3.sinaimg.cn", "wx4.sinaimg.cn",
+        "tvax1.sinaimg.cn", "tvax2.sinaimg.cn", "tvax3.sinaimg.cn", "tvax4.sinaimg.cn",
+        "h5.sinaimg.cn", "img.alicdn.com", "gw.alicdn.com", "g.alicdn.com",
+        "i.imgur.com", "d1a2b3c4d5e6f7.cloudfront.net", "img14.360buyimg.com",
+        "p3-sign.douyinpic.com", "mmbiz.qpic.cn", "img9.doubanio.com",
+    ] + neutral_hosts
+    hard_neg_paths = [
+        "/js/header-navigation.min.js", "/assets/download-manager-v2.js",
+        "/static/upload-progress-bar.css", "/api/v2/user/address/list?page=1",
+        "/images/hero-banner-welcome.webp", "/components/modal-popup-menu.mjs",
+        "/icons/verified-badge-blue.svg", "/js/thread-reader-loader.js",
+        "/media/podcast-episode-42-broadcast.mp3", "/css/bootstrap-standard-shadow.min.css",
+        "/api/music/tracklist/album/8812", "/static/adapter-compatibility-layer.js",
+        "/fonts/Inter-Regular.woff2", "/static/video-player-controls.js",
+        "/public/common/toolbar/js/toolbar-2.1.4.js", "/release/fe/public/js/chunk/common.709c9382.js",
+        "/release/fe/public/js/runtime.425411eb.js", "/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+        "/static/js/vendor-react-dom.8a1f2c.min.js", "/assets/css/app-theme-dark.min.css",
+        "/orj480/006pIKb7gy1ijuywt1zbaj30u01hcgng.jpg",
+        "/orj360/008AvaMSgy1ijyzjdlu33j30m80u0abc.jpg",
+        "/mw2000/0079c57Wly1iijfjxn1e8j30u0140k2a.jpg",
+        "/crop.0.0.1080.1080.180/006pIKb7ly8ih85keu8z2j30u00u0acz.jpg?KID=imgbed,tva&Expires=1766680000&ssig=abc123",
+        "/imgextra/i1/2200123456789/O1CN01abc123_!!2200123456789.jpg_460x460q90.jpg_.webp",
+        "/v2-a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6_720w.jpg?source=1940ef5c",
+        "/bfs/archive/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6.jpg@672w_378h_1c.webp",
+    ]
+    for _ in range(5000):
+        h = rng.choice(benign_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        p = rng.choice(hard_neg_paths)
+        rt = "image" if any(ext in p for ext in (".jpg", ".webp", ".png", ".svg", ".jpeg")) else rng.choice(["script", "stylesheet", "font", "xhr"])
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": rt,
+            "isThirdParty": 1 if rng.random() < 0.85 else 0,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_hard_neg_net",
+        })
+
+    return extra
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def main() -> None:
+    PACK_DIR.mkdir(parents=True, exist_ok=True)
+
+    # --- 1. DOM dataset (strict domain-disjoint split on pageEtld1) ---
+    dom_raw = load_jsonl([
+        RAW_DIR / "dom_crawled.jsonl",
+        RAW_DIR / "dom_inner.jsonl",
+        DIVERSE_RAW_DIR / "diverse_dom.jsonl",
+    ])
+    dom_splits: dict[str, list[dict]] = defaultdict(list)
+    for r in dom_raw:
+        sp = assign_split(r.get("pageEtld1") or r.get("pageHost") or "")
+        dom_splits[sp].append(r)
+
+    # Merge 100 online movie/TV streaming sites (homepages + play pages) using stratified domain-disjoint split!
+    movie_split_map: dict[str, str] = {}
+    if MOVIE_SPLIT_FILE.exists():
+        movie_split_map = json.loads(MOVIE_SPLIT_FILE.read_text(encoding="utf-8")).get("splits", {})
+
+    # Add crawled CN mobile media clean DOM examples (m.weibo.cn, m.bilibili.com, zhihu, etc.) into train
+    cn_mobile_dom = load_jsonl([RAW_DIR / "cn_mobile_dom.jsonl"])
+    for r in cn_mobile_dom:
+        dom_splits["train"].append(r)
+        if r.get("label") == 0:
+            dom_splits["train"].append(r)  # 2x weight to lock in zero false positives on CN social/media feeds!
+
+    # Add newly crawled 2-hop real video/anime/movie playback pages (holding out dm84.top as unseen test!)
+    video_players_dom = load_jsonl([RAW_DIR / "video_players_dom.jsonl"])
+    for r in video_players_dom:
+        dom = r.get("siteDomain") or r.get("pageEtld1") or ""
+        if dom == "dm84.top":
+            # Hold dm84.top strictly unseen in test to prove genuine zero-shot generalization!
+            dom_splits["test"].append(r)
+        else:
+            sp = assign_movie_split(dom) if dom else "train"
+            dom_splits[sp].append(r)
+            if sp == "train" and r.get("labelSource") in ("video_player_iframe", "video_player_wrapper"):
+                # 4x weight on real crawled video player iframes & wrappers
+                for _ in range(3):
+                    dom_splits["train"].append(r)
+            elif sp == "train" and r.get("labelSource") == "video_page_li":
+                dom_splits["train"].append(r)
+
+    movie_dom_raw = load_jsonl([MOVIE_RAW_DIR / "movie_dom.jsonl", MOVIE_RAW_DIR / "movie_play_dom.jsonl"])
+    movie_dom_counts = defaultdict(int)
+    for r in movie_dom_raw:
+        dom = r.get("pageEtld1") or r.get("pageHost") or "unknown"
+        sp = movie_split_map.get(dom, assign_movie_split(dom))
+        dom_splits[sp].append(r)
+        movie_dom_counts[sp] += 1
+        if sp == "train":
+            # Oversample zero-rule streaming ads 3x & protected movie posters/players 2x!
+            if r.get("label") == 1 and not r.get("matchedByRule"):
+                dom_splits["train"].append(r)
+                dom_splits["train"].append(r)
+            elif r.get("isProtectedMedia"):
+                dom_splits["train"].append(r)
+
+    dom_aug = generate_dom_train_augmentations(dom_splits["train"])
+    dom_train = dom_splits["train"] + dom_aug
+    dom_val = dom_splits["val"]
+    dom_test = dom_splits["test"]
+
+    # --- 2. Network dataset (strict domain-disjoint split on reqEtld1) ---
+    net_raw = load_jsonl([
+        RAW_DIR / "net_crawled.jsonl",
+        RAW_DIR / "net_inner.jsonl",
+        DIVERSE_RAW_DIR / "diverse_net.jsonl",
+        RAW_DIR / "cn_mobile_net.jsonl",
+        RAW_DIR / "video_players_net.jsonl",
+    ])
+    movie_net_raw = load_jsonl([MOVIE_RAW_DIR / "movie_net.jsonl", MOVIE_RAW_DIR / "movie_play_net.jsonl"])
+    net_dedup: dict[tuple, dict] = {}
+    for src_tag, arr in [("general", net_raw), ("movie", movie_net_raw)]:
+        for r in arr:
+            key = (r["url"], r["resourceType"], int(r["isThirdParty"]))
+            prev = net_dedup.get(key)
+            if prev is None or r["label"] > prev["label"]:
+                item = dict(r)
+                item["_src"] = src_tag
+                net_dedup[key] = item
+
+    net_splits: dict[str, list[dict]] = defaultdict(list)
+    heldout_req_etlds: set[str] = set()
+    for r in net_dedup.values():
+        dom = r.get("reqEtld1") or r.get("reqHost") or ""
+        sp = movie_split_map.get(dom, assign_movie_split(dom)) if r.get("_src") == "movie" else assign_split(dom)
+        net_splits[sp].append(r)
+        if sp != "train" and dom:
+            heldout_req_etlds.add(dom)
+
+    net_extra = generate_net_train_enrichment(net_splits["train"], heldout_req_etlds)
+    net_train = net_splits["train"] + net_extra
+    net_val = net_splits["val"]
+    net_test = net_splits["test"]
+
+    write_jsonl(PACK_DIR / "dom_train.jsonl", dom_train)
+    write_jsonl(PACK_DIR / "dom_val.jsonl", dom_val)
+    write_jsonl(PACK_DIR / "dom_test.jsonl", dom_test)
+    write_jsonl(PACK_DIR / "net_train.jsonl", net_train)
+    write_jsonl(PACK_DIR / "net_val.jsonl", net_val)
+    write_jsonl(PACK_DIR / "net_test.jsonl", net_test)
+
+    stats = {
+        "dom": {
+            "raw_total": len(dom_raw),
+            "train": len(dom_train),
+            "train_pos": sum(r["label"] for r in dom_train),
+            "val": len(dom_val),
+            "val_pos": sum(r["label"] for r in dom_val),
+            "test": len(dom_test),
+            "test_pos": sum(r["label"] for r in dom_test),
+        },
+        "net": {
+            "raw_total": len(net_raw),
+            "raw_dedup": len(net_dedup),
+            "train": len(net_train),
+            "train_pos": sum(r["label"] for r in net_train),
+            "val": len(net_val),
+            "val_pos": sum(r["label"] for r in net_val),
+            "test": len(net_test),
+            "test_pos": sum(r["label"] for r in net_test),
+        },
+    }
+    (PACK_DIR / "dataset_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+
+    tar_path = PACK_DIR / "dataset_bundle.tar.gz"
+    with tarfile.open(tar_path, "w:gz") as tar:
+        for fn in [
+            "dom_train.jsonl", "dom_val.jsonl", "dom_test.jsonl",
+            "net_train.jsonl", "net_val.jsonl", "net_test.jsonl",
+            "dataset_stats.json",
+        ]:
+            tar.add(PACK_DIR / fn, arcname=fn)
+
+    print(f"[dataset] Packed {tar_path} ({tar_path.stat().st_size / 1024 / 1024:.2f} MB)")
+    print(json.dumps(stats, indent=2))
+
+
+if __name__ == "__main__":
+    main()

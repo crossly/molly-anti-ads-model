@@ -1,0 +1,10 @@
+node_modules/
+data/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+packages/*/dist/
+packages/chrome-ext/dist/
+packages/molly-adapter/dist/

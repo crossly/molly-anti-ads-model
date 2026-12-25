@@ -1,0 +1,12 @@
+{
+  "name": "@molly/anti-ads-chrome-ext",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@molly/anti-ads-core": "1.0.0"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

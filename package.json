@@ -1,0 +1,28 @@
+{
+  "name": "molly-anti-ads-model",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "description": "Ultra-compact (847 KB INT8 distilled) cross-platform on-device AI ad detection models (DOM + Network) & zero-dependency TypeScript inference SDK for Molly Browser (HarmonyOS NEXT) and Chrome MV3.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crossly/molly-anti-ads-model.git"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/chrome-ext",
+    "packages/molly-adapter",
+    "collector"
+  ],
+  "scripts": {
+    "build:core": "npm --workspace=packages/core run build",
+    "build:ext": "npm --workspace=packages/chrome-ext run build",
+    "build:molly": "npm --workspace=packages/molly-adapter run build",
+    "build": "npm run build:core && npm run build:ext && npm run build:molly",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
