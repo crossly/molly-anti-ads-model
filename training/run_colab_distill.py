@@ -101,7 +101,7 @@ def main() -> None:
             if net_m_path.exists() and (models_dir / "metrics.json").exists():
                 cur_m = json.loads((models_dir / "metrics.json").read_text(encoding="utf-8"))
                 new_m = json.loads(net_m_path.read_text(encoding="utf-8"))
-                cur_m["version"] = "8.0.0-distilled"
+                cur_m["version"] = "9.0.0-distilled"
                 cur_m["gpu"] = new_m["gpu"]
                 cur_m["net"] = new_m["net"]
                 comb = cur_m["dom"]["artifact"]["bytes"] + cur_m["net"]["artifact"]["bytes"]

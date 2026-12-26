@@ -25,6 +25,7 @@ MOVIE_RAW_DIR = ROOT / "data" / "clean_raw"
 DIVERSE_RAW_DIR = ROOT / "data" / "clean_raw"
 MOVIE_SPLIT_FILE = ROOT / "data" / "movie_raw" / "movie_domain_splits.json"
 RULES_DIR = ROOT / "data" / "rules"
+AUDIT_DIR = ROOT / "data" / "audit"
 PACK_DIR = ROOT / "data" / "packed"
 
 MAJOR_CONTENT_CDNS = {
@@ -764,6 +765,271 @@ def generate_net_train_enrichment(
             "labelSource": "aug_companion_api_neg",
         })
 
+    # 7. v9 Parent-eTLD Debiasing: Same-Parent Benign Business Subdomains & Paths (5,500 neg + 400 contrastive pos)
+    #    Cures telemetry-heavy parent domain leakage (e.g. microsoft.com, tencent.com, linkedin.com, samsung.com,
+    #    media-amazon.com) onto innocent sibling business subdomains (mall.*, video.*, files.*, help.*, ws.*, release.*).
+    enterprise_etlds = [
+        "microsoft.com", "microsoftonline.com", "live.com", "office.com", "azure.com",
+        "amazon.com", "media-amazon.com", "linkedin.com", "samsung.com", "google.com",
+        "apple.com", "adobe.com", "salesforce.com", "oracle.com", "ibm.com", "cisco.com",
+        "intel.com", "nvidia.com", "sony.com", "netflix.com", "spotify.com", "uber.com",
+        "airbnb.com", "paypal.com", "stripe.com", "shopify.com", "zoom.us", "slack.com",
+        "dropbox.com", "atlassian.com", "cloudflare.com", "github.com", "reddit.com",
+        "ebay.com", "walmart.com", "nike.com", "booking.com", "expedia.com", "roblox.com",
+        "vimeo.com", "bbc.com", "nytimes.com", "yandex.ru",
+        "tencent.com", "qq.com", "tencent-cloud.com", "tencent-cloud.cn",
+        "alibaba.com", "aliyun.com", "taobao.com", "tmall.com", "bytedance.com", "douyin.com",
+        "huawei.com", "dbankcloud.com", "dbankcdn.cn", "baidu.com", "jd.com",
+        "netease.com", "163.com", "sina.com.cn", "weibo.com", "bilibili.com", "zhihu.com",
+        "meituan.com", "ctrip.com", "mi.com", "xiaomi.com", "pinduoduo.com", "kuaishou.com",
+        "xiaohongshu.com", "csdn.net", "didiglobal.com", "360.cn", "sohu.com",
+        "example-enterprise.org", "cloud-workspace.net", "portal-services.io",
+    ]
+    biz_subdomain_templates = [
+        # (subdomains, paths, resource_type)
+        (["mall", "shop", "cart", "order", "store"], [
+            "/item/v2/sku?id=10086", "/item/v2/sku?sku_id=98213", "/api/cart/items",
+            "/v1/product/detail?id=8812", "/order/v2/list?page=1&size=20", "/v2/inventory/check?item_id=4421",
+        ], "xhr"),
+        (["play", "video", "live", "stream", "vod"], [
+            "/live/room/info?room_id=9912", "/api/playurl?cid=881273&qn=80",
+            "/v2/vod/manifest?vid=4412&fmt=hls", "/player/v1/chapters?cid=7721",
+            "/api/v1/stream/quality?room_id=5521",
+        ], "xhr"),
+        (["files", "oss", "upload", "storage", "drive"], [
+            "/files/v2/metadata/doc_9912", "/v1/objects/presign?bucket=docs",
+            "/drive/v2/folders/list", "/storage/v1/chunk/status", "/files/v1/download/token",
+        ], "xhr"),
+        (["help", "docs", "wiki", "support", "kb"], [
+            "/help/faq/list.json", "/docs/v2/sidebar.json", "/kb/api/articles?lang=zh-CN",
+            "/support/v1/categories.json", "/wiki/v2/search?q=setup",
+        ], "xhr"),
+        (["ws", "im", "msg", "chat", "notify"], [
+            "/msg/unread/count", "/im/v1/conversations", "/chat/v2/history?room=42",
+            "/notifications/v1/badge/count", "/im/v2/presence/sync",
+        ], "xhr"),
+        (["release", "download", "dl", "update"], [
+            "/update/check?version=2.4.1", "/releases/latest/manifest.json",
+            "/api/v1/packages/checksum", "/update/v2/channel/stable.json",
+        ], "xhr"),
+        (["suggest", "so", "search"], [
+            "/v2/query?keyword=browser&page=1", "/api/v1/autocomplete?q=harmony",
+            "/search/v2/results?q=docs&limit=20",
+        ], "xhr"),
+        (["pay", "billing", "wallet", "cashier"], [
+            "/billing/invoice/list", "/wallet/balance", "/v1/checkout/session",
+            "/pay/v2/methods", "/billing/v1/subscription/status",
+        ], "xhr"),
+        (["gw", "api", "cloud", "console", "dashboard", "config", "flags"], [
+            "/v2/config/init", "/v1/user/profile", "/dashboard/overview",
+            "/console/v1/projects/list", "/i18n/zh-CN/common.json", "/flags/sdk/eval",
+        ], "xhr"),
+        (["accounts", "auth", "oauth", "sso", "id", "login"], [
+            "/auth/csrf", "/oauth2/token", "/api/v1/session/check", "/sso/verify",
+            "/savedusers?appid=10fa57ef&idpflag=proxy", "/oauth2/authorize?response_type=code",
+        ], "xhr"),
+        (["sec", "captcha", "res", "s1", "static"], [
+            "/captcha/v2/widget.min.js", "/assets/vendor.a1b2c3d4e5f6.min.js",
+            "/dist/runtime.8a7b6c5d.js", "/static/css/app.91ab23cd45ef.css",
+        ], "script"),
+    ]
+    for _ in range(5200):
+        dom = rng.choice(enterprise_etlds)
+        if dom in heldout_req_etlds:
+            continue
+        subs, paths, rt = rng.choice(biz_subdomain_templates)
+        sub = rng.choice(subs)
+        p = rng.choice(paths)
+        if p.endswith(".css"):
+            rt = "stylesheet"
+        extra.append({
+            "url": f"https://{sub}.{dom}{p}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": dom,
+            "labelSource": "aug_v9_enterprise_debias_neg",
+        })
+
+    # 7b. Amazon/Cloud mixed-case alphanumeric SPA sash JS bundles (300 neg) vs showads contrastive (150 pos)
+    alnum = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sash_chunks = ["page-landing", "client", "app", "vendors", "runtime", "player", "catalog", "detail"]
+    sash_hosts = ["m.media-amazon.com", "images-na.ssl-images-amazon.com", "static.media-portal.net", "assets.video-edge.org"]
+    for i in range(300):
+        h = rng.choice(sash_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        tok = "".join(rng.choices(alnum, k=rng.randint(12, 18)))
+        h8 = "".join(rng.choices(hex_chars, k=8))
+        ch = rng.choice(sash_chunks)
+        q = f"?DVWebClient_{ch}.{h8}.js" if i % 2 == 0 else ""
+        extra.append({
+            "url": f"https://{h}/images/S/sash/{tok}.js{q}",
+            "resourceType": "script",
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v9_sash_spa_neg",
+        })
+    for _ in range(150):
+        h = rng.choice(sash_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        p = rng.choice([
+            "/images/G/01/csm/showads.v2.js?wpstealthadsjs=1&_=-banner-ads-",
+            "/images/G/01/ads/adframe_render.min.js?slot=top&imp=1",
+            "/images/G/01/csm/beacon-track.js?cid=99182&event=impression",
+        ])
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": rng.choice(["script", "fetch"]),
+            "isThirdParty": 1,
+            "label": 1,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v9_sash_ad_contrast_pos",
+        })
+
+    # 8. v9 Apex (Bare 2-Label, subdomain_count=0) CDN Hard Negatives (2,500 neg) + Contrastive Tracker Positives (350 pos)
+    #    Cures bare-domain CDN false positives (cdn-go.cn, cdn-apple.com, unpkg.com, esm.sh, csdnimg.cn) on JSON/JS/CSS!
+    apex_cdn_hosts = [
+        "cdn-go.cn", "cdn-apple.com", "unpkg.com", "esm.sh", "csdnimg.cn",
+        "alicdn.com", "gtimg.com", "sinaimg.cn", "hdslb.com", "zhimg.com",
+        "360buyimg.com", "bdstatic.com", "bootcdn.net", "jsdelivr.net",
+        "b-cdn.net", "fastly.net", "akamaihd.net", "fbcdn.net", "twimg.com",
+        "ytimg.com", "rbxcdn.com", "ctfassets.net", "shopify.com",
+        "static-cdn.org", "edge-assets.net", "pkg-mirror.io", "web-bundle.cn",
+        "media-edge.co", "esm-registry.dev", "cdn-assets.app",
+    ]
+    apex_benign_paths = [
+        ("/static/i18n/zh-CN.20261226.json", "xhr"),
+        ("/static/i18n/en-US.json", "xhr"),
+        ("/config/manifest.v2.json", "xhr"),
+        ("/package.json", "xhr"),
+        ("/api/v1/locale/messages.json", "xhr"),
+        ("/assets/vendor.{h12}.min.js", "script"),
+        ("/static/app/202612261122/js/{n}.{h20}.js", "script"),
+        ("/react@19.0.0/esm/react.production.min.js", "script"),
+        ("/vue@3.5.0/dist/vue.runtime.esm-browser.prod.js", "script"),
+        ("/static/css/main.{h12}.css", "stylesheet"),
+        ("/images/2026/12/hero-banner-1280x720.webp", "image"),
+        ("/fonts/Inter-Variable.woff2", "font"),
+    ]
+    for _ in range(2500):
+        h = rng.choice(apex_cdn_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        p_tpl, rt = rng.choice(apex_benign_paths)
+        h12 = "".join(rng.choices(hex_chars, k=12))
+        h20 = "".join(rng.choices(hex_chars, k=20))
+        p = p_tpl.format(h12=h12, h20=h20, n=rng.randint(0, 60))
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v9_apex_cdn_neg",
+        })
+    apex_tracker_paths = [
+        ("/tam/aegis-sdk/latest/aegis.f.min.js", "script"),
+        ("/common/aplus.js", "script"),
+        ("/cdn/js/gtm.{h8}.js", "script"),
+        ("/publisher/f12226f1/truereachAdRender.js", "script"),
+        ("/sdk/analytics-tracker.min.js", "script"),
+        ("/v2/telemetry/beacon?cid=918273&event=pv", "xhr"),
+        ("/ads/prebid-auction.min.js", "script"),
+    ]
+    for _ in range(350):
+        h = rng.choice(apex_cdn_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        p_tpl, rt = rng.choice(apex_tracker_paths)
+        h8 = "".join(rng.choices(hex_chars, k=8))
+        extra.append({
+            "url": f"https://{h}{p_tpl.format(h8=h8)}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 1,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v9_apex_cdn_tracker_pos",
+        })
+
+    # 9. v9 OAuth/SSO Scripts & Sub-Frames + Benign 3P CDN Video Media (.mp4/.webm) + Combo Scripts (1,600 neg)
+    oauth_sso_samples = [
+        ("accounts.google.com", "/gsi/client?hl=en", "script"),
+        ("accounts.google.com", "/gsi/client", "script"),
+        ("accounts.google.com", "/gsi/button?type=standard&theme=outline", "sub_frame"),
+        ("accounts.google.com", "/o/oauth2/iframe", "sub_frame"),
+        ("appleid.cdn-apple.com", "/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js", "script"),
+        ("login.microsoftonline.com", "/savedusers?appid=10fa57ef&idpflag=proxy", "sub_frame"),
+        ("login.live.com", "/Me.srf?wa=wsignin1.0&idpflag=indirect", "sub_frame"),
+        ("sso.passport.yandex.ru", "/push?uuid=324d8132", "sub_frame"),
+        ("js.stripe.com", "/v3/", "script"),
+        ("challenges.cloudflare.com", "/turnstile/v0/api.js", "script"),
+        ("www.recaptcha.net", "/recaptcha/api.js", "script"),
+    ]
+    for _ in range(600):
+        h, p, rt = rng.choice(oauth_sso_samples)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v9_oauth_sso_neg",
+        })
+
+    media_cdn_hosts = [
+        "videos.ctfassets.net", "qcloudimg.tencent-cloud.cn", "bunny-reddit.b-cdn.net",
+        "github.githubassets.com", "cdn.jsdelivr.net", "s1.hdslb.com", "g.alicdn.com",
+        "d1a2b3c4d5e6f7.cloudfront.net", "media.wikimedia.org", "static.media-edge.net",
+    ]
+    for _ in range(600):
+        h = rng.choice(media_cdn_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        h16 = "".join(rng.choices(hex_chars, k=16))
+        ext = rng.choice(["mp4", "webm", "m3u8"])
+        p = rng.choice([
+            f"/raw/{h16}.{ext}",
+            f"/assets/hero-light-{h16}.{ext}",
+            f"/media/demo-animation-{rng.randint(1,20)}.{ext}",
+            f"/video/product-showcase-{h16}.{ext}",
+        ])
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": "media",
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v9_cdn_media_neg",
+        })
+
+    combo_hosts = [
+        "website.alyasset.com", "www.redditstatic.com", "misc.360buyimg.com",
+        "g.alicdn.com", "s1.hdslb.com", "static.assets-combo.net",
+    ]
+    for _ in range(400):
+        h = rng.choice(combo_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        p = rng.choice([
+            "/npm.combo/@ali/~~hmod-box/0.1.0/index.js,hmod-footer/0.1.3/index.js,hmod-grid/0.1.2/index.js",
+            "/js/concat?prefix=en-US/&chunks=BMlnvMqNfR,CXchSRezua&dictionary=dictionary_default",
+            "/??mtd/pc/common/js/o2_ua.js,mtd/pc/base/1.0.0/event.js?v=20261226",
+            "/combo?assets/vendor.js&assets/app.js&assets/ui.js",
+        ])
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": "script",
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v9_combo_script_neg",
+        })
+
     return extra
 
 
@@ -863,6 +1129,47 @@ def main() -> None:
         net_splits[sp].append(r)
         if sp != "train" and dom:
             heldout_req_etlds.add(dom)
+
+    # Ingest live World Top-500 & CN top crawled third-party requests (strictly excluding heldout_req_etlds!)
+    live_top500_path = AUDIT_DIR / "top500_live_requests.jsonl"
+    if live_top500_path.exists():
+        zero_rule_tracker_re = re.compile(
+            r"(aegis|aplus\.js|/gtm\.|truereach|snssdk\.com|volceapplog|gepush|liveperson|showads|"
+            r"/beacon|logger-preset|cookiebot|transcend|tinypass|spv\.js|fengkongcloud|sentry|"
+            r"px-cloud|hsforms|analytics|telemetry|pixel|track|metrics|/collect|/report|/stat\.|/log\.js|/csm/)",
+            re.IGNORECASE,
+        )
+        added_live_pos = 0
+        added_live_neg = 0
+        for row in load_jsonl([live_top500_path]):
+            u = row.get("url") or ""
+            rt = row.get("rt") or "other"
+            dom = row.get("etld") or ""
+            if not u or not dom or dom in heldout_req_etlds:
+                continue
+            if rt == "document":
+                continue  # Never train subresource shield on top-level document navigations
+            if row.get("ruleBlocked"):
+                net_splits["train"].append({
+                    "url": u,
+                    "resourceType": rt,
+                    "isThirdParty": 1,
+                    "label": 1,
+                    "reqEtld1": dom,
+                    "labelSource": "live_top500_rule_pos",
+                })
+                added_live_pos += 1
+            elif not zero_rule_tracker_re.search(u):
+                net_splits["train"].append({
+                    "url": u,
+                    "resourceType": rt,
+                    "isThirdParty": 1,
+                    "label": 0,
+                    "reqEtld1": dom,
+                    "labelSource": "live_top500_benign_neg",
+                })
+                added_live_neg += 1
+        print(f"[dataset] Ingested live Top-500 requests into train: +{added_live_pos} pos, +{added_live_neg} benign neg (0 heldout leakage)")
 
     net_extra = generate_net_train_enrichment(net_splits["train"], heldout_req_etlds)
     net_train = net_splits["train"] + net_extra
