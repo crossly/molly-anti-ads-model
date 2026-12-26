@@ -92,6 +92,12 @@ const AD_SIZE_URL_RE =
 const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 const IPV4_RE = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/;
 const LONG_HEX_B64_RE = /[A-Za-z0-9_-]{36,}/;
+const PURE_LONG_DIGITS_RE = /^\d{8,}$/;
+const HEX_HASH_RE = /^[0-9a-f]{8,}$/;
+const HAS_DIGIT_RE = /[0-9]/;
+const HAS_HEX_ALPHA_RE = /[a-f]/;
+const HAS_ALPHA_RE = /[a-z]/;
+const ALNUM_RUN_RE = /[a-z0-9]+/g;
 const WORD_SPLIT_RE = /[^a-z0-9\u4e00-\u9fff]+/;
 const ASCII_WORD_RE = /[a-z0-9]{2,24}/g;
 const CJK_RE = /[\u4e00-\u9fff]/g;
@@ -371,6 +377,19 @@ export function extractDomNumeric(rec: DomObservation): Float32Array {
   return out;
 }
 
+export function isContentHashToken(tok: string): boolean {
+  const n = tok.length;
+  if (n < 8) return false;
+  if (PURE_LONG_DIGITS_RE.test(tok)) return true;
+  if (HEX_HASH_RE.test(tok) && HAS_DIGIT_RE.test(tok) && HAS_HEX_ALPHA_RE.test(tok)) return true;
+  if (n >= 16 && digitRatio(tok) >= 0.35 && HAS_ALPHA_RE.test(tok)) return true;
+  return false;
+}
+
+export function normalizePathHashes(path: string): string {
+  return path.replace(ALNUM_RUN_RE, (m) => (isContentHashToken(m) ? 'h' : m));
+}
+
 export function normalizeResourceType(rt: string): string {
   const s = (rt || '').toLowerCase();
   if (s === 'script') return 'script';
@@ -439,6 +458,7 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
       if (AD_TOKEN_EXACT.has(pathToks[i])) { hasAdTok = 1; break; }
     }
   }
+  const normPath = normalizePathHashes(path);
 
   const numeric = new Float32Array(NUM_NET_FEATURES);
   numeric[0] = obs.isThirdParty ? 1 : 0;
@@ -454,10 +474,10 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
   numeric[15] = Math.min(queryKeys.length / 15, 2);
   numeric[16] = Math.min(Math.log1p(query.length) / 7, 2);
   numeric[17] = Math.min(shannonEntropy(host) / 5, 2);
-  numeric[18] = Math.min(shannonEntropy(path) / 5, 2);
+  numeric[18] = Math.min(shannonEntropy(normPath) / 5, 2);
   numeric[19] = Math.min(shannonEntropy(queryLower.slice(0, 200)) / 5, 2);
   numeric[20] = digitRatio(host);
-  numeric[21] = digitRatio(path);
+  numeric[21] = digitRatio(normPath);
   numeric[22] = IPV4_RE.test(host) ? 1 : 0;
   numeric[23] = hasTracking;
   numeric[24] = AD_SIZE_URL_RE.test(urlLower) ? 1 : 0;
@@ -484,7 +504,10 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
     if (hostToks[i].length >= 2 && add('h:' + hostToks[i].slice(0, 32))) return { numeric, urlIds };
   }
   for (let i = 0; i < Math.min(pathToks.length, 20); i++) {
-    if (pathToks[i].length >= 2 && add('p:' + pathToks[i].slice(0, 32))) return { numeric, urlIds };
+    if (pathToks[i].length >= 2) {
+      const tokNorm = isContentHashToken(pathToks[i]) ? '__hash__' : pathToks[i].slice(0, 32);
+      if (add('p:' + tokNorm)) return { numeric, urlIds };
+    }
   }
   for (let i = 0; i < Math.min(queryKeys.length, 16); i++) {
     if (add('q:' + queryKeys[i].slice(0, 24))) return { numeric, urlIds };
@@ -493,7 +516,7 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
   for (let i = 0; i < cleanHost.length - 3; i++) {
     if (add('hg:' + cleanHost.slice(i, i + 4))) return { numeric, urlIds };
   }
-  const cleanPath = path.slice(0, 80);
+  const cleanPath = normPath.slice(0, 80);
   for (let i = 0; i < cleanPath.length - 3; i++) {
     if (add('pg:' + cleanPath.slice(i, i + 4))) return { numeric, urlIds };
   }

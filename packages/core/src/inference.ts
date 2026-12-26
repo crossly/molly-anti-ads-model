@@ -270,6 +270,7 @@ export class MollyNetModel {
   public readonly meta: MollyBinMeta;
   public readonly urlBuckets: number;
   public readonly urlDim: number;
+  public readonly useMaxPool: boolean;
   private readonly numHidden: number;
   private readonly h1Dim: number;
   private readonly h2Dim: number;
@@ -305,7 +306,9 @@ export class MollyNetModel {
     this.urlBuckets = uBuckets;
     this.urlDim = uDim;
     this.numHidden = shapeOf('num_fc.weight')[0];
-    this.h1Dim = shapeOf('fc1.weight')[0];
+    const [h1Dim, fc1InDim] = shapeOf('fc1.weight');
+    this.h1Dim = h1Dim;
+    this.useMaxPool = fc1InDim === this.numHidden + uDim * 2;
     this.h2Dim = shapeOf('fc2.weight')[0];
 
     this.mean = Float32Array.from(parsed.meta.num_mean);
@@ -336,22 +339,33 @@ export class MollyNetModel {
     geluInPlace(numH);
 
     const uDim = this.urlDim;
-    const concat = new Float32Array(this.numHidden + uDim * 2);
+    const concat = new Float32Array(this.numHidden + (this.useMaxPool ? uDim * 2 : uDim));
     concat.set(numH, 0);
 
     if (urlIds.length > 0) {
       const inv = 1.0 / urlIds.length;
       const meanBase = this.numHidden;
-      const maxBase = this.numHidden + uDim;
-      for (let d = 0; d < uDim; d++) concat[maxBase + d] = -1e9;
-      for (let k = 0; k < urlIds.length; k++) {
-        const id = urlIds[k];
-        const s = this.urlScale[id];
-        const rowOff = id * uDim;
-        for (let d = 0; d < uDim; d++) {
-          const val = this.urlEmb[rowOff + d] * s;
-          concat[meanBase + d] += val * inv;
-          if (val > concat[maxBase + d]) concat[maxBase + d] = val;
+      if (this.useMaxPool) {
+        const maxBase = this.numHidden + uDim;
+        for (let d = 0; d < uDim; d++) concat[maxBase + d] = -1e9;
+        for (let k = 0; k < urlIds.length; k++) {
+          const id = urlIds[k];
+          const s = this.urlScale[id];
+          const rowOff = id * uDim;
+          for (let d = 0; d < uDim; d++) {
+            const val = this.urlEmb[rowOff + d] * s;
+            concat[meanBase + d] += val * inv;
+            if (val > concat[maxBase + d]) concat[maxBase + d] = val;
+          }
+        }
+      } else {
+        for (let k = 0; k < urlIds.length; k++) {
+          const id = urlIds[k];
+          const s = this.urlScale[id] * inv;
+          const rowOff = id * uDim;
+          for (let d = 0; d < uDim; d++) {
+            concat[meanBase + d] += this.urlEmb[rowOff + d] * s;
+          }
         }
       }
     }

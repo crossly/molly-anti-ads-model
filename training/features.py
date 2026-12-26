@@ -67,6 +67,12 @@ AD_SIZE_URL_RE = re.compile(
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.IGNORECASE)
 IPV4_RE = re.compile(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$")
 LONG_HEX_B64_RE = re.compile(r"[A-Za-z0-9_-]{36,}")
+PURE_LONG_DIGITS_RE = re.compile(r"^\d{8,}$")
+HEX_HASH_RE = re.compile(r"^[0-9a-f]{8,}$")
+HAS_DIGIT_RE = re.compile(r"[0-9]")
+HAS_HEX_ALPHA_RE = re.compile(r"[a-f]")
+HAS_ALPHA_RE = re.compile(r"[a-z]")
+ALNUM_RUN_RE = re.compile(r"[a-z0-9]+")
 WORD_SPLIT_RE = re.compile(r"[^a-z0-9\u4e00-\u9fff]+")
 ASCII_WORD_RE = re.compile(r"[a-z0-9]{2,24}")
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
@@ -331,6 +337,25 @@ def extract_dom_numeric(rec: dict) -> list[float]:
     ]
 
 
+def is_content_hash_token(tok: str) -> bool:
+    """Detects build content hashes, long timestamps, or opaque chunk hashes (e.g. dfc90538a57a204f8e39)."""
+    n = len(tok)
+    if n < 8:
+        return False
+    if PURE_LONG_DIGITS_RE.match(tok):
+        return True
+    if HEX_HASH_RE.match(tok) and HAS_DIGIT_RE.search(tok) and HAS_HEX_ALPHA_RE.search(tok):
+        return True
+    if n >= 16 and digit_ratio(tok) >= 0.35 and HAS_ALPHA_RE.search(tok):
+        return True
+    return False
+
+
+def normalize_path_hashes(path: str) -> str:
+    """Replaces content-hash/timestamp segments in URL path with 'h' to eliminate random 4-gram collisions."""
+    return ALNUM_RUN_RE.sub(lambda m: "h" if is_content_hash_token(m.group(0)) else m.group(0), path)
+
+
 def normalize_resource_type(rt: str) -> str:
     s = (rt or "").lower()
     if s in ("script",):
@@ -393,6 +418,7 @@ def extract_net_features(
     host_toks = [t for t in re.split(r"[^a-z0-9]+", host) if t]
     path_toks = [t for t in re.split(r"[^a-z0-9]+", path) if t]
     has_ad_tok = 1.0 if any(t in AD_TOKEN_EXACT for t in host_toks + path_toks) else 0.0
+    norm_path = normalize_path_hashes(path)
 
     numeric = [
         1.0 if is_third_party else 0.0,
@@ -406,10 +432,10 @@ def extract_net_features(
         min(len(query_keys) / 15.0, 2.0),
         min(math.log1p(len(query)) / 7.0, 2.0),
         min(shannon_entropy(host) / 5.0, 2.0),
-        min(shannon_entropy(path) / 5.0, 2.0),
+        min(shannon_entropy(norm_path) / 5.0, 2.0),
         min(shannon_entropy(query_lower[:200]) / 5.0, 2.0),
         digit_ratio(host),
-        digit_ratio(path),
+        digit_ratio(norm_path),
         1.0 if IPV4_RE.match(host) else 0.0,
         has_tracking,
         has_size,
@@ -423,7 +449,7 @@ def extract_net_features(
     ]
     assert len(numeric) == NUM_NET_FEATURES
 
-    # URL hashed token + char 4-gram IDs
+    # URL hashed token + char 4-gram IDs (with content-hash normalization to prevent random hex collisions!)
     seen: set[int] = set()
     ids: list[int] = []
 
@@ -438,8 +464,10 @@ def extract_net_features(
         if len(t) >= 2 and add("h:" + t[:32]):
             return numeric, ids
     for t in path_toks[:20]:
-        if len(t) >= 2 and add("p:" + t[:32]):
-            return numeric, ids
+        if len(t) >= 2:
+            tok_norm = "__hash__" if is_content_hash_token(t) else t[:32]
+            if add("p:" + tok_norm):
+                return numeric, ids
     for k in query_keys[:16]:
         if add("q:" + k[:24]):
             return numeric, ids
@@ -448,8 +476,8 @@ def extract_net_features(
     for i in range(0, max(0, len(clean_host) - 3)):
         if add("hg:" + clean_host[i : i + 4]):
             return numeric, ids
-    # Path char 4-grams
-    clean_path = path[:80]
+    # Hash-normalized path char 4-grams
+    clean_path = norm_path[:80]
     for i in range(0, max(0, len(clean_path) - 3)):
         if add("pg:" + clean_path[i : i + 4]):
             return numeric, ids

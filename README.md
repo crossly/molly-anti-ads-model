@@ -3,10 +3,10 @@
 # molly-anti-ads-model
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
-[![Models: 847 KB INT8](https://img.shields.io/badge/Models-847%20KB%20INT8%20Distilled-brightgreen.svg)](#verified-benchmark-results--v7-distilled)
-[![Latency: <0.04ms](https://img.shields.io/badge/Latency-0.018--0.032%20ms-orange.svg)](#verified-benchmark-results--v7-distilled)
+[![Models: 840 KB INT8](https://img.shields.io/badge/Models-840%20KB%20INT8%20Distilled-brightgreen.svg)](#verified-benchmark-results--v8-distilled)
+[![Latency: <0.04ms](https://img.shields.io/badge/Latency-0.018--0.034%20ms-orange.svg)](#verified-benchmark-results--v8-distilled)
 
-Ultra-compact (**847.4 KB / 0.83 MB total INT8**, **4.23× compressed via Knowledge Distillation + QAD**, zero WASM/ONNX runtime bloat) cross-platform on-device AI ad detection models (**DOM + Layout + Multilingual Semantics** & **Network Request Classification**) built for **[Molly Browser (茉莉浏览器)](https://github.com/crossly/molly-browser)** (HarmonyOS NEXT ArkWeb + ArkTS) and **Chrome Manifest V3 Extensions**.
+Ultra-compact (**839.9 KB / 0.82 MB total INT8**, **4.27× compressed via Knowledge Distillation + QAD**, zero WASM/ONNX runtime bloat) cross-platform on-device AI ad detection models (**DOM + Layout + Multilingual Semantics** & **Network Request Classification**) built for **[Molly Browser (茉莉浏览器)](https://github.com/crossly/molly-browser)** (HarmonyOS NEXT ArkWeb + ArkTS) and **Chrome Manifest V3 Extensions**.
 
 Designed as an **L4 AI Shield** on top of rule-based blockers (EasyList / EasyPrivacy / AdGuard / uBlock): catches zero-rule native feed ads, obfuscated-class popups, Chinese/English sticky app-download bars, and unseen CNAME-cloaked ad requests in **0.018–0.032 ms** per inference — while preserving embedded video players, episode lists, and major image CDNs purely through learned features (zero site-specific hardcoding).
 
@@ -39,29 +39,30 @@ flowchart LR
 
 ---
 
-## Verified Benchmark Results — v7 Distilled
+## Verified Benchmark Results — v8 Distilled
 
 All test metrics are evaluated strictly on **domain-disjoint unseen websites** (zero eTLD+1 overlap with training):
 
-| Model (v7 Distilled) | INT8 `.mollybin` Size | Compression vs v4 Teacher | Unseen-Domain ROC-AUC / PR-AUC | Safe Mode (Prec / Recall / F1 / FPR) | Pure JS/TS Latency | Python ↔ TS Parity |
+| Model (v8 Distilled) | INT8 `.mollybin` Size | Compression vs v4 Teacher | Unseen-Domain ROC-AUC / PR-AUC | Safe Mode / Anti-FP Stress Tests | Pure JS/TS Latency | Python ↔ TS Parity |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`molly-dom-v1`** *(56-dim DOM + Layout + CN/EN Text)* | **498.3 KB** (`0.487 MB`) | **4.43×** *(2.16 MB → 0.49 MB)* | **0.9874 / 0.8642** | **85.1% / 78.6% / 81.7% / 0.79%** | **0.032 ms / elem** | `4.47e-7` |
-| **`molly-net-v1`** *(32-dim URL + Context + Lexical)* | **349.1 KB** (`0.341 MB`) | **3.93×** *(1.34 MB → 0.34 MB)* | **0.9375 / 0.6889** *(Val 0.9793 / 0.8679)* | **69.0% / 50.8% / 58.5% / 1.99%** | **0.018 ms / req** | `4.44e-7` |
-| **Combined Bundle** | **847.4 KB** (`0.828 MB`) | **4.23×** *(3.50 MB → 0.83 MB)* | **Full-Semantics Rule Teacher** | **Zero Site Hardcoding** | **< 0.5 ms / page** | **Bit-Exact** |
+| **`molly-dom-v1`** *(56-dim DOM + Layout + CN/EN Text)* | **498.3 KB** (`0.487 MB`) | **4.43×** *(2.16 MB → 0.49 MB)* | **0.9874 / 0.8642** | **Prec 85.1% / Rec 78.6% / F1 81.7% / FPR 0.79%** | **0.034 ms / elem** | `4.47e-7` |
+| **`molly-net-v1`** *(32-dim URL + Hash Norm + Pure Mean-Pool)* | **341.6 KB** (`0.334 MB`) | **4.02×** *(1.34 MB → 0.33 MB)* | **0.9362 / 0.6493** *(Val **0.9787 / 0.8747**)* | **0/1,000 CDN Webpack Chunks & 0/200 Companion APIs FP!** | **0.018 ms / req** | `4.97e-7` |
+| **Combined Bundle** | **839.9 KB** (`0.820 MB`) | **4.27×** *(3.50 MB → 0.82 MB)* | **Full-Semantics Rule Teacher** | **Zero Site Hardcoding** | **< 0.5 ms / page** | **Bit-Exact** |
 
-*(Full teacher-ensemble vs `tiny` `463 KB` vs `compact` `847 KB` numbers are recorded in [`models/metrics.json`](./models/metrics.json).)*
+*(Full teacher-ensemble vs `tiny` `460 KB` vs `compact` `840 KB` numbers are recorded in [`models/metrics.json`](./models/metrics.json).)*
 
-### Live Real-Site Anti-False-Positive & Zero-Rule Checks (v7)
+### Live Real-Site Anti-False-Positive & Zero-Rule Checks (v8)
+- **SPA Static CDN Webpack/Vite Chunks (1,000-URL Monte Carlo Stress Test across 15 CDNs)**: **`0 / 1,000`** Safe & Balanced false positives (`maxP = 0.3104`); Huawei AppTest sibling chunks `0/1/2/3/4/6/11/manifest` all score **`0.0110 – 0.0125`** (down from `0.9580`)
+- **Cross-Domain Companion XHR APIs (200-URL Stress Test across 10 Cloud Gateways)**: **`0 / 200`** Safe & Balanced false positives (`maxP = 0.0460`); `dbankcloud.com/.../getInterfaceCode` = **`0.0111`** (down from `0.9298`)
 - **Unseen Video Streaming Playback (`dm84.top/p/28-1-668.html`, strictly held out from training, zero player hardcoding)**:
-  - Cross-origin video player `<div class="p_box">` (`hhjx.hhplayer.com`, `390×219`, `allowfullscreen`): **100% preserved** across Safe & Balanced (`iframe net p = 0.0470`)
-  - Homogeneous episode `<li>` buttons: **0 hidden**
-  - Dynamically injected obfuscated sticky download banner & `320×50` ad iframe: **both hidden immediately**
-- **Chinese Mobile Social Feed (`m.weibo.cn`)**: **`0 / 25`** network images blocked (max `sinaimg.cn` score = **`0.0109`**), **`0 / 46`** DOM images hidden
+  - Cross-origin video player `<div class="p_box">` (`hhjx.hhplayer.com`, `390×219`, `allowfullscreen`): **100% preserved** across Safe & Balanced (`iframe net p = 0.0539`)
+  - Homogeneous episode `<li>` buttons: **0 hidden**; dynamically injected ad banner & `320×50` ad iframe: **both hidden immediately**
+- **Chinese Mobile Social Feed (`m.weibo.cn`)**: **`0 / 25`** network images blocked (`wx1.sinaimg.cn` = **`0.0075`**), **`0 / 46`** DOM images hidden
 - **Zero-Rule Obfuscated Chinese Mobile Sticky Ad** (`class="sc-8f2a9c c_77b1e"`, `"广告 · 立即下载App领188元新人福利 ×"`): **`p = 0.9651`**
 - **Clean Fixed Mobile Bottom Navigation Bar** (`"首页 新闻 发现 我的"`): **`p = 0.0083`**
-- **Unseen CNAME-Cloaked Ad Request** (`https://metrics-edge.brandnew-unseen-site.example/gampad/ads?...&sz=320x50`): **`p = 0.9727`**
-- **Recovered Trackers (post-`@@$generichide` fix)**: `analytics.tiktok.com/i18n/pixel/events.js` (**`p = 0.9732`**), `facebook.com/tr` pixel (**`p = 0.7077`**)
-- **Major Image/JS CDNs** (`sinaimg.cn`, `alicdn.com`, `zhimg.com`, `hdslb.com`, `imgur.com`, `cloudfront.net`, `jsdelivr.net`): **all `< 0.05`**
+- **Unseen CNAME-Cloaked Ad Request** (`https://metrics-edge.brandnew-unseen-site.example/gampad/ads?...&sz=320x50`): **`p = 0.9797`**
+- **Trackers & Ad Networks**: `analytics.tiktok.com/i18n/pixel/events.js` (**`p = 0.9794`**), `adsbygoogle.js` (**`0.9747`**), `googletagmanager.com/gtag/js` (**`0.9737`**)
+- **Major Image/JS CDNs** (`sinaimg.cn`, `alicdn.com`, `zhimg.com`, `hdslb.com`, `dbankcdn.cn`, `imgur.com`, `cloudfront.net`, `jsdelivr.net`): **all `< 0.05`**
 
 ---
 

@@ -10,7 +10,9 @@ Automated Google Colab CLI GPU orchestrator for Knowledge Distillation (v5-disti
 
 from __future__ import annotations
 
+import json
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 
@@ -49,6 +51,7 @@ def allocate_best_gpu() -> str:
 
 
 def main() -> None:
+    net_only = "--net-only" in sys.argv
     dataset_tar = ROOT / "data" / "packed" / "dataset_bundle.tar.gz"
     if not dataset_tar.exists():
         raise FileNotFoundError(f"Missing {dataset_tar}")
@@ -70,20 +73,51 @@ def main() -> None:
         run(["colab", "upload", "-s", SESSION, str(ROOT / "training" / "distill_colab.py"), "content/distill_colab.py"])
         run(["colab", "upload", "-s", SESSION, str(dataset_tar), "content/dataset_bundle.tar.gz"])
 
-        run(["colab", "exec", "-s", SESSION, "--timeout", "360", "-f", str(ROOT / "training" / "distill_colab.py")])
+        if net_only:
+            exec_code = "import os, runpy; os.environ['MOLLY_NET_ONLY']='1'; runpy.run_path('/content/distill_colab.py', run_name='__main__')\n"
+            subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "360"], input=exec_code, text=True, check=True)
+        else:
+            run(["colab", "exec", "-s", SESSION, "--timeout", "360", "-f", str(ROOT / "training" / "distill_colab.py")])
 
         local_tar = models_dir / "trained_artifacts.tar.gz"
         run(["colab", "download", "-s", SESSION, "content/trained_artifacts.tar.gz", str(local_tar)])
 
-        # Remove stale onnx.data files so old larger teacher data doesn't linger
-        for old in list(models_dir.glob("*.onnx*")):
-            old.unlink(missing_ok=True)
+        # Remove only stale onnx files for models being replaced
+        if net_only:
+            for old in list(models_dir.glob("molly-net-v1.onnx*")):
+                old.unlink(missing_ok=True)
+        else:
+            for old in list(models_dir.glob("*.onnx*")):
+                old.unlink(missing_ok=True)
 
         with tarfile.open(local_tar, "r:gz") as tar:
             tar.extractall(models_dir)
         local_tar.unlink(missing_ok=True)
 
-        print(f"[colab-distill] Extracted distilled models to {models_dir} (GPU={gpu}):", flush=True)
+        if net_only:
+            # Merge newly trained NET metrics & parity vectors cleanly into existing models/metrics.json & parity_vectors.json
+            net_m_path = models_dir / "net_metrics.json"
+            net_p_path = models_dir / "net_parity_vectors.json"
+            if net_m_path.exists() and (models_dir / "metrics.json").exists():
+                cur_m = json.loads((models_dir / "metrics.json").read_text(encoding="utf-8"))
+                new_m = json.loads(net_m_path.read_text(encoding="utf-8"))
+                cur_m["version"] = "8.0.0-distilled"
+                cur_m["gpu"] = new_m["gpu"]
+                cur_m["net"] = new_m["net"]
+                comb = cur_m["dom"]["artifact"]["bytes"] + cur_m["net"]["artifact"]["bytes"]
+                cur_m["combined_mollybin_bytes"] = comb
+                cur_m["combined_mollybin_kb"] = round(comb / 1024.0, 1)
+                cur_m["combined_mollybin_mb"] = round(comb / (1024.0 * 1024.0), 3)
+                cur_m["compression_ratio_vs_v4"] = round(3668100 / max(comb, 1), 2)
+                (models_dir / "metrics.json").write_text(json.dumps(cur_m, indent=2), encoding="utf-8")
+                net_m_path.unlink(missing_ok=True)
+            if net_p_path.exists() and (models_dir / "parity_vectors.json").exists():
+                cur_p = json.loads((models_dir / "parity_vectors.json").read_text(encoding="utf-8"))
+                cur_p["net"] = json.loads(net_p_path.read_text(encoding="utf-8"))
+                (models_dir / "parity_vectors.json").write_text(json.dumps(cur_p, indent=2), encoding="utf-8")
+                net_p_path.unlink(missing_ok=True)
+
+        print(f"[colab-distill] Extracted distilled models to {models_dir} (GPU={gpu}, net_only={net_only}):", flush=True)
         for p in sorted(models_dir.iterdir()):
             if p.name.startswith("molly-"):
                 print(f"  - {p.name}: {p.stat().st_size / 1024:.1f} KB", flush=True)

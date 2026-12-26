@@ -29,8 +29,9 @@ PACK_DIR = ROOT / "data" / "packed"
 
 MAJOR_CONTENT_CDNS = {
     "sinaimg.cn", "sinajs.cn", "alicdn.com", "aliyuncs.com", "tbcdn.cn", "taobaocdn.com",
-    "zhimg.com", "hdslb.com", "biliapi.net", "byteimg.com", "pstatp.com", "douyinpic.com",
-    "qpic.cn", "gtimg.cn", "qlogo.cn", "bdstatic.com", "bdimg.com", "baidu.com",
+    "zhimg.com", "hdslb.com", "biliapi.net", "byteimg.com", "bytescm.com", "pstatp.com", "douyinpic.com",
+    "qpic.cn", "gtimg.cn", "gtimg.com", "qlogo.cn", "bdstatic.com", "bdimg.com", "baidu.com",
+    "dbankcdn.cn", "dbankcloud.com", "qhres2.com", "githubassets.com",
     "126.net", "127.net", "xhscdn.com", "360buyimg.com", "jd.com", "csdnimg.cn",
     "imgur.com", "cloudfront.net", "akamaihd.net", "amazonaws.com", "fastly.net",
     "b-cdn.net", "jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com", "gstatic.com",
@@ -675,6 +676,92 @@ def generate_net_train_enrichment(
             "label": 0,
             "reqEtld1": etld1(h),
             "labelSource": "aug_hard_neg_net",
+        })
+
+    # 5. Static CDN Webpack / Vite / Rollup Hashed JS & CSS Chunks (3,500 hard negatives, label=0)
+    #    Covers BOTH major CDNs AND unseen neutral CDN hosts so the model generalizes to ANY SPA bundle CDN!
+    spa_cdn_hosts = [
+        "appportal-drcn.dbankcdn.cn", "s1.hdslb.com", "g.alicdn.com", "mat1.gtimg.com",
+        "lf3-cdn-tos.bytescm.com", "github.githubassets.com", "cdn.jsdelivr.net",
+        "unpkg.com", "cdnjs.cloudflare.com", "d1a2b3c4d5e6f7.cloudfront.net",
+        "www.gstatic.com", "s0.qhres2.com", "pss.bdstatic.com", "static.zhimg.com",
+        "res.wx.qq.com", "s3.pstatp.com", "static.127.net", "storage.360buyimg.com",
+        "abs.twimg.com", "static.xx.fbcdn.net", "s.ytimg.com", "cdn.bootcdn.net",
+    ] + neutral_hosts
+    spa_prefixes = [
+        "/static/apptest/{ts}/js/", "/static/app/{ts}/js/", "/bfs/static/jinkela/long/js/",
+        "/code/npm/app/1.2.3/js/", "/www/js/chunks/", "/obj/static/app/assets/",
+        "/assets/", "/npm/vue@3.5.0/dist/chunks/", "/react-dom@19.0.0/cjs/",
+        "/static/js/", "/static/css/", "/heifetz/chunks/", "/_next/static/chunks/",
+        "/dist/assets/", "/release/fe/public/js/chunk/",
+    ]
+    hex_chars = "0123456789abcdef"
+    for i in range(3500):
+        h = rng.choice(spa_cdn_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        ts = f"2026{rng.randint(1,12):02d}{rng.randint(1,28):02d}{rng.randint(1000,2359)}"
+        pref = rng.choice(spa_prefixes).format(ts=ts)
+        h20 = "".join(rng.choices(hex_chars, k=20))
+        h12 = "".join(rng.choices(hex_chars, k=12))
+        h8 = "".join(rng.choices(hex_chars, k=8))
+        kind = i % 6
+        if kind == 0:
+            fname, rt = f"{rng.randint(0, 99)}.{h20}.js", "script"
+        elif kind == 1:
+            fname, rt = f"chunk-{h8}.js", "script"
+        elif kind == 2:
+            fname, rt = f"vendor.{h12}.min.js", "script"
+        elif kind == 3:
+            fname, rt = f"manifest.{h12}.js", "script"
+        elif kind == 4:
+            fname, rt = f"app.{h20}.mjs", "script"
+        else:
+            fname, rt = f"index-{h12}.css", "stylesheet"
+        extra.append({
+            "url": f"https://{h}{pref}{fname}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_spa_cdn_chunk_neg",
+        })
+
+    # 6. Cross-Domain Companion XHR / Fetch / JSON APIs (3,500 hard negatives, label=0)
+    #    Eliminates 3rd-party companion cloud API false positives (e.g. dbankcloud, api.bilibili, api.zhihu, graphql)!
+    companion_api_hosts = [
+        "web-drcn.hispace.dbankcloud.com", "api.bilibili.com", "api.github.com",
+        "api.zhihu.com", "gw.m.163.com", "api.m.jd.com", "h5api.m.taobao.com",
+        "m.weibo.cn", "api.douban.com", "api.reddit.com", "api.cloudflare.com",
+        "gateway.service-portal.cn", "edge.api.company-cloud.com", "webapi.music.163.com",
+        "api.vc.bilibili.com", "passport.bilibili.com", "api.live.bilibili.com",
+    ] + neutral_hosts
+    companion_api_paths = [
+        "/edge/webedge/getInterfaceCode", "/edge/config/getFeatureFlags",
+        "/api/v1/user/profile", "/api/v2/config/init", "/api/auth/session",
+        "/api/feed/timeline?page=1&size=20", "/api/comments/fetch?id=12345",
+        "/api/search/suggest?q=harmony", "/api/cart/summary", "/api/video/chapters",
+        "/graphql", "/graphql?operationName=GetHomeFeed",
+        "/service/metadata/getDetail", "/service/app/checkUpdate",
+        "/v1/app/version/check", "/v2/catalog/categories", "/v1/notifications/unread",
+        "/x/web-interface/nav", "/x/player/pagelist?bvid=BV1xx411c7mD",
+        "/portal/apptest/inviteInfo", "/portal/v1/bootstrap",
+        "/gateway/bootstrap", "/rest/v2/items/query?offset=0&limit=20",
+        "/rpc/getSessionToken", "/web/query/list?page=2",
+        "/api/v1/account/settings", "/api/v2/content/detail?id=9981",
+    ]
+    for _ in range(3500):
+        h = rng.choice(companion_api_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        p = rng.choice(companion_api_paths)
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": "xhr",
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_companion_api_neg",
         })
 
     return extra

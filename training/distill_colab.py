@@ -221,6 +221,10 @@ class FlexibleDomNet(nn.Module):
 
 
 class FlexibleNetNet(nn.Module):
+    """
+    Mean-pooling Network URL classifier (v8+):
+    Eliminates max-pooling single-bucket hash-collision amplification on random Webpack/Vite chunk hashes.
+    """
     def __init__(self, cfg: NetConfig):
         super().__init__()
         self.cfg = cfg
@@ -229,7 +233,7 @@ class FlexibleNetNet(nn.Module):
         nn.init.normal_(self.url_emb.weight, std=0.05)
 
         self.num_fc = nn.Linear(NUM_NET_FEATURES, cfg.num_hidden)
-        self.fc1 = nn.Linear(cfg.num_hidden + cfg.url_dim * 2, cfg.h1_dim)
+        self.fc1 = nn.Linear(cfg.num_hidden + cfg.url_dim, cfg.h1_dim)
         self.ln1 = nn.LayerNorm(cfg.h1_dim)
         self.fc2 = nn.Linear(cfg.h1_dim, cfg.h2_dim)
         self.ln2 = nn.LayerNorm(cfg.h2_dim)
@@ -244,11 +248,7 @@ class FlexibleNetNet(nn.Module):
         u_masked = u_e * url_mask.unsqueeze(-1)
         u_mean = u_masked.sum(dim=1) / url_mask.sum(dim=1, keepdim=True).clamp(min=1.0)
 
-        has_any = (url_mask.sum(dim=1, keepdim=True) > 0).float()
-        u_for_max = u_e.masked_fill(url_mask.unsqueeze(-1) == 0, -1e9)
-        u_max = u_for_max.max(dim=1).values * has_any
-
-        h = torch.cat([num_h, self.drop(u_mean), self.drop(u_max)], dim=-1)
+        h = torch.cat([num_h, self.drop(u_mean)], dim=-1)
         h = self.drop(F.gelu(self.ln1(self.fc1(h))))
         h = self.drop(F.gelu(self.ln2(self.fc2(h))))
         return self.out(h).squeeze(-1)
@@ -504,17 +504,19 @@ def run_mollybin_verify(bin_path: Path, samples: list[tuple], model_type: str) -
     else:
         ue, us_ = tensors["url_emb.weight"], tensors["url_emb.weight.scale"]
         u_dim = ue.shape[1]
+        num_h_dim = tensors["num_fc.weight"].shape[0]
+        use_max = tensors["fc1.weight"].shape[1] == num_h_dim + u_dim * 2
         for x_raw, u_ids in samples:
             xn = (np.array(x_raw, dtype=np.float32) - mean) / std
             nh = np_gelu(xn @ tensors["num_fc.weight"].T + tensors["num_fc.bias"])
             if u_ids:
                 vecs = ue[u_ids].astype(np.float32) * us_[u_ids, None]
                 um = vecs.mean(axis=0)
-                ux = vecs.max(axis=0)
+                ux = vecs.max(axis=0) if use_max else None
             else:
                 um = np.zeros(u_dim, dtype=np.float32)
-                ux = np.zeros(u_dim, dtype=np.float32)
-            h = np.concatenate([nh, um, ux])
+                ux = np.zeros(u_dim, dtype=np.float32) if use_max else None
+            h = np.concatenate([nh, um, ux]) if use_max else np.concatenate([nh, um])
             h = np_gelu(np_layernorm(h @ tensors["fc1.weight"].T + tensors["fc1.bias"], tensors["ln1.weight"], tensors["ln1.bias"]))
             h = np_gelu(np_layernorm(h @ tensors["fc2.weight"].T + tensors["fc2.bias"], tensors["ln2.weight"], tensors["ln2.bias"]))
             logit = float((h @ tensors["out.weight"].T + tensors["out.bias"])[0])
@@ -692,7 +694,7 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         obf_prob = 1.0 / (1.0 + np.exp(-np.clip(obf_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-dom-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "dom", f"7.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "dom", f"8.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.attr_ids[i], s_test_ds.text_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "dom")
@@ -974,7 +976,7 @@ def run_net_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         masked_prob = 1.0 / (1.0 + np.exp(-np.clip(masked_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-net-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "net", f"7.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "net", f"8.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.url_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "net")
@@ -1091,12 +1093,34 @@ def main() -> None:
     }
     print("[gpu]", json.dumps(gpu_info), flush=True)
 
-    dom_metrics, dom_parity = run_dom_distillation(data_dir)
+    net_only = os.environ.get("MOLLY_NET_ONLY", "0") == "1"
+    dom_metrics, dom_parity = (None, None) if net_only else run_dom_distillation(data_dir)
     net_metrics, net_parity = run_net_distillation(data_dir)
+
+    if net_only:
+        all_metrics = {
+            "version": "8.0.0-distilled-net-only",
+            "gpu": gpu_info,
+            "net": net_metrics,
+        }
+        (OUT_DIR / "net_metrics.json").write_text(json.dumps(all_metrics, indent=2), encoding="utf-8")
+        (OUT_DIR / "net_parity_vectors.json").write_text(json.dumps(net_parity, indent=2), encoding="utf-8")
+        bundle = Path("trained_artifacts.tar.gz")
+        with tarfile.open(bundle, "w:gz") as tar:
+            for p in sorted(OUT_DIR.iterdir()):
+                if p.name.endswith(("-tiny.mollybin", "-compact.mollybin")):
+                    continue
+                tar.add(p, arcname=p.name)
+        print(
+            f"[done] Distilled NET-only bundle ready: {bundle} ({bundle.stat().st_size/1024:.1f} KB) | "
+            f"molly-net-v1 = {net_metrics['artifact']['kb']} KB",
+            flush=True,
+        )
+        return
 
     combined_bytes = dom_metrics["artifact"]["bytes"] + net_metrics["artifact"]["bytes"]
     all_metrics = {
-        "version": "7.0.0-distilled",
+        "version": "8.0.0-distilled",
         "gpu": gpu_info,
         "combined_mollybin_bytes": combined_bytes,
         "combined_mollybin_kb": round(combined_bytes / 1024.0, 1),

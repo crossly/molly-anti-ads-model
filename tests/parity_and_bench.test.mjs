@@ -189,6 +189,45 @@ test('Zero-rule unseen obfuscated ad detection & hard-negative anti-FP checks', 
     hasDataAdAttr: 0, hasCanvasOrVideo: 0
   });
   assert.ok(pEpisodeLi < 0.15, `Episode <li>641</li> false positive! Expected < 0.15, got ${pEpisodeLi.toFixed(4)}`);
+
+  // 10. Static CDN Webpack/Vite Hashed JS Chunks & Companion Cloud XHR APIs MUST NOT false-positive (< 0.25)!
+  const spaChunkUrls = [
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/0.a4eab6c2a7d2aac5fb99.js',
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/1.1bb5ade611a917b9a8bc.js',
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/2.2e6f06037bdf81b1e6d5.js',
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/3.6b9d25ccf555ad3b3364.js',
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/4.8f93895656dd98ddf4d8.js',
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/6.dfc90538a57a204f8e39.js',
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/11.53fd0c9ff0cbc0c99a0a.js',
+    'https://appportal-drcn.dbankcdn.cn/static/apptest/202611261723/js/manifest.9a8f12c34d56.js',
+    'https://s1.hdslb.com/bfs/static/jinkela/long/js/6.dfc90538a57a204f8e39.js',
+    'https://unpkg.com/react-dom@19.0.0/cjs/10.586a14ab8842c199b7f3.js',
+    'https://s0.qhres2.com/static/29.9d19b06a0a379b74bf6e.js',
+    'https://cdn.brandnew-unseen-spa.example/assets/chunk-dfc90538a57a.js'
+  ];
+  for (const u of spaChunkUrls) {
+    const p = netModel.predictProbability({ url: u, resourceType: 'script', isThirdParty: 1 });
+    assert.ok(p < 0.25, `SPA CDN chunk false positive! Expected < 0.25 for ${u}, got ${p.toFixed(4)}`);
+  }
+
+  const companionApiUrls = [
+    'https://web-drcn.hispace.dbankcloud.com/edge/webedge/getInterfaceCode',
+    'https://web-drcn.hispace.dbankcloud.com/graphql',
+    'https://api.zhihu.com/service/metadata/getDetail',
+    'https://gateway.unseen-portal.example/api/v2/config/init'
+  ];
+  for (const u of companionApiUrls) {
+    const p = netModel.predictProbability({ url: u, resourceType: 'xhr', isThirdParty: 1 });
+    assert.ok(p < 0.25, `Companion XHR API false positive! Expected < 0.25 for ${u}, got ${p.toFixed(4)}`);
+  }
+
+  // 11. Real trackers MUST STILL be caught with high confidence!
+  const pTiktokPixel = netModel.predictProbability({
+    url: 'https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=C1IQID9FKFK1PHD4UBH0&lib=ttq',
+    resourceType: 'script',
+    isThirdParty: 1
+  });
+  assert.ok(pTiktokPixel > 0.75, `TikTok pixel missed! Expected > 0.75, got ${pTiktokPixel.toFixed(4)}`);
 });
 
 test('On-device inference latency benchmark (< 1ms per DOM block, < 0.5ms per URL)', () => {
