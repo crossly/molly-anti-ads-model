@@ -118,10 +118,10 @@ def eval_at_threshold(y_true: np.ndarray, y_prob: np.ndarray, thr: float) -> dic
 
 def select_thresholds(y_true: np.ndarray, y_prob: np.ndarray, target_fpr: float = 0.010) -> tuple[float, float]:
     best_f1 = -1.0
-    best_f1_thr = 0.5
+    best_f1_thr = 0.55
     safe_thr = 0.88
     best_safe_rec = -1.0
-    for thr in np.linspace(0.20, 0.97, 78):
+    for thr in np.linspace(0.50, 0.97, 48):
         m = eval_at_threshold(y_true, y_prob, float(thr))
         if m["f1"] > best_f1:
             best_f1 = m["f1"]
@@ -129,8 +129,9 @@ def select_thresholds(y_true: np.ndarray, y_prob: np.ndarray, target_fpr: float 
         if m["fpr"] <= target_fpr and m["recall"] > best_safe_rec:
             best_safe_rec = m["recall"]
             safe_thr = float(thr)
-    safe_final = min(0.95, max(safe_thr, best_f1_thr + 0.12, 0.65))
-    return round(best_f1_thr, 4), round(safe_final, 4)
+    bal_final = max(0.52, round(best_f1_thr, 4))
+    safe_final = min(0.95, max(safe_thr, bal_final + 0.12, 0.68))
+    return round(bal_final, 4), round(safe_final, 4)
 
 
 def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
@@ -694,7 +695,7 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         obf_prob = 1.0 / (1.0 + np.exp(-np.clip(obf_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-dom-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "dom", f"10.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "dom", f"11.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.attr_ids[i], s_test_ds.text_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "dom")
@@ -976,7 +977,7 @@ def run_net_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         masked_prob = 1.0 / (1.0 + np.exp(-np.clip(masked_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-net-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "net", f"9.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "net", f"11.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.url_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "net")
@@ -1078,11 +1079,14 @@ def main() -> None:
     print("[cwd]", os.getcwd(), "files:", sorted(os.listdir(".")), flush=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data_dir = Path("dataset")
-    bundle_candidates = [Path("dataset_bundle.tar.gz"), Path("/content/dataset_bundle.tar.gz")]
+    bundle_candidates = [
+        Path("dataset_bundle.tar.xz"), Path("/content/dataset_bundle.tar.xz"),
+        Path("dataset_bundle.tar.gz"), Path("/content/dataset_bundle.tar.gz"),
+    ]
     bundle_path = next((p for p in bundle_candidates if p.exists()), None)
     if bundle_path and not (data_dir / "dom_train.jsonl").exists():
         print(f"[extract] Extracting {bundle_path}...", flush=True)
-        with tarfile.open(bundle_path, "r:gz") as tar:
+        with tarfile.open(bundle_path, "r:*") as tar:
             tar.extractall(data_dir)
 
     gpu_info = {
@@ -1142,7 +1146,7 @@ def main() -> None:
 
     combined_bytes = dom_metrics["artifact"]["bytes"] + net_metrics["artifact"]["bytes"]
     all_metrics = {
-        "version": "9.0.0-distilled",
+        "version": "11.0.0-distilled",
         "gpu": gpu_info,
         "combined_mollybin_bytes": combined_bytes,
         "combined_mollybin_kb": round(combined_bytes / 1024.0, 1),

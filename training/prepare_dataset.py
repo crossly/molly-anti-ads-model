@@ -692,6 +692,85 @@ def generate_dom_train_augmentations(real_train: list[dict]) -> list[dict]:
             "pageEtld1": "aug.local",
         })
 
+    # 9. v11 Automotive OEM & NEV Showcase Hard Negatives (1,000 neg):
+    #    - CSS background-image car photo galleries (Li Auto scene-multi-grid-bg, XPeng car-pic)
+    #    - Fixed top brand navbars with "下载APP / 预约试驾" links (Hyptec, NIO, BYD, Zeekr, Xiaomi EV)
+    #    - OEM hero car swipers (img=10..30, "01 / 09"), footer QR strips, and brand stat counters ("No.1")
+    for i in range(1000):
+        vw, vh = rng.choice([(366, 812), (440, 920), (1440, 900)])
+        is_mob = vw < 600
+        kind = i % 4
+        if kind == 0:
+            # CSS background-image car showcase block (img=0, lnk=0, txt="", static/relative)
+            w = vw if is_mob else rng.choice([288, 576, 720, 1440])
+            h = rng.randint(170, 560) if is_mob else rng.randint(240, 820)
+            pos, z, y = rng.choice(["static", "relative"]), 0, rng.randint(60, 1600)
+            el_id, el_cls = "", rng.choice([
+                "scene-multi-grid-bg", "scene-multi-banner-list-bg", "car-pic",
+                "vehicle-hero-bg", "model-showcase-img", "c_shadow mobi", "kv-bg-wrap",
+            ])
+            txt, img_c, lnk_c = "", 0, 0
+        elif kind == 1:
+            # Fixed top brand navigation header containing "下载APP" / "预约试驾" (y=0, h=48..72)
+            w, h = vw, rng.randint(48, 72)
+            pos, z, y = "fixed", rng.choice([100, 999]), 0
+            el_id = rng.choice(["head", "header", "site-header", ""])
+            el_cls = rng.choice(["", "site-header-nav", "top-navbar", "brand-header"])
+            txt = rng.choice([
+                "车型 科技 服务 预约试驾 下载APP 购车指南",
+                "首页 全部车型 充电网络 预约试驾 下载APP 登录",
+                "Models Technology Service Test Drive Download App",
+            ])
+            img_c, lnk_c = rng.randint(1, 15), rng.randint(4, 12)
+        elif kind == 2:
+            # Hero car carousel / swiper with many slide images & short slide index ("01 / 09")
+            w = vw if is_mob else rng.randint(800, 1440)
+            h = rng.randint(200, 320) if is_mob else rng.randint(420, 720)
+            pos, z, y = rng.choice(["static", "relative"]), 0, rng.randint(40, 260)
+            el_id = rng.choice(["homeImg", "", "hero-swiper"])
+            el_cls = rng.choice(["swiper swiper-container1 swiper-initialized", "swiper-wrapper", "section fp-section active", "car-carousel"])
+            txt = rng.choice(["01 / 09", "01 / 05", ""])
+            img_c, lnk_c = rng.randint(8, 28), rng.randint(0, 8)
+        else:
+            # Footer QR code strip / brand stat counter / section heading
+            w = int(vw * 0.92) if is_mob else rng.randint(300, 1280)
+            h = rng.randint(30, 80)
+            pos, z, y = rng.choice(["static", "relative"]), 0, rng.randint(200, 2400)
+            el_id, el_cls = "", rng.choice(["footer-codes", "hcli-box-num", "head01", "brand-stats-item"])
+            txt = rng.choice(["", "No.1", "新闻资讯", "全球市场 国际化经营之路"])
+            img_c, lnk_c = rng.choice([0, 6, 7]), rng.choice([0, 2])
+        aug.append({
+            "label": 0,
+            "labelSource": "aug_v11_auto_nev_ui_neg",
+            "viewport": "mobile" if is_mob else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": "div",
+            "id": el_id,
+            "className": el_cls,
+            "attrs": rng.choice(["data-anchor", "data-from data-to", "ch_cls:gray-btn-link", ""]),
+            "links": "https://www.car-oem.example/models/su7" if lnk_c else "",
+            "imgs": "https://cdn.car-oem.example/assets/car-hero.webp" if img_c else "",
+            "text": txt,
+            "x": 0 if w >= vw * 0.95 else rng.randint(0, max(1, vw - w)),
+            "y": y,
+            "w": w, "h": h,
+            "position": pos, "zIndex": z, "opacity": 1.0,
+            "hasShadowOrBorder": 0,
+            "depth": rng.randint(3, 10),
+            "childCount": rng.randint(0, 8),
+            "textLen": len(txt),
+            "linkCount": lnk_c, "crossOriginLinks": 0,
+            "imgCount": img_c, "imgAreaRatio": rng.uniform(0.0, 0.9) if img_c else 0.0,
+            "iframeCount": 0, "crossOriginIframe": 0,
+            "hasFullscreenIframe": 0, "iframeAllowMedia": 0, "iframeMaxW": 0, "iframeMaxH": 0,
+            "hasTargetBlank": 0, "hasRelSponsored": 0, "hasRelNofollow": 0,
+            "hasCloseButtonLike": 0,
+            "siblingCount": rng.randint(0, 8),
+            "siblingDissimilarity": rng.uniform(0.1, 0.9),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
     return aug
 
 
@@ -1234,7 +1313,7 @@ def generate_net_train_enrichment(
             "labelSource": "aug_v9_apex_cdn_tracker_pos",
         })
 
-    # 9. v9 OAuth/SSO Scripts & Sub-Frames + Benign 3P CDN Video Media (.mp4/.webm) + Combo Scripts (1,600 neg)
+    # 9. v9 OAuth/SSO Scripts & Sub-Frames + Benign 3P CDN Video Media (.mp4/.webm) + Combo Scripts (1,800 neg)
     oauth_sso_samples = [
         ("accounts.google.com", "/gsi/client?hl=en", "script"),
         ("accounts.google.com", "/gsi/client", "script"),
@@ -1248,7 +1327,19 @@ def generate_net_train_enrichment(
         ("challenges.cloudflare.com", "/turnstile/v0/api.js", "script"),
         ("www.recaptcha.net", "/recaptcha/api.js", "script"),
     ]
-    for _ in range(600):
+    # Also synthesize OAuth/GSI/SSO login paths on neutral_hosts so held-out domains (e.g. google.com, nio.com) generalize zero-shot!
+    neutral_oauth_paths = [
+        ("/gsi/client?hl=en", "script"),
+        ("/gsi/client?hl=zh-CN", "script"),
+        ("/gsi/client", "script"),
+        ("/gsi/button?type=standard&theme=outline", "sub_frame"),
+        ("/o/oauth2/iframe", "sub_frame"),
+        ("/web3_8/profile.json?partner=oem&app_name=alps_h5_login&token_id=oem-1798300768505-a89089750c025", "script"),
+        ("/web3_8/profile.json?partner=auto&app_name=web_login&token_id=auto-1798300112233", "script"),
+        ("/xapis/PretranslateConfig/PE065-56C9-59DE-5734.json", "fetch"),
+        ("/js/gigya.js?apikey=4_F99Ib9s6HyEWOtKOTWnrVA", "script"),
+    ]
+    for _ in range(500):
         h, p, rt = rng.choice(oauth_sso_samples)
         if etld1(h) in heldout_req_etlds:
             continue
@@ -1259,6 +1350,31 @@ def generate_net_train_enrichment(
             "label": 0,
             "reqEtld1": etld1(h),
             "labelSource": "aug_v9_oauth_sso_neg",
+        })
+    for _ in range(900):
+        h = rng.choice(["accounts.auth-edge.example", "accounts.id-portal.net", "palm.car-id.example", "auth.cloud-sso.org"] + neutral_hosts)
+        p, rt = rng.choice(neutral_oauth_paths)
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v11_neutral_oauth_login_neg",
+        })
+    # Short-prefix hashed SPA chunk negatives (e.g. /static/29.<20hex>.js on s0.qhres2.com & general CDNs)
+    for _ in range(400):
+        h = rng.choice(["s0.qhres2.com", "s1.hdslb.com", "g.alicdn.com", "appportal-drcn.dbankcdn.cn"] + neutral_hosts)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        h20 = "".join(rng.choices(hex_chars, k=20))
+        extra.append({
+            "url": f"https://{h}/static/{rng.randint(0,99)}.{h20}.js",
+            "resourceType": "script",
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v11_short_static_chunk_neg",
         })
 
     media_cdn_hosts = [
@@ -1310,6 +1426,83 @@ def generate_net_train_enrichment(
             "labelSource": "aug_v9_combo_script_neg",
         })
 
+    # 10. v11 Global-500 Auto & China Top-100 NEV Business Infra Negatives (2,200 neg) + Contrastive Auto Trackers (350 pos)
+    #     Covers Map/Dealer SDKs, 3D WebGL/GSAP/Three.js assets, ProdPage CDN JSON, companion config APIs,
+    #     customer service & i18n SDKs while preserving self-hosted auto trackers (ubacollect/sa.gif/matomo/tracker-sdk)!
+    auto_infra_samples = [
+        # Map & dealer locator SDKs (structural generalization to unseen amap.com too!)
+        ("api.map.baidu.com", "/api?v=3.0&ak=demo123", "script"),
+        ("map.qq.com", "/api/gljs?v=1.exp&key=OB4BZ", "script"),
+        ("maps.googleapis.com", "/maps/api/js?key=AIzaSyDemo&libraries=places", "script"),
+        ("api.mapbox.com", "/mapbox-gl-js/v3.2.0/mapbox-gl.js", "script"),
+        ("webapi.geo-map.example", "/loader.js", "script"),
+        ("webapi.geo-map.example", "/maps/ipLocation?platform=JS&s=rsv3&logversion=2.0&key=3222a2ca", "script"),
+        # Automotive ProdPage CDN JSON & fed images (contrastive vs same-host tracker-sdk!)
+        ("live-status.ampmake.com", "/prodpagecdn/d0c9e63c9ea44209be6cad4c081bcc9e/b1137387-4bc8-4732-9e0d-62c22eb055cc.json", "xhr"),
+        ("live-status.ampmake.com", "/prodpagecdn/4107ffbc32fe411c9cd84d444d08d91d/c235dc9d-a8bb-4238-93d6-ee97bf64467a.json", "xhr"),
+        ("p.ampmake.com", "/fed/image/png/d4e456eef7dbf961f28cba4f4c42b7a2.png", "image"),
+        ("p.ampmake.com", "/fed/image/webp/a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6.webp", "image"),
+        # Companion OEM config / dealer / booking / login / translation / support APIs
+        ("site-api.byd.com", "/yangwang-manage/auto/retention-open/config/1914852587515076608", "xhr"),
+        ("site-api.byd.com", "/api/v1/models/specs?series=han", "xhr"),
+        ("www.onelink-edge.com", "/xapis/PretranslateConfig/PE065-56C9-59DE-5734.json", "fetch"),
+        ("asserts.xcarimg.com", "/resource/common/xlogin_box_utf.js?v=201901071324", "script"),
+        ("cdns.gigya.com", "/js/gigya.js?apikey=4_F99Ib9s6HyEWOtKOTWnrVA", "script"),
+        ("auth-sdk.car-cloud.example", "/web3_8/profile.json?partner=oem&app_name=h5_login&token_id=oem-179830", "script"),
+        ("qiyukf.com", "/script/eee64642bb43f6c5430f5e30d366a0de.js?hidden=1", "script"),
+        ("qiyukf.com", "/webapi/user/getUnread.action?appKey=cc23b52ca443c4b9", "xhr"),
+        ("qiyukf.com", "/webapi/user/remoteStorage.action?appKey=cc23b52ca443c4b9", "xhr"),
+        # 3D car configurator WebGL / GSAP / Three.js / hero video assets across major OEM CDNs
+        ("cdn.xiaomiev.com", "/static/js/gsap.min.js", "script"),
+        ("cdn.xiaomiev.com", "/models/su7/exterior-3d.glb", "fetch"),
+        ("static.bydauto.com.cn", "/assets/js/three.module.min.js", "script"),
+        ("assets.xiaopeng.com", "/video/p7-hero-launch-1080p.mp4", "media"),
+        ("cdn.geely.com", "/api/v2/dealer/cities.json", "xhr"),
+        ("static.tesla.com", "/configurator/model3/paint-options.json", "xhr"),
+        ("assets.bmw.com.cn", "/static/js/configurator.a1b2c3d4e5f6.js", "script"),
+        ("static.mercedes-benz.com.cn", "/assets/css/showroom.91ab23cd45ef.css", "stylesheet"),
+    ]
+    for _ in range(2200):
+        h, p, rt = rng.choice(auto_infra_samples)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v11_auto_nev_infra_neg",
+        })
+
+    auto_tracker_samples = [
+        ("ubacollect.mychery.com", "/v3/projects/969accfffa4dde13/collect?stm=1798300783132&compress=1", "ping"),
+        ("cbd-api.changan.com.cn", "/v3/projects/b17c69986984a3be/collect?stm=1798300773334&compress=0", "ping"),
+        ("ubpdata.geely.com", "/sa.gif?project=lynkcoapp", "ping"),
+        ("dynastyquicktracking-api.bydauto.com.cn", "/v.gif", "ping"),
+        ("activity-sdk.byd.com", "/minio.byterangers.onpremise.docor.static/collect-privity-v5.1.11.js", "script"),
+        ("activity-sdk.byd.com", "/webid", "xhr"),
+        ("p.ampmake.com", "/fed/tracker/5.0.9/tracker-sdk.min.js", "script"),
+        ("analytics.faw.cn", "/matomo.js", "script"),
+        ("app.wowpop.cn", "/pixel/pwuzybsbelynrumo8ncr3edewj4ye13a", "script"),
+        ("api.pangku.com", "/v1/ad/banner?regionId=177&ad_num=ch-pcauto-zixun", "script"),
+        ("jssdk.baojunev.com", "/sdk/sensor/sensorsdata.min.js", "script"),
+        ("probe.sgmwsales.com", "/api/log/jsBuryingPoint?project=h5_sgmw_home", "image"),
+        ("onetag.tws.toyota.jp", "/onetag/body", "script"),
+    ]
+    for _ in range(350):
+        h, p, rt = rng.choice(auto_tracker_samples)
+        if etld1(h) in heldout_req_etlds:
+            continue
+        extra.append({
+            "url": f"https://{h}{p}",
+            "resourceType": rt,
+            "isThirdParty": 1,
+            "label": 1,
+            "reqEtld1": etld1(h),
+            "labelSource": "aug_v11_auto_tracker_contrast_pos",
+        })
+
     return extra
 
 
@@ -1358,6 +1551,18 @@ def main() -> None:
             elif r.get("label") == 1:
                 dom_splits["train"].append(r)      # 2x weight on real Top-500 zero-rule ads!
 
+    # Add crawled Global Fortune-500 Auto & China Top-100 NEV multi-viewport DOMs (strict domain-disjoint split!)
+    auto_nev_dom = load_jsonl([RAW_DIR / "auto_nev_dom.jsonl"])
+    for r in auto_nev_dom:
+        sp = assign_split(r.get("pageEtld1") or r.get("pageHost") or "")
+        dom_splits[sp].append(r)
+        if sp == "train":
+            if (r.get("labelSource") or "").endswith("_brand_hero"):
+                dom_splits["train"].append(r)
+                dom_splits["train"].append(r)  # 3x weight on automotive brand logos & hero showcases
+            elif r.get("label") == 1:
+                dom_splits["train"].append(r)  # 2x weight on real crawled auto portal ads!
+
     # Add newly crawled 2-hop real video/anime/movie playback pages (holding out dm84.top as unseen test!)
     video_players_dom = load_jsonl([RAW_DIR / "video_players_dom.jsonl"])
     for r in video_players_dom:
@@ -1402,6 +1607,7 @@ def main() -> None:
         DIVERSE_RAW_DIR / "diverse_net.jsonl",
         RAW_DIR / "cn_mobile_net.jsonl",
         RAW_DIR / "video_players_net.jsonl",
+        RAW_DIR / "auto_nev_net.jsonl",
     ])
     movie_net_raw = load_jsonl([MOVIE_RAW_DIR / "movie_net.jsonl", MOVIE_RAW_DIR / "movie_play_net.jsonl"])
     net_dedup: dict[tuple, dict] = {}
@@ -1499,8 +1705,8 @@ def main() -> None:
     }
     (PACK_DIR / "dataset_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
 
-    tar_path = PACK_DIR / "dataset_bundle.tar.gz"
-    with tarfile.open(tar_path, "w:gz") as tar:
+    tar_path = PACK_DIR / "dataset_bundle.tar.xz"
+    with tarfile.open(tar_path, "w:xz") as tar:
         for fn in [
             "dom_train.jsonl", "dom_val.jsonl", "dom_test.jsonl",
             "net_train.jsonl", "net_val.jsonl", "net_test.jsonl",

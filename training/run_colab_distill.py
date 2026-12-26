@@ -53,7 +53,9 @@ def allocate_best_gpu() -> str:
 def main() -> None:
     net_only = "--net-only" in sys.argv
     dom_only = "--dom-only" in sys.argv
-    dataset_tar = ROOT / "data" / "packed" / "dataset_bundle.tar.gz"
+    dataset_tar = ROOT / "data" / "packed" / "dataset_bundle.tar.xz"
+    if not dataset_tar.exists():
+        dataset_tar = ROOT / "data" / "packed" / "dataset_bundle.tar.gz"
     if not dataset_tar.exists():
         raise FileNotFoundError(f"Missing {dataset_tar}")
 
@@ -72,7 +74,15 @@ def main() -> None:
 
         run(["colab", "upload", "-s", SESSION, str(ROOT / "training" / "features.py"), "content/features.py"])
         run(["colab", "upload", "-s", SESSION, str(ROOT / "training" / "distill_colab.py"), "content/distill_colab.py"])
-        run(["colab", "upload", "-s", SESSION, str(dataset_tar), "content/dataset_bundle.tar.gz"])
+        for attempt in range(1, 4):
+            res = run(["colab", "upload", "-s", SESSION, str(dataset_tar), f"content/{dataset_tar.name}"], check=False)
+            if res.returncode == 0:
+                break
+            if attempt == 3:
+                raise RuntimeError(f"Failed to upload {dataset_tar.name} after 3 attempts")
+            import time
+            print(f"[colab-distill] Upload retry {attempt}/3 in 4s...", flush=True)
+            time.sleep(4)
 
         if net_only:
             exec_code = "import os, runpy; os.environ['MOLLY_NET_ONLY']='1'; runpy.run_path('/content/distill_colab.py', run_name='__main__')\n"
@@ -81,7 +91,7 @@ def main() -> None:
             exec_code = "import os, runpy; os.environ['MOLLY_DOM_ONLY']='1'; runpy.run_path('/content/distill_colab.py', run_name='__main__')\n"
             subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "420"], input=exec_code, text=True, check=True)
         else:
-            run(["colab", "exec", "-s", SESSION, "--timeout", "360", "-f", str(ROOT / "training" / "distill_colab.py")])
+            run(["colab", "exec", "-s", SESSION, "--timeout", "900", "-f", str(ROOT / "training" / "distill_colab.py")])
 
         local_tar = models_dir / "trained_artifacts.tar.gz"
         run(["colab", "download", "-s", SESSION, "content/trained_artifacts.tar.gz", str(local_tar)])
