@@ -52,6 +52,7 @@ def allocate_best_gpu() -> str:
 
 def main() -> None:
     net_only = "--net-only" in sys.argv
+    dom_only = "--dom-only" in sys.argv
     dataset_tar = ROOT / "data" / "packed" / "dataset_bundle.tar.gz"
     if not dataset_tar.exists():
         raise FileNotFoundError(f"Missing {dataset_tar}")
@@ -76,6 +77,9 @@ def main() -> None:
         if net_only:
             exec_code = "import os, runpy; os.environ['MOLLY_NET_ONLY']='1'; runpy.run_path('/content/distill_colab.py', run_name='__main__')\n"
             subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "360"], input=exec_code, text=True, check=True)
+        elif dom_only:
+            exec_code = "import os, runpy; os.environ['MOLLY_DOM_ONLY']='1'; runpy.run_path('/content/distill_colab.py', run_name='__main__')\n"
+            subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "420"], input=exec_code, text=True, check=True)
         else:
             run(["colab", "exec", "-s", SESSION, "--timeout", "360", "-f", str(ROOT / "training" / "distill_colab.py")])
 
@@ -86,6 +90,9 @@ def main() -> None:
         if net_only:
             for old in list(models_dir.glob("molly-net-v1.onnx*")):
                 old.unlink(missing_ok=True)
+        elif dom_only:
+            for old in list(models_dir.glob("molly-dom-v1.onnx*")):
+                old.unlink(missing_ok=True)
         else:
             for old in list(models_dir.glob("*.onnx*")):
                 old.unlink(missing_ok=True)
@@ -93,6 +100,28 @@ def main() -> None:
         with tarfile.open(local_tar, "r:gz") as tar:
             tar.extractall(models_dir)
         local_tar.unlink(missing_ok=True)
+
+        if dom_only:
+            dom_m_path = models_dir / "dom_metrics.json"
+            dom_p_path = models_dir / "dom_parity_vectors.json"
+            if dom_m_path.exists() and (models_dir / "metrics.json").exists():
+                cur_m = json.loads((models_dir / "metrics.json").read_text(encoding="utf-8"))
+                new_m = json.loads(dom_m_path.read_text(encoding="utf-8"))
+                cur_m["version"] = "10.0.0-distilled"
+                cur_m["gpu"] = new_m["gpu"]
+                cur_m["dom"] = new_m["dom"]
+                comb = cur_m["dom"]["artifact"]["bytes"] + cur_m["net"]["artifact"]["bytes"]
+                cur_m["combined_mollybin_bytes"] = comb
+                cur_m["combined_mollybin_kb"] = round(comb / 1024.0, 1)
+                cur_m["combined_mollybin_mb"] = round(comb / (1024.0 * 1024.0), 3)
+                cur_m["compression_ratio_vs_v4"] = round(3668100 / max(comb, 1), 2)
+                (models_dir / "metrics.json").write_text(json.dumps(cur_m, indent=2), encoding="utf-8")
+                dom_m_path.unlink(missing_ok=True)
+            if dom_p_path.exists() and (models_dir / "parity_vectors.json").exists():
+                cur_p = json.loads((models_dir / "parity_vectors.json").read_text(encoding="utf-8"))
+                cur_p["dom"] = json.loads(dom_p_path.read_text(encoding="utf-8"))
+                (models_dir / "parity_vectors.json").write_text(json.dumps(cur_p, indent=2), encoding="utf-8")
+                dom_p_path.unlink(missing_ok=True)
 
         if net_only:
             # Merge newly trained NET metrics & parity vectors cleanly into existing models/metrics.json & parity_vectors.json

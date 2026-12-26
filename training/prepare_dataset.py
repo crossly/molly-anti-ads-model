@@ -412,6 +412,286 @@ def generate_dom_train_augmentations(real_train: list[dict]) -> list[dict]:
             "pageEtld1": "aug.local",
         })
 
+    # 6. v10 Brand Logos & Search Engine Heroes (incl. Anonymous Wrapper Divs!) (1,200 neg)
+    #    + Contrastive Static Mobile IAB Pure-Image Ads (600 pos)
+    #    Directly cures the geometry collision between 366x57 / 440x57 / 320x50 site Logos and IAB banners!
+    logo_sites = [
+        ("m.baidu.com", "psstatic.cdn.bcebos.com/basics/2025_wiseindex/wiseindex-logo.png", "百度一下,你就知道"),
+        ("www.google.com", "www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png", "Google"),
+        ("www.bing.com", "www.bing.com/sa/simg/logo.png", "Bing"),
+        ("www.sogou.com", "www.sogou.com/web/index/images/logo_440x140.png", "搜狗搜索"),
+        ("m.jd.com", "storage.360buyimg.com/common/jd-logo.png", "京东"),
+        ("m.bilibili.com", "s1.hdslb.com/bfs/static/logo.svg", "哔哩哔哩"),
+        ("www.zhihu.com", "static.zhimg.com/heifetz/zhihu-logo.svg", "知乎"),
+        ("www.huawei.com", "res-static.hc-cdn.cn/assets/huawei-logo.svg", "Huawei"),
+        ("www.apple.com", "www.apple.com/ac/globalnav/logo.svg", "Apple"),
+        ("github.com", "github.githubassets.com/assets/logo.png", "GitHub"),
+        ("www.site-portal.example", "cdn.site-portal.example/static/brand-mark.png", "Home"),
+        ("news.portal-demo.org", "img.portal-demo.org/assets/header-mark.webp", "首页"),
+    ]
+    for i in range(1200):
+        vp_choice = i % 3
+        if vp_choice == 0:
+            vw, vh = 366, 812
+        elif vp_choice == 1:
+            vw, vh = 440, 920
+        else:
+            vw, vh = 1440, 900
+        is_mob = vw < 600
+        host, img_path, alt = rng.choice(logo_sites)
+        w = vw if is_mob else rng.randint(180, 800)
+        h = rng.randint(44, 96) if is_mob else rng.randint(48, 220)
+        is_anon_wrap = i % 2 == 0
+        has_logo_hint = i % 3 != 2  # 2/3 have logo/brand cues (own or propagated ch_), 1/3 purely generic/obfuscated!
+        if is_anon_wrap:
+            el_id = ""
+            el_cls = rng.choice(["result-molecule new-pmd", "hero-wrap", "brand-container", random_obf_class(rng)])
+            attrs = (
+                rng.choice([
+                    "m-name:__result_module_logo/wise/static/index.san ch_id:logo ch_cls:index_logo__sglDk ch_id:wiseindex-bdlogo",
+                    "ch_id:hplogo ch_cls:site-logo-wrap ch_aria-label:Home",
+                    "ch_id:site-logo ch_cls:navbar-brand brand-logo",
+                    "data-module:header-logo ch_cls:logo-link ch_title:首页",
+                ])
+                if has_logo_hint else ""
+            )
+        else:
+            el_id = rng.choice(["logo", "site-logo", "hplogo", "brand-logo", ""]) if has_logo_hint else ""
+            el_cls = rng.choice(["index_logo__sglDk", "brand-logo", "site-brand", "header-logo"]) if has_logo_hint else random_obf_class(rng)
+            attrs = "ch_cls:logo-wrap ch_id:brand-img" if has_logo_hint else ""
+        aug.append({
+            "label": 0,
+            "labelSource": "aug_v10_brand_logo_neg",
+            "viewport": "mobile" if is_mob else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": "div",
+            "id": el_id,
+            "className": el_cls,
+            "attrs": attrs,
+            "links": f"https://{host}/" if rng.random() < 0.7 else f"https://{host}/s?word=hot&sa=logo",
+            "imgs": f"https://{img_path} alt:{alt}",
+            "text": "",
+            "x": 0 if is_mob else rng.randint(20, 400),
+            "y": rng.randint(10, 180),
+            "w": w, "h": h,
+            "position": rng.choice(["static", "relative"]),
+            "zIndex": 0,
+            "opacity": 1.0,
+            "hasShadowOrBorder": 0,
+            "depth": rng.randint(3, 10),
+            "childCount": rng.randint(1, 2),
+            "textLen": 0,
+            "linkCount": 1,
+            "crossOriginLinks": 0,
+            "imgCount": 1,
+            "imgAreaRatio": rng.uniform(0.18, 0.95),
+            "iframeCount": 0,
+            "crossOriginIframe": 0,
+            "hasFullscreenIframe": 0,
+            "iframeAllowMedia": 0,
+            "iframeMaxW": 0,
+            "iframeMaxH": 0,
+            "hasTargetBlank": 0,
+            "hasRelSponsored": 0,
+            "hasRelNofollow": 0,
+            "hasCloseButtonLike": 0,
+            "siblingCount": rng.randint(0, 6),
+            "siblingDissimilarity": rng.uniform(0.5, 1.0),
+            "hasDataAdAttr": 0,
+            "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    # 6b. Contrastive Mobile/Desktop Pure-Image IAB Ad Banners (600 pos) — SAME 320-440x50-96 geometry,
+    #     BUT with REAL ad signals (cross-origin ad click/image, _blank, close button, fixed, or ad attrs)!
+    for i in range(600):
+        vw, vh = rng.choice([(366, 812), (440, 920), (390, 844), (1440, 900)])
+        is_mob = vw < 600
+        w = rng.choice([320, 360, vw]) if is_mob else rng.choice([728, 970, 300, 1000])
+        h = rng.randint(50, 100) if is_mob else rng.choice([90, 96, 250])
+        is_fixed = rng.random() < 0.35
+        has_ad_child = rng.random() < 0.45
+        aug.append({
+            "label": 1,
+            "labelSource": "aug_v10_contrast_iab_ad_pos",
+            "viewport": "mobile" if is_mob else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": rng.choice(["div", "aside", "ins"]),
+            "id": random_obf_class(rng).split()[0] if rng.random() < 0.4 else "",
+            "className": random_obf_class(rng),
+            "attrs": rng.choice(["ch_id:google_ads_slot ch_cls:ad-banner", "ch_cls:adsdk-container ch_data-ad-slot", ""]) if has_ad_child else "",
+            "links": rng.choice(ad_links),
+            "imgs": f"https://cdn.ad-promo-net.example/creative/{w}x{h}_banner.jpg",
+            "text": rng.choice(["", "", "广告", "Advertisement", "Sponsored"]),
+            "x": int((vw - w) / 2),
+            "y": (vh - h) if is_fixed else rng.randint(40, 700),
+            "w": w, "h": h,
+            "position": "fixed" if is_fixed else rng.choice(["static", "relative"]),
+            "zIndex": 999 if is_fixed else 0,
+            "opacity": 1.0,
+            "hasShadowOrBorder": rng.choice([0, 1]),
+            "depth": rng.randint(3, 10),
+            "childCount": rng.randint(1, 3),
+            "textLen": 0,
+            "linkCount": 1,
+            "crossOriginLinks": 1,
+            "imgCount": 1,
+            "imgAreaRatio": rng.uniform(0.75, 1.0),
+            "iframeCount": 0,
+            "crossOriginIframe": 0,
+            "hasFullscreenIframe": 0,
+            "iframeAllowMedia": 0,
+            "iframeMaxW": 0,
+            "iframeMaxH": 0,
+            "hasTargetBlank": 1,
+            "hasRelSponsored": 1 if rng.random() < 0.3 else 0,
+            "hasRelNofollow": 1 if rng.random() < 0.5 else 0,
+            "hasCloseButtonLike": 1 if (is_fixed or rng.random() < 0.4) else 0,
+            "siblingCount": rng.randint(1, 8),
+            "siblingDissimilarity": rng.uniform(0.6, 1.0),
+            "hasDataAdAttr": 1 if rng.random() < 0.25 else 0,
+            "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    # 7. v10 Security Captcha & OAuth Login Iframes (400 neg)
+    #    Cures false blocking of Tencent Captcha (tcaptcha_iframe_dy), Cloudflare Turnstile, reCAPTCHA, hCaptcha, Google GSI!
+    captcha_templates = [
+        ("tcaptcha_iframe_dy", "", "https://turing.captcha.qcloud.com/cap_union_new_show", 398, 398),
+        ("tcaptcha_iframe", "tcaptcha-transform", "https://ssl.captcha.qq.com/template/wireless_mqq_captcha.html", 340, 360),
+        ("cf-chl-widget-1", "cf-turnstile", "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/turnstile", 300, 65),
+        ("recaptcha-iframe", "g-recaptcha", "https://www.google.com/recaptcha/api2/bframe?hl=en", 400, 580),
+        ("hcaptcha-frame", "h-captcha", "https://newassets.hcaptcha.com/captcha/v1/hcaptcha.html", 303, 78),
+        ("geetest_iframe", "geetest_widget", "https://gcaptcha4.geetest.com/load", 320, 340),
+        ("gsi_button_iframe", "gsi-button", "https://accounts.google.com/gsi/button?type=standard", 240, 44),
+    ]
+    for _ in range(400):
+        cid, ccls, csrc, cw, ch = rng.choice(captcha_templates)
+        vw, vh = rng.choice([(366, 812), (440, 920), (1440, 900)])
+        aug.append({
+            "label": 0,
+            "labelSource": "aug_v10_captcha_oauth_iframe_neg",
+            "viewport": "mobile" if vw < 600 else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": rng.choice(["iframe", "div"]),
+            "id": cid,
+            "className": ccls,
+            "attrs": f"name title:captcha ch_id:{cid}",
+            "links": csrc,
+            "imgs": "",
+            "text": "",
+            "x": max(0, int((vw - cw) / 2)),
+            "y": rng.randint(120, 350),
+            "w": cw, "h": ch,
+            "position": rng.choice(["static", "relative", "fixed"]),
+            "zIndex": rng.choice([0, 1000, 9999]),
+            "opacity": 1.0,
+            "hasShadowOrBorder": rng.choice([0, 1]),
+            "depth": rng.randint(2, 8),
+            "childCount": 0,
+            "textLen": 0,
+            "linkCount": 0,
+            "crossOriginLinks": 0,
+            "imgCount": 0,
+            "imgAreaRatio": 0.0,
+            "iframeCount": 1,
+            "crossOriginIframe": 1,
+            "hasFullscreenIframe": 0,
+            "iframeAllowMedia": 0,
+            "iframeMaxW": cw,
+            "iframeMaxH": ch,
+            "hasTargetBlank": 0, "hasRelSponsored": 0, "hasRelNofollow": 0,
+            "hasCloseButtonLike": 0,
+            "siblingCount": rng.randint(0, 3),
+            "siblingDissimilarity": rng.uniform(0.5, 1.0),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
+    # 8. v10 Modern CSS-Module / Hash-Class Cards, Carousels, Logo Strips & Utility Floating Widgets (1,000 neg)
+    #    Covers Aliyun model cards, WhatsApp minified `_ad_0` classes, IT之家 owl-carousel, Figma logo strip,
+    #    Microsoft fixed Feedback button, Volcengine nav bar, Apple gallery headline.
+    card_texts = [
+        "视频生成大模型 Wan3.0-Video 新一代多模态创作引擎",
+        "语音识别模型 Fun-ASR 端到端低延迟语音识别",
+        "Endless entertainment. Watch originals on any device.",
+        "Never miss a moment with voice and video calls",
+        "Feedback", "帮助反馈", "返回顶部", "客服咨询",
+        "新品首发 · 旗舰智能手机 12GB+512GB",
+        "开源项目文档 · 快速开始与 API 参考",
+    ]
+    for i in range(1000):
+        vw, vh = rng.choice([(366, 812), (440, 920), (1440, 900)])
+        is_mob = vw < 600
+        kind = i % 4
+        if kind == 0:
+            # CSS-module hash class product/model card (e.g. _8883dfbfe..., _9vd5 _ad_0 _ad_9)
+            w = int(vw * 0.9) if is_mob else rng.randint(280, 460)
+            h = rng.randint(96, 240)
+            pos, z = "static", 0
+            cls = rng.choice([
+                "_" + "".join(rng.choices("0123456789abcdef", k=24)),
+                f"_9vd5 _ad_{rng.randint(0,9)} _b2_{rng.randint(0,9)}",
+                f"model-cover-{''.join(rng.choices('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', k=6))}",
+                "owl-item active",
+            ])
+            txt = rng.choice(card_texts[:4] + card_texts[8:])
+            img_c, lnk_c = rng.randint(1, 2), 1
+        elif kind == 1:
+            # Fixed utility button (Feedback / Back-to-top / Help) — small non-ad floating control
+            w, h = rng.randint(44, 130), rng.randint(36, 54)
+            pos, z = "fixed", rng.choice([50, 100, 999])
+            cls = rng.choice(["feedback-container", "back-to-top", "floating-help-btn", "fab-toolbar"])
+            txt = rng.choice(["Feedback", "帮助反馈", "返回顶部", "Help"])
+            img_c, lnk_c = 0, rng.randint(0, 1)
+        elif kind == 2:
+            # Logo marquee / carousel / nav category bar (horizontal strip, zero cross-origin ad links)
+            w = vw if is_mob else rng.randint(600, 1360)
+            h = rng.randint(32, 92)
+            pos, z = rng.choice(["static", "relative"]), 0
+            cls = rng.choice(["fig-9lflse", "volcfe-nav-top-banner-inner", "conbar-content", "media-gallery-headline-contain", "owl-carousel owl-theme"])
+            txt = rng.choice(["", "Endless entertainment.", "首页 推荐 热门 关注"])
+            img_c, lnk_c = rng.choice([0, 1, 8, 20]), rng.choice([0, 1, 6])
+        else:
+            # Static decorative / hero animation wrapper
+            w = rng.randint(220, 480)
+            h = rng.randint(180, 420)
+            pos, z = "static", 0
+            cls = rng.choice(["_wauiAnimationWrapper__root", "homepage-header__mandala", "hero-visual-stage", "animate-in fade-in"])
+            txt = ""
+            img_c, lnk_c = rng.choice([0, 1]), 0
+        aug.append({
+            "label": 0,
+            "labelSource": "aug_v10_modern_ui_neg",
+            "viewport": "mobile" if is_mob else "desktop",
+            "vw": vw, "vh": vh,
+            "tag": rng.choice(["div", "section"]),
+            "id": "",
+            "className": cls,
+            "attrs": rng.choice(["ch_cls:btn btn-primary feedback-btn", "ch_cls:model-cover-link", "ch_cls:media-gallery-headline", ""]),
+            "links": "https://portal.site.example/product/overview" if lnk_c else "",
+            "imgs": "https://cdn.site.example/assets/card-thumb.webp" if img_c else "",
+            "text": txt,
+            "x": rng.randint(0, max(1, vw - w)),
+            "y": rng.randint(0, max(1, vh - h)),
+            "w": w, "h": h,
+            "position": pos, "zIndex": z, "opacity": 1.0,
+            "hasShadowOrBorder": rng.choice([0, 1]),
+            "depth": rng.randint(3, 11),
+            "childCount": rng.randint(1, 6),
+            "textLen": len(txt),
+            "linkCount": lnk_c, "crossOriginLinks": 0,
+            "imgCount": img_c, "imgAreaRatio": rng.uniform(0.0, 0.7) if img_c else 0.0,
+            "iframeCount": 0, "crossOriginIframe": 0,
+            "hasFullscreenIframe": 0, "iframeAllowMedia": 0, "iframeMaxW": 0, "iframeMaxH": 0,
+            "hasTargetBlank": 0, "hasRelSponsored": 0, "hasRelNofollow": 0,
+            "hasCloseButtonLike": 0,
+            "siblingCount": rng.randint(1, 10),
+            "siblingDissimilarity": rng.uniform(0.1, 0.9),
+            "hasDataAdAttr": 0, "hasCanvasOrVideo": 0,
+            "pageEtld1": "aug.local",
+        })
+
     return aug
 
 
@@ -1064,6 +1344,19 @@ def main() -> None:
         dom_splits["train"].append(r)
         if r.get("label") == 0:
             dom_splits["train"].append(r)  # 2x weight to lock in zero false positives on CN social/media feeds!
+
+    # Add crawled live World Top-500 & Enterprise multi-viewport DOMs (366x812, 440x920, 1440x900)
+    # strictly respecting domain-disjoint split (bing/google/smzdm/whatsapp/douban/ctrip/huawei remain unseen in val/test!)
+    top500_dom = load_jsonl([RAW_DIR / "top500_enterprise_dom.jsonl"])
+    for r in top500_dom:
+        sp = assign_split(r.get("pageEtld1") or r.get("pageHost") or "")
+        dom_splits[sp].append(r)
+        if sp == "train":
+            if r.get("labelSource") == "top500_brand_logo":
+                for _ in range(3):
+                    dom_splits["train"].append(r)  # 4x weight on real crawled site brand logos & anonymous wrappers
+            elif r.get("label") == 1:
+                dom_splits["train"].append(r)      # 2x weight on real Top-500 zero-rule ads!
 
     # Add newly crawled 2-hop real video/anime/movie playback pages (holding out dm84.top as unseen test!)
     video_players_dom = load_jsonl([RAW_DIR / "video_players_dom.jsonl"])

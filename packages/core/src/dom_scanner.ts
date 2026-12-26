@@ -212,14 +212,53 @@ export function extractDomObservationFromElement(el: Element, pageEtld: string):
 
   const attrNames: string[] = [...extraIframeAttrs];
   let hasDataAdAttr = 0;
-  for (let i = 0; i < el.attributes.length; i++) {
-    const a = el.attributes[i];
-    const an = a.name.toLowerCase();
-    if (an.startsWith('data-') || an === 'aria-label' || an === 'role' || an === 'name' || an === 'allowfullscreen' || an === 'allow') {
-      attrNames.push(an === 'aria-label' || an === 'role' || an === 'allow' ? `${an}:${a.value.slice(0, 40)}` : an);
+  const pushAttrFromEl = (target: Element, prefix: string): void => {
+    for (let i = 0; i < target.attributes.length; i++) {
+      const a = target.attributes[i];
+      const an = a.name.toLowerCase();
+      if (
+        an.startsWith('data-') ||
+        an === 'aria-label' ||
+        an === 'role' ||
+        an === 'name' ||
+        an === 'm-name' ||
+        an === 'title' ||
+        an === 'allowfullscreen' ||
+        an === 'allow'
+      ) {
+        const keepVal =
+          an === 'aria-label' ||
+          an === 'role' ||
+          an === 'allow' ||
+          an === 'm-name' ||
+          an === 'title' ||
+          an === 'data-module' ||
+          an === 'data-component' ||
+          an === 'data-testid';
+        attrNames.push(keepVal ? `${prefix}${an}:${a.value.slice(0, 48)}` : `${prefix}${an}`);
+      }
+      if (!prefix && /^data-(ad|google|slot|sponsor|promo|banner|dfp|gpt|bid|native|campaign)/i.test(an)) {
+        hasDataAdAttr = 1;
+      }
     }
-    if (/^data-(ad|google|slot|sponsor|promo|banner|dfp|gpt|bid|native|campaign)/i.test(an)) {
-      hasDataAdAttr = 1;
+  };
+  pushAttrFromEl(el, '');
+
+  // Shallow semantic propagation for compact wrapper elements (e.g. anonymous <div> wrapping a site logo,
+  // search hero, media card, or ad slot): exposes immediate/shallow descendant id/class/role/title tokens
+  // without leaking large container subtrees.
+  if (el.childElementCount >= 1 && el.childElementCount <= 6) {
+    const desc = el.querySelectorAll('*');
+    if (desc.length <= 12) {
+      for (let i = 0; i < Math.min(desc.length, 6); i++) {
+        const d = desc[i];
+        if (d.id) attrNames.push(`ch_id:${d.id.slice(0, 40)}`);
+        if (typeof d.className === 'string' && d.className.trim()) {
+          attrNames.push(`ch_cls:${d.className.trim().slice(0, 64)}`);
+        }
+        pushAttrFromEl(d, 'ch_');
+        if (attrNames.length >= 24) break;
+      }
     }
   }
 
@@ -231,7 +270,7 @@ export function extractDomObservationFromElement(el: Element, pageEtld: string):
     tag,
     id: (el.id || '').slice(0, 80),
     className: (typeof el.className === 'string' ? el.className : '').slice(0, 160),
-    attrs: attrNames.slice(0, 16).join(' '),
+    attrs: attrNames.slice(0, 24).join(' '),
     links: linkTokens.join(' '),
     imgs: imgTokens.join(' '),
     text: rawText.slice(0, 260),

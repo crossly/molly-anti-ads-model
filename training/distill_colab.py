@@ -686,7 +686,7 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         val_logits, _ = predict_dom(model, s_val_loader)
         temp = fit_temperature(val_logits, y_val)
         val_prob = 1.0 / (1.0 + np.exp(-np.clip(val_logits / temp, -30, 30)))
-        thr_bal, thr_safe = select_thresholds(y_val, val_prob, target_fpr=0.014)
+        thr_bal, thr_safe = select_thresholds(y_val, val_prob, target_fpr=0.008)
 
         test_logits, _ = predict_dom(model, s_test_loader)
         test_prob = 1.0 / (1.0 + np.exp(-np.clip(test_logits / temp, -30, 30)))
@@ -694,7 +694,7 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         obf_prob = 1.0 / (1.0 + np.exp(-np.clip(obf_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-dom-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "dom", f"8.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "dom", f"10.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.attr_ids[i], s_test_ds.text_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "dom")
@@ -1094,8 +1094,30 @@ def main() -> None:
     print("[gpu]", json.dumps(gpu_info), flush=True)
 
     net_only = os.environ.get("MOLLY_NET_ONLY", "0") == "1"
+    dom_only = os.environ.get("MOLLY_DOM_ONLY", "0") == "1"
     dom_metrics, dom_parity = (None, None) if net_only else run_dom_distillation(data_dir)
-    net_metrics, net_parity = run_net_distillation(data_dir)
+    net_metrics, net_parity = (None, None) if dom_only else run_net_distillation(data_dir)
+
+    if dom_only:
+        all_metrics = {
+            "version": "10.0.0-distilled-dom-only",
+            "gpu": gpu_info,
+            "dom": dom_metrics,
+        }
+        (OUT_DIR / "dom_metrics.json").write_text(json.dumps(all_metrics, indent=2), encoding="utf-8")
+        (OUT_DIR / "dom_parity_vectors.json").write_text(json.dumps(dom_parity, indent=2), encoding="utf-8")
+        bundle = Path("trained_artifacts.tar.gz")
+        with tarfile.open(bundle, "w:gz") as tar:
+            for p in sorted(OUT_DIR.iterdir()):
+                if p.name.endswith(("-tiny.mollybin", "-compact.mollybin")):
+                    continue
+                tar.add(p, arcname=p.name)
+        print(
+            f"[done] Distilled DOM-only bundle ready: {bundle} ({bundle.stat().st_size/1024:.1f} KB) | "
+            f"molly-dom-v1 = {dom_metrics['artifact']['kb']} KB",
+            flush=True,
+        )
+        return
 
     if net_only:
         all_metrics = {
