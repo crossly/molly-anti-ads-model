@@ -61,6 +61,31 @@ const LISTS = [
     ]
   },
   {
+    name: 'ublock_privacy',
+    urls: [
+      'https://ublockorigin.github.io/uAssets/filters/privacy.txt',
+      'https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt'
+    ]
+  },
+  {
+    name: 'adguard_tracking',
+    urls: [
+      'https://filters.adtidy.org/extension/ublock/filters/3.txt'
+    ]
+  },
+  {
+    name: 'adguard_mobile_annoyances',
+    urls: [
+      'https://filters.adtidy.org/extension/ublock/filters/20.txt'
+    ]
+  },
+  {
+    name: 'hagezi_light_abp',
+    urls: [
+      'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/light.txt'
+    ]
+  },
+  {
     name: 'peter_lowe',
     urls: [
       'https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=1&mimetype=plaintext'

@@ -1563,6 +1563,17 @@ def main() -> None:
             elif r.get("label") == 1:
                 dom_splits["train"].append(r)  # 2x weight on real crawled auto portal ads!
 
+    # Add v12 Deep Multi-Hop + Scroll Multi-Vertical DOMs (288 scrolled home+inner pages, strict domain-disjoint split!)
+    v12_deep_dom = load_jsonl([RAW_DIR / "v12_deep_dom.jsonl"])
+    for r in v12_deep_dom:
+        sp = assign_split(r.get("pageEtld1") or r.get("pageHost") or "")
+        dom_splits[sp].append(r)
+        if sp == "train":
+            if r.get("label") == 1:
+                dom_splits["train"].append(r)  # 2x weight on real scrolled/inner DOM ads!
+            elif (r.get("labelSource") or "").endswith("_brand_logo"):
+                dom_splits["train"].append(r)  # 2x weight on brand logos across new verticals!
+
     # Add newly crawled 2-hop real video/anime/movie playback pages (holding out dm84.top as unseen test!)
     video_players_dom = load_jsonl([RAW_DIR / "video_players_dom.jsonl"])
     for r in video_players_dom:
@@ -1608,6 +1619,7 @@ def main() -> None:
         RAW_DIR / "cn_mobile_net.jsonl",
         RAW_DIR / "video_players_net.jsonl",
         RAW_DIR / "auto_nev_net.jsonl",
+        RAW_DIR / "v12_deep_net.jsonl",
     ])
     movie_net_raw = load_jsonl([MOVIE_RAW_DIR / "movie_net.jsonl", MOVIE_RAW_DIR / "movie_play_net.jsonl"])
     net_dedup: dict[tuple, dict] = {}

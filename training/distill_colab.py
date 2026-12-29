@@ -594,6 +594,39 @@ def train_single_dom(
     return model
 
 
+def fit_lgb_teacher(x_tr: np.ndarray, y_tr: np.ndarray, x_val: np.ndarray, y_val: np.ndarray, x_te: np.ndarray, tag: str) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
+    """Optional heterogeneous LightGBM GBDT teacher on dense numeric features (tree-split non-linearities)."""
+    try:
+        import lightgbm as lgb
+    except Exception:
+        print(f"[{tag}] LightGBM not available; using 2-model neural teacher ensemble.", flush=True)
+        return None
+    n_pos = max(1, int(y_tr.sum()))
+    n_neg = max(1, int(len(y_tr) - n_pos))
+    spw = min(5.0, max(1.0, (n_neg / n_pos) * 0.7))
+    clf = lgb.LGBMClassifier(
+        n_estimators=450,
+        learning_rate=0.05,
+        num_leaves=63,
+        subsample_for_bin=100000,
+        colsample_bytree=0.85,
+        subsample=0.85,
+        reg_alpha=0.5,
+        reg_lambda=2.0,
+        scale_pos_weight=spw,
+        random_state=2026,
+        n_jobs=-1,
+        verbose=-1,
+    )
+    clf.fit(x_tr, y_tr.astype(np.int32), eval_set=[(x_val, y_val.astype(np.int32))], callbacks=[lgb.early_stopping(35, verbose=False)])
+    tr_l = clf.predict(x_tr, raw_score=True).astype(np.float32)
+    val_l = clf.predict(x_val, raw_score=True).astype(np.float32)
+    te_l = clf.predict(x_te, raw_score=True).astype(np.float32)
+    val_p = 1.0 / (1.0 + np.exp(-np.clip(val_l, -30, 30)))
+    print(f"[{tag}:teacher_lgb] GBDT val ROC-AUC={round(compute_roc_auc(y_val, val_p), 4)} val_pr={round(compute_pr_auc(y_val, val_p), 4)}", flush=True)
+    return tr_l, val_l, te_l
+
+
 def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
     t0 = time.time()
     train_rows = load_jsonl(data_dir / "dom_train.jsonl")
@@ -646,28 +679,37 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
 
     tr_l1, _ = predict_dom(teacher1, t_train_eval_loader)
     tr_l2, _ = predict_dom(teacher2, t_train_eval_loader)
-    teacher_train_logits = 0.5 * (tr_l1 + tr_l2)
-
     val_l1, _ = predict_dom(teacher1, t_val_loader)
     val_l2, _ = predict_dom(teacher2, t_val_loader)
-    t_val_logits = 0.5 * (val_l1 + val_l2)
-    t_temp = fit_temperature(t_val_logits, y_val)
-
     te_l1, _ = predict_dom(teacher1, t_test_loader)
     te_l2, _ = predict_dom(teacher2, t_test_loader)
-    t_test_prob = 1.0 / (1.0 + np.exp(-np.clip(0.5 * (te_l1 + te_l2) / t_temp, -30, 30)))
+
+    lgb_out = fit_lgb_teacher(raw_train_num, y_train, raw_val_num, y_val, raw_test_num, "dom")
+    if lgb_out is not None:
+        tr_lgb, val_lgb, te_lgb = lgb_out
+        teacher_train_logits = 0.42 * tr_l1 + 0.42 * tr_l2 + 0.16 * tr_lgb
+        t_val_logits = 0.42 * val_l1 + 0.42 * val_l2 + 0.16 * val_lgb
+        t_te_logits = 0.42 * te_l1 + 0.42 * te_l2 + 0.16 * te_lgb
+    else:
+        teacher_train_logits = 0.5 * (tr_l1 + tr_l2)
+        t_val_logits = 0.5 * (val_l1 + val_l2)
+        t_te_logits = 0.5 * (te_l1 + te_l2)
+
+    t_temp = fit_temperature(t_val_logits, y_val)
+    t_test_prob = 1.0 / (1.0 + np.exp(-np.clip(t_te_logits / t_temp, -30, 30)))
     teacher_metrics = {
         "roc_auc": round(compute_roc_auc(y_test, t_test_prob), 4),
         "pr_auc": round(compute_pr_auc(y_test, t_test_prob), 4),
     }
-    print(f"[dom] Teacher Ensemble test ROC-AUC={teacher_metrics['roc_auc']} PR-AUC={teacher_metrics['pr_auc']}", flush=True)
+    print(f"[dom] Heterogeneous Teacher Ensemble test ROC-AUC={teacher_metrics['roc_auc']} PR-AUC={teacher_metrics['pr_auc']}", flush=True)
     del teacher1, teacher2
     torch.cuda.empty_cache()
 
-    # --- 2. Distill TWO Student Tiers: tiny (~255 KB) & compact (~505 KB) ---
+    # --- 2. Distill THREE Student Tiers: tiny (~255 KB), compact (~498 KB), medium (~735 KB) ---
     student_cfgs = [
         DomConfig("tiny", attr_buckets=4096, attr_dim=16, text_buckets=6144, text_dim=16, num_hidden=48, h1_dim=80, h2_dim=48, dropout=0.18),
         DomConfig("compact", attr_buckets=8192, attr_dim=20, text_buckets=10240, text_dim=20, num_hidden=48, h1_dim=96, h2_dim=48, dropout=0.20),
+        DomConfig("medium", attr_buckets=12288, attr_dim=24, text_buckets=16384, text_dim=24, num_hidden=64, h1_dim=112, h2_dim=64, dropout=0.22),
     ]
 
     candidates = {}
@@ -695,7 +737,7 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         obf_prob = 1.0 / (1.0 + np.exp(-np.clip(obf_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-dom-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "dom", f"11.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "dom", f"12.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.attr_ids[i], s_test_ds.text_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "dom")
@@ -732,19 +774,19 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         print(f"[dom:{cfg.name}] SIZE={export_info['kb']} KB | INT8 ROC={cand_metrics['test_int8_mollybin']['roc_auc']} PR={cand_metrics['test_int8_mollybin']['pr_auc']} SafePrec={cand_metrics['test_int8_mollybin']['at_safe']['precision']} SafeRec={cand_metrics['test_int8_mollybin']['at_safe']['recall']} SafeFPR={cand_metrics['test_int8_mollybin']['at_safe']['fpr']} Drift={max_drift:.5f}", flush=True)
         candidates[cfg.name] = (model, cand_metrics, int8_probs, test_samples, cand_bin)
 
-    # --- 3. Auto-Select Pareto-Optimal DOM Student ---
-    tiny_m = candidates["tiny"][1]["test_int8_mollybin"]
-    comp_m = candidates["compact"][1]["test_int8_mollybin"]
-    if (
-        tiny_m["roc_auc"] >= 0.975
-        and tiny_m["pr_auc"] >= 0.820
-        and tiny_m["at_safe"]["fpr"] <= 0.010
-        and tiny_m["roc_auc"] >= comp_m["roc_auc"] - 0.004
-        and tiny_m["pr_auc"] >= comp_m["pr_auc"] - 0.012
-    ):
-        chosen_name = "tiny"
-    else:
-        chosen_name = "compact"
+    # --- 3. Auto-Select Best Quality-First Pareto DOM Student (prefer compact/medium if meaningfully stronger) ---
+    scored_dom = []
+    for name in ("tiny", "compact", "medium"):
+        m = candidates[name][1]["test_int8_mollybin"]
+        # Composite quality score balancing PR-AUC, ROC-AUC, and low Safe FPR
+        q = m["pr_auc"] + 0.5 * m["roc_auc"] - 1.5 * m["at_safe"]["fpr"]
+        scored_dom.append((name, q, m))
+    best_name, best_q, _ = max(scored_dom, key=lambda x: x[1])
+    chosen_name = best_name
+    for name, q, m in scored_dom:
+        if q >= best_q - 0.004 and m["at_safe"]["fpr"] <= 0.008:
+            chosen_name = name
+            break
     print(f"[dom] SELECTED STUDENT TIER: {chosen_name}", flush=True)
 
     win_model, win_metrics, win_int8_probs, win_samples, win_bin = candidates[chosen_name]
@@ -928,28 +970,37 @@ def run_net_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
 
     tr_l1, _ = predict_net(teacher1, t_train_eval_loader)
     tr_l2, _ = predict_net(teacher2, t_train_eval_loader)
-    teacher_train_logits = 0.5 * (tr_l1 + tr_l2)
-
     val_l1, _ = predict_net(teacher1, t_val_loader)
     val_l2, _ = predict_net(teacher2, t_val_loader)
-    t_val_logits = 0.5 * (val_l1 + val_l2)
-    t_temp = fit_temperature(t_val_logits, y_val)
-
     te_l1, _ = predict_net(teacher1, t_test_loader)
     te_l2, _ = predict_net(teacher2, t_test_loader)
-    t_test_prob = 1.0 / (1.0 + np.exp(-np.clip(0.5 * (te_l1 + te_l2) / t_temp, -30, 30)))
+
+    lgb_out = fit_lgb_teacher(raw_train_num, y_train, raw_val_num, y_val, raw_test_num, "net")
+    if lgb_out is not None:
+        tr_lgb, val_lgb, te_lgb = lgb_out
+        teacher_train_logits = 0.42 * tr_l1 + 0.42 * tr_l2 + 0.16 * tr_lgb
+        t_val_logits = 0.42 * val_l1 + 0.42 * val_l2 + 0.16 * val_lgb
+        t_te_logits = 0.42 * te_l1 + 0.42 * te_l2 + 0.16 * te_lgb
+    else:
+        teacher_train_logits = 0.5 * (tr_l1 + tr_l2)
+        t_val_logits = 0.5 * (val_l1 + val_l2)
+        t_te_logits = 0.5 * (te_l1 + te_l2)
+
+    t_temp = fit_temperature(t_val_logits, y_val)
+    t_test_prob = 1.0 / (1.0 + np.exp(-np.clip(t_te_logits / t_temp, -30, 30)))
     teacher_metrics = {
         "roc_auc": round(compute_roc_auc(y_test, t_test_prob), 4),
         "pr_auc": round(compute_pr_auc(y_test, t_test_prob), 4),
     }
-    print(f"[net] Teacher Ensemble test ROC-AUC={teacher_metrics['roc_auc']} PR-AUC={teacher_metrics['pr_auc']}", flush=True)
+    print(f"[net] Heterogeneous Teacher Ensemble test ROC-AUC={teacher_metrics['roc_auc']} PR-AUC={teacher_metrics['pr_auc']}", flush=True)
     del teacher1, teacher2
     torch.cuda.empty_cache()
 
-    # --- 2. Distill TWO Student Tiers: tiny (~215 KB) & compact (~355 KB) ---
+    # --- 2. Distill THREE Student Tiers: tiny (~205 KB), compact (~342 KB), medium (~460 KB) ---
     student_cfgs = [
         NetConfig("tiny", url_buckets=8192, url_dim=16, num_hidden=48, h1_dim=80, h2_dim=48, dropout=0.18),
         NetConfig("compact", url_buckets=12288, url_dim=20, num_hidden=48, h1_dim=96, h2_dim=48, dropout=0.20),
+        NetConfig("medium", url_buckets=16384, url_dim=24, num_hidden=64, h1_dim=112, h2_dim=64, dropout=0.22),
     ]
 
     candidates = {}
@@ -977,7 +1028,7 @@ def run_net_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         masked_prob = 1.0 / (1.0 + np.exp(-np.clip(masked_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-net-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "net", f"11.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "net", f"12.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.url_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "net")
@@ -1014,18 +1065,18 @@ def run_net_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         print(f"[net:{cfg.name}] SIZE={export_info['kb']} KB | INT8 ROC={cand_metrics['test_int8_mollybin']['roc_auc']} PR={cand_metrics['test_int8_mollybin']['pr_auc']} SafePrec={cand_metrics['test_int8_mollybin']['at_safe']['precision']} SafeRec={cand_metrics['test_int8_mollybin']['at_safe']['recall']} SafeFPR={cand_metrics['test_int8_mollybin']['at_safe']['fpr']} Drift={max_drift:.5f}", flush=True)
         candidates[cfg.name] = (model, cand_metrics, int8_probs, test_samples, cand_bin)
 
-    # --- 3. Auto-Select Pareto-Optimal NET Student ---
-    tiny_m = candidates["tiny"][1]["test_int8_mollybin"]
-    comp_m = candidates["compact"][1]["test_int8_mollybin"]
-    if (
-        tiny_m["roc_auc"] >= 0.935
-        and tiny_m["pr_auc"] >= 0.655
-        and tiny_m["roc_auc"] >= comp_m["roc_auc"] - 0.005
-        and tiny_m["pr_auc"] >= comp_m["pr_auc"] - 0.015
-    ):
-        chosen_name = "tiny"
-    else:
-        chosen_name = "compact"
+    # --- 3. Auto-Select Best Quality-First Pareto NET Student ---
+    scored_net = []
+    for name in ("tiny", "compact", "medium"):
+        m = candidates[name][1]["test_int8_mollybin"]
+        q = m["pr_auc"] + 0.5 * m["roc_auc"] - 1.2 * m["at_safe"]["fpr"]
+        scored_net.append((name, q, m))
+    best_name, best_q, _ = max(scored_net, key=lambda x: x[1])
+    chosen_name = best_name
+    for name, q, _ in scored_net:
+        if q >= best_q - 0.005:
+            chosen_name = name
+            break
     print(f"[net] SELECTED STUDENT TIER: {chosen_name}", flush=True)
 
     win_model, win_metrics, win_int8_probs, win_samples, win_bin = candidates[chosen_name]
@@ -1079,6 +1130,17 @@ def main() -> None:
     print("[cwd]", os.getcwd(), "files:", sorted(os.listdir(".")), flush=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data_dir = Path("dataset")
+    # Auto-reassemble chunked dataset_bundle.tar.xz.part* if uploaded in parts
+    for base in (Path("dataset_bundle.tar.xz"), Path("/content/dataset_bundle.tar.xz")):
+        parts = sorted(base.parent.glob(f"{base.name}.part*"), key=lambda p: int(p.name.rsplit(".part", 1)[1]))
+        if parts and not base.exists():
+            print(f"[reassemble] Joining {len(parts)} chunks -> {base}...", flush=True)
+            with base.open("wb") as f:
+                for p in parts:
+                    f.write(p.read_bytes())
+                    p.unlink(missing_ok=True)
+            break
+
     bundle_candidates = [
         Path("dataset_bundle.tar.xz"), Path("/content/dataset_bundle.tar.xz"),
         Path("dataset_bundle.tar.gz"), Path("/content/dataset_bundle.tar.gz"),
@@ -1113,7 +1175,7 @@ def main() -> None:
         bundle = Path("trained_artifacts.tar.gz")
         with tarfile.open(bundle, "w:gz") as tar:
             for p in sorted(OUT_DIR.iterdir()):
-                if p.name.endswith(("-tiny.mollybin", "-compact.mollybin")):
+                if p.name.endswith(("-tiny.mollybin", "-compact.mollybin", "-medium.mollybin")):
                     continue
                 tar.add(p, arcname=p.name)
         print(
@@ -1134,7 +1196,7 @@ def main() -> None:
         bundle = Path("trained_artifacts.tar.gz")
         with tarfile.open(bundle, "w:gz") as tar:
             for p in sorted(OUT_DIR.iterdir()):
-                if p.name.endswith(("-tiny.mollybin", "-compact.mollybin")):
+                if p.name.endswith(("-tiny.mollybin", "-compact.mollybin", "-medium.mollybin")):
                     continue
                 tar.add(p, arcname=p.name)
         print(
@@ -1146,7 +1208,7 @@ def main() -> None:
 
     combined_bytes = dom_metrics["artifact"]["bytes"] + net_metrics["artifact"]["bytes"]
     all_metrics = {
-        "version": "11.0.0-distilled",
+        "version": "12.0.0-distilled",
         "gpu": gpu_info,
         "combined_mollybin_bytes": combined_bytes,
         "combined_mollybin_kb": round(combined_bytes / 1024.0, 1),
@@ -1165,7 +1227,7 @@ def main() -> None:
     bundle = Path("trained_artifacts.tar.gz")
     with tarfile.open(bundle, "w:gz") as tar:
         for p in sorted(OUT_DIR.iterdir()):
-            if p.name.endswith(("-tiny.mollybin", "-compact.mollybin")):
+            if p.name.endswith(("-tiny.mollybin", "-compact.mollybin", "-medium.mollybin")):
                 continue
             tar.add(p, arcname=p.name)
     print(

@@ -70,28 +70,48 @@ def main() -> None:
             "print(subprocess.getoutput('nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv'))\n"
         )
         subprocess.run(["colab", "exec", "-s", SESSION], input=probe_code, text=True, check=True)
-        run(["colab", "install", "-s", SESSION, "onnx", "onnxscript"], check=False)
+        run(["colab", "install", "-s", SESSION, "onnx", "onnxscript", "lightgbm"], check=False)
 
         run(["colab", "upload", "-s", SESSION, str(ROOT / "training" / "features.py"), "content/features.py"])
         run(["colab", "upload", "-s", SESSION, str(ROOT / "training" / "distill_colab.py"), "content/distill_colab.py"])
-        for attempt in range(1, 4):
-            res = run(["colab", "upload", "-s", SESSION, str(dataset_tar), f"content/{dataset_tar.name}"], check=False)
-            if res.returncode == 0:
-                break
-            if attempt == 3:
-                raise RuntimeError(f"Failed to upload {dataset_tar.name} after 3 attempts")
-            import time
-            print(f"[colab-distill] Upload retry {attempt}/3 in 4s...", flush=True)
-            time.sleep(4)
+
+        # Chunked upload safeguard (> 9 MB auto-splits into 7 MB chunks to bypass Colab's 15 MB PUT proxy cap!)
+        raw_bytes = dataset_tar.read_bytes()
+        chunk_size = 7 * 1024 * 1024
+        if len(raw_bytes) <= 9 * 1024 * 1024:
+            for attempt in range(1, 4):
+                res = run(["colab", "upload", "-s", SESSION, str(dataset_tar), f"content/{dataset_tar.name}"], check=False)
+                if res.returncode == 0:
+                    break
+                if attempt == 3:
+                    raise RuntimeError(f"Failed to upload {dataset_tar.name} after 3 attempts")
+                import time
+                print(f"[colab-distill] Upload retry {attempt}/3 in 4s...", flush=True)
+                time.sleep(4)
+        else:
+            import tempfile, time
+            n_parts = (len(raw_bytes) + chunk_size - 1) // chunk_size
+            print(f"[colab-distill] Chunked upload: {len(raw_bytes)/1048576:.2f} MB -> {n_parts} parts", flush=True)
+            with tempfile.TemporaryDirectory() as td:
+                for idx in range(n_parts):
+                    part_path = Path(td) / f"{dataset_tar.name}.part{idx}"
+                    part_path.write_bytes(raw_bytes[idx * chunk_size:(idx + 1) * chunk_size])
+                    for attempt in range(1, 4):
+                        res = run(["colab", "upload", "-s", SESSION, str(part_path), f"content/{part_path.name}"], check=False)
+                        if res.returncode == 0:
+                            break
+                        if attempt == 3:
+                            raise RuntimeError(f"Failed to upload {part_path.name}")
+                        time.sleep(3)
 
         if net_only:
             exec_code = "import os, runpy; os.environ['MOLLY_NET_ONLY']='1'; runpy.run_path('/content/distill_colab.py', run_name='__main__')\n"
-            subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "360"], input=exec_code, text=True, check=True)
+            subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "900"], input=exec_code, text=True, check=True)
         elif dom_only:
             exec_code = "import os, runpy; os.environ['MOLLY_DOM_ONLY']='1'; runpy.run_path('/content/distill_colab.py', run_name='__main__')\n"
-            subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "420"], input=exec_code, text=True, check=True)
+            subprocess.run(["colab", "exec", "-s", SESSION, "--timeout", "900"], input=exec_code, text=True, check=True)
         else:
-            run(["colab", "exec", "-s", SESSION, "--timeout", "900", "-f", str(ROOT / "training" / "distill_colab.py")])
+            run(["colab", "exec", "-s", SESSION, "--timeout", "1500", "-f", str(ROOT / "training" / "distill_colab.py")])
 
         local_tar = models_dir / "trained_artifacts.tar.gz"
         run(["colab", "download", "-s", SESSION, "content/trained_artifacts.tar.gz", str(local_tar)])
@@ -117,7 +137,7 @@ def main() -> None:
             if dom_m_path.exists() and (models_dir / "metrics.json").exists():
                 cur_m = json.loads((models_dir / "metrics.json").read_text(encoding="utf-8"))
                 new_m = json.loads(dom_m_path.read_text(encoding="utf-8"))
-                cur_m["version"] = "10.0.0-distilled"
+                cur_m["version"] = "12.0.0-distilled"
                 cur_m["gpu"] = new_m["gpu"]
                 cur_m["dom"] = new_m["dom"]
                 comb = cur_m["dom"]["artifact"]["bytes"] + cur_m["net"]["artifact"]["bytes"]
@@ -140,7 +160,7 @@ def main() -> None:
             if net_m_path.exists() and (models_dir / "metrics.json").exists():
                 cur_m = json.loads((models_dir / "metrics.json").read_text(encoding="utf-8"))
                 new_m = json.loads(net_m_path.read_text(encoding="utf-8"))
-                cur_m["version"] = "9.0.0-distilled"
+                cur_m["version"] = "12.0.0-distilled"
                 cur_m["gpu"] = new_m["gpu"]
                 cur_m["net"] = new_m["net"]
                 comb = cur_m["dom"]["artifact"]["bytes"] + cur_m["net"]["artifact"]["bytes"]
