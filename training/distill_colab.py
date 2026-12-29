@@ -737,7 +737,7 @@ def run_dom_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         obf_prob = 1.0 / (1.0 + np.exp(-np.clip(obf_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-dom-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "dom", f"12.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "dom", f"13.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.attr_ids[i], s_test_ds.text_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "dom")
@@ -1028,7 +1028,7 @@ def run_net_distillation(data_dir: Path) -> tuple[dict, list[dict]]:
         masked_prob = 1.0 / (1.0 + np.exp(-np.clip(masked_logits / temp, -30, 30)))
 
         cand_bin = OUT_DIR / f"molly-net-v1-{cfg.name}.mollybin"
-        export_info = export_mollybin(cand_bin, "net", f"12.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
+        export_info = export_mollybin(cand_bin, "net", f"13.0.0-distilled-{cfg.name}", model, mean, std, temp, thr_bal, thr_safe)
 
         test_samples = [(raw_test_num[i], s_test_ds.url_ids[i]) for i in range(len(test_rows))]
         int8_probs = run_mollybin_verify(cand_bin, test_samples, "net")
@@ -1208,7 +1208,7 @@ def main() -> None:
 
     combined_bytes = dom_metrics["artifact"]["bytes"] + net_metrics["artifact"]["bytes"]
     all_metrics = {
-        "version": "12.0.0-distilled",
+        "version": "13.0.0-distilled",
         "gpu": gpu_info,
         "combined_mollybin_bytes": combined_bytes,
         "combined_mollybin_kb": round(combined_bytes / 1024.0, 1),

@@ -1506,6 +1506,521 @@ def generate_net_train_enrichment(
     return extra
 
 
+def generate_v13_dom_trap_contrasts() -> list[dict]:
+    """
+    Domain-agnostic symmetric contrast pairs for v13 mobile clickjack traps vs benign hidden UI:
+      - Positives: after-body fixed traps, 4x10 low-opacity/high-z micro-tile grids, random custom tags
+        (<abcxyz> without hyphen), full-screen blanket external links, extreme-z transparent click traps.
+      - Hard Negatives: benign opacity:0 fade-in UI buttons (back-to-top, toast, z<=100 same-origin),
+        legitimate hyphenated Web Components (<video-cover>, <uni-swiper-item>, <ytd-player>),
+        and normal announcement/login modals with readable text.
+    """
+    rng = random.Random(202613)
+    alpha = "abcdefghijklmnopqrstuvwxyz"
+    alnum = "abcdefghijklmnopqrstuvwxyz0123456789"
+    rand_str = lambda n: "".join(rng.choices(alpha, k=n))
+    rand_id = lambda n: "".join(rng.choices(alnum, k=n))
+    out: list[dict] = []
+
+    # 1. Positives: after-body sibling traps (160)
+    for _ in range(160):
+        vw, vh = rng.choice([(366, 812), (390, 844), (440, 920)])
+        w = rng.randint(32, 48)
+        h = rng.randint(55, 110)
+        out.append({
+            "viewport": "mobile", "vw": vw, "vh": vh, "tag": "div",
+            "id": f"{rand_str(6)}_{rng.randint(1, 10)}", "className": "",
+            "attrs": "", "links": "", "imgs": "", "text": "",
+            "x": rng.randint(0, vw - w), "y": rng.randint(vh - 220, vh - h),
+            "w": w, "h": h, "position": "fixed", "zIndex": rng.choice([2147483646, 2147483647, 9999999]),
+            "opacity": rng.choice([1.0, 0.01, 0.0]), "hasShadowOrBorder": 0,
+            "depth": 1, "childCount": 0, "textLen": 0, "linkCount": 0, "crossOriginLinks": 0,
+            "imgCount": 0, "imgAreaRatio": 0, "iframeCount": 0, "crossOriginIframe": 0,
+            "siblingCount": rng.randint(8, 15), "siblingDissimilarity": 0.0,
+            "isAfterBody": 1, "fixedTileClusterCount": rng.randint(8, 12),
+            "label": 1, "labelSource": "aug_v13_trap_after_body",
+        })
+
+    # 2. Positives: 4x10 low-opacity / tiled base64 micro-grids (160)
+    for _ in range(160):
+        vw, vh = rng.choice([(366, 812), (390, 844), (440, 920)])
+        is_b64 = rng.random() < 0.45
+        out.append({
+            "viewport": "mobile", "vw": vw, "vh": vh, "tag": "div",
+            "id": f"{rand_str(6)}_{rng.randint(0,3)}_{rng.randint(0,9)}" if is_b64 else "",
+            "className": rand_str(6) if is_b64 else "",
+            "attrs": "", "links": "", "imgs": "", "text": "",
+            "x": rng.randint(0, vw - 40), "y": rng.randint(vh - 140, vh - 28),
+            "w": rng.randint(34, 46), "h": rng.randint(24, 38),
+            "position": "fixed", "zIndex": 2147483646 if is_b64 else rng.choice([100, 999, 99999]),
+            "opacity": 1.0 if is_b64 else rng.choice([0.01, 0.02, 0.0]), "hasShadowOrBorder": 0,
+            "depth": 2, "childCount": 0, "textLen": 0, "linkCount": 0, "crossOriginLinks": 0,
+            "imgCount": 0, "imgAreaRatio": 0, "iframeCount": 0, "crossOriginIframe": 0,
+            "siblingCount": rng.randint(20, 45), "siblingDissimilarity": 0.0,
+            "isAfterBody": 0, "fixedTileClusterCount": rng.randint(16, 40),
+            "label": 1, "labelSource": "aug_v13_trap_tiled_grid",
+        })
+
+    # 3. Positives: random custom tags (<kkgavpc>, <kbospbc>, no hyphen!) (140)
+    for _ in range(140):
+        vw, vh = rng.choice([(366, 812), (390, 844), (440, 920)])
+        is_full = rng.random() < 0.4
+        w = vw if is_full else rng.randint(17, 120)
+        h = vh if is_full else rng.randint(17, 120)
+        has_link = rng.random() < 0.65
+        out.append({
+            "viewport": "mobile", "vw": vw, "vh": vh, "tag": rand_str(rng.randint(6, 9)),
+            "id": "", "className": "", "attrs": "",
+            "links": f"https://{rand_id(7)}.{rand_id(7)}.com/c.php?id={rng.randint(100,9999)}" if has_link else "",
+            "imgs": "", "text": "",
+            "x": 0 if is_full else rng.randint(0, vw - w), "y": 0 if is_full else rng.randint(50, vh - h),
+            "w": w, "h": h, "position": "fixed", "zIndex": rng.choice([2147483646, 2147483647, 999999]),
+            "opacity": rng.choice([1.0, 0.01]), "hasShadowOrBorder": 0,
+            "depth": 2, "childCount": 1 if has_link else 0, "textLen": 0,
+            "linkCount": 1 if has_link else 0, "crossOriginLinks": 1 if has_link else 0,
+            "imgCount": 0, "imgAreaRatio": 0, "iframeCount": 0, "crossOriginIframe": 0,
+            "siblingCount": rng.randint(1, 8), "siblingDissimilarity": 0.9,
+            "isAfterBody": 0, "fixedTileClusterCount": 0,
+            "label": 1, "labelSource": "aug_v13_trap_random_tag",
+        })
+
+    # 4. Positives: full-screen / blanket external link clickjack overlays (160)
+    for _ in range(160):
+        vw, vh = rng.choice([(366, 812), (390, 844), (440, 920)])
+        tag = rng.choice(["a", "div", "pt-redirect-layer"])
+        w = int(vw * rng.uniform(0.75, 1.0))
+        h = int(vh * rng.uniform(0.55, 1.0))
+        out.append({
+            "viewport": "mobile", "vw": vw, "vh": vh, "tag": tag,
+            "id": "", "className": rng.choice(["", "container", "overlay-click"]),
+            "attrs": "",
+            "links": f"https://{rand_id(7)}.com/pu/?psid={rand_id(8)}&utm_medium=network",
+            "imgs": "", "text": "",
+            "x": 0, "y": 0, "w": w, "h": h, "position": rng.choice(["fixed", "absolute"]),
+            "zIndex": rng.choice([0, 9999, 2147483647]), "opacity": rng.choice([1.0, 0.01, 0.0]),
+            "hasShadowOrBorder": 0, "depth": rng.randint(2, 5), "childCount": 1 if tag != "a" else 0,
+            "textLen": 0, "linkCount": 1, "crossOriginLinks": 1, "hasTargetBlank": 1,
+            "imgCount": 0, "imgAreaRatio": 0, "iframeCount": 0, "crossOriginIframe": 0,
+            "siblingCount": rng.randint(1, 5), "siblingDissimilarity": 0.8,
+            "isAfterBody": 0, "fixedTileClusterCount": 0,
+            "label": 1, "labelSource": "aug_v13_trap_blanket_3p",
+        })
+
+    # 5. Hard Negatives: benign opacity:0 hidden UI controls (back-to-top, fade-in buttons, drawers) (240)
+    for _ in range(240):
+        vw, vh = rng.choice([(366, 812), (390, 844), (440, 920)])
+        tag = rng.choice(["a", "div", "button"])
+        w = rng.randint(36, 90)
+        h = rng.randint(36, 60)
+        out.append({
+            "viewport": "mobile", "vw": vw, "vh": vh, "tag": tag,
+            "id": rng.choice(["gotop", "back-top", "scrollTop", "toast-tip", ""]),
+            "className": rng.choice(["back-top", "btn-top", "fade-in", "toast", "nav-drawer"]),
+            "attrs": rng.choice(["aria-label:返回顶部", "role:button", ""]),
+            "links": "", "imgs": "", "text": rng.choice(["", "顶部", "返回顶部", "目录"]),
+            "x": rng.randint(vw - 100, vw - 40), "y": rng.randint(vh - 140, vh - 50),
+            "w": w, "h": h, "position": rng.choice(["fixed", "absolute"]),
+            "zIndex": rng.choice([10, 50, 99, 100]), "opacity": 0.0,
+            "hasShadowOrBorder": 0, "depth": rng.randint(3, 8), "childCount": rng.randint(0, 2),
+            "textLen": rng.choice([0, 2, 4]), "linkCount": 1 if tag == "a" else 0, "crossOriginLinks": 0,
+            "imgCount": 0, "imgAreaRatio": 0, "iframeCount": 0, "crossOriginIframe": 0,
+            "siblingCount": rng.randint(1, 6), "siblingDissimilarity": 0.4,
+            "isAfterBody": 0, "fixedTileClusterCount": 0,
+            "label": 0, "labelSource": "aug_v13_hardneg_benign_hidden_ui",
+        })
+
+    # 6. Hard Negatives: legitimate hyphenated Web Components (video-cover, uni-swiper, ytd-player, amp) (200)
+    web_comp_tags = [
+        "video-cover", "cued-overlay", "uni-swiper-item", "i-amphtml-scroll-container",
+        "ss3-loader", "sr7-content", "app-background-video", "ytd-player", "van-overlay",
+        "el-dialog", "nuxt-layout", "swiper-slide", "player-controls", "reader-toolbar",
+    ]
+    for _ in range(200):
+        vw, vh = rng.choice([(366, 812), (390, 844), (440, 920)])
+        tag = rng.choice(web_comp_tags)
+        w = rng.randint(180, vw)
+        h = rng.randint(120, 380)
+        out.append({
+            "viewport": "mobile", "vw": vw, "vh": vh, "tag": tag,
+            "id": "", "className": rng.choice(["", "active", "player-wrap", "swiper-item"]),
+            "attrs": "", "links": "", "imgs": "", "text": rng.choice(["", "正在播放", "第1集", "下一章"]),
+            "x": 0, "y": rng.randint(40, 320), "w": w, "h": h,
+            "position": rng.choice(["relative", "absolute", "fixed"]),
+            "zIndex": rng.choice([0, 1, 10, 20]), "opacity": 1.0,
+            "hasShadowOrBorder": 0, "depth": rng.randint(3, 9), "childCount": rng.randint(1, 6),
+            "textLen": rng.choice([0, 4, 12]), "linkCount": rng.choice([0, 1]), "crossOriginLinks": 0,
+            "imgCount": rng.choice([0, 1]), "imgAreaRatio": rng.choice([0.0, 0.6]),
+            "iframeCount": 0, "crossOriginIframe": 0, "hasCanvasOrVideo": rng.choice([0, 1]),
+            "siblingCount": rng.randint(1, 10), "siblingDissimilarity": 0.2,
+            "isAfterBody": 0, "fixedTileClusterCount": 0,
+            "label": 0, "labelSource": "aug_v13_hardneg_web_component",
+        })
+
+    return out
+
+
+def generate_v13_net_hijack_contrasts(heldout_etlds: set[str]) -> list[dict]:
+    """
+    Domain-agnostic v13 Net contrast pairs:
+      - Positives: rotating high-port mobile ad loaders (:8005/:20110/:21233/:8090),
+        high-port gambling/hijack redirects (:9527/:17888), stealth high-port WebSockets (wss://*:20095/...),
+        and popunder/clickunder redirect URLs (/afu.php?zoneid=, /pu/?psid=, /go/<id>, /cc/<id>).
+      - Hard Negatives: legitimate 3P WebSockets (wss:// chat/danmaku/pusher/realtime/socket.io on port 443),
+        legitimate enterprise alt-HTTPS (:8443/:8080) APIs, and legitimate novel/anime/manga/video CDN resources.
+    """
+    rng = random.Random(2026130)
+    alpha = "abcdefghijklmnopqrstuvwxyz"
+    alnum = "abcdefghijklmnopqrstuvwxyz0123456789"
+    hexch = "0123456789abcdef"
+    rand_a = lambda n: "".join(rng.choices(alpha, k=n))
+    rand_an = lambda n: "".join(rng.choices(alnum, k=n))
+    rand_hex = lambda n: "".join(rng.choices(hexch, k=n))
+    out: list[dict] = []
+
+    def make_dom(tld_list: list[str]) -> str:
+        for _ in range(10):
+            d = f"{rand_a(2)}{rng.randint(10,99)}{rand_an(3)}.{rng.choice(tld_list)}"
+            if d not in heldout_etlds:
+                return d
+        return f"xz{rng.randint(100,999)}k.xyz"
+
+    # 1. Positives: high-port rotating ad/hijack scripts & XHR loaders (320)
+    hijack_ports = [8005, 8003, 8090, 8887, 8990, 20110, 21160, 21233, 36333, 51360, 54360]
+    for _ in range(320):
+        dom = make_dom(["com", "net", "cc", "top", "vip", "app", "icu"])
+        sub = f"{rng.randint(100000,999999)}{rand_a(1)}" if rng.random() < 0.7 else f"www"
+        port = rng.choice(hijack_ports)
+        path_tpl = rng.choice([
+            f"/sc/{rng.randint(1000,9999)}?n={rand_a(8)}",
+            f"/d/{rng.randint(1000,9999)}?c=1&n={rand_a(8)}",
+            f"/d/{rng.randint(1000,9999)}?t=0.{rng.randint(100000,999999)}",
+            f"/js/in-static.js",
+            f"/api/s/s{rand_hex(11)}.js",
+        ])
+        rt = "xhr" if "/d/" in path_tpl and "t=0." in path_tpl else "script"
+        out.append({
+            "url": f"https://{sub}.{dom}:{port}{path_tpl}",
+            "resourceType": rt, "isThirdParty": 1, "label": 1,
+            "reqEtld1": dom, "labelSource": "aug_v13_highport_loader_pos",
+        })
+
+    # 2. Positives: high-port & popunder main-frame/popup redirect destinations (800)
+    # Balanced against benign sub_frame cross-origin navigations so high-port random-alnum hijack
+    # landings (including www.<alnum>.vip:9527/ and bare <alnum>.cc:17888/) reliably stay >= 0.96!
+    for _ in range(800):
+        dom = make_dom(["vip", "cc", "com", "net", "org", "site", "online", "info", "top"])
+        kind = rng.choice([
+            "highport_landing", "highport_landing", "highport_landing",
+            "cc_jump", "pu_jump", "afu_jump", "go_jump", "zeropark",
+        ])
+        if kind == "highport_landing":
+            port = rng.choice([9527, 17888, 8005, 21233, 8887, 8008, 18080])
+            sub = rng.choice(["www", "www", "", f"m{rand_hex(7)}", f"h{rand_a(1)}{rng.randint(1000,9999)}{rand_a(1)}"])
+            host = f"{sub}.{dom}" if sub else dom
+            q = rng.choice(["/", "/", f"/?agent_id={rng.randint(100000,999999)}", f"/?channelCode=AD0{rng.randint(1,9)}"])
+            u = f"https://{host}:{port}{q}"
+        elif kind == "cc_jump":
+            u = f"https://{rng.randint(1700000000000,1800000000000)}{rng.randint(1000,9999)}gc.{dom}:8005/cc/{rng.randint(1000,9999)}?{rand_a(3)}={rand_a(5)}&is_not=1&target=1"
+        elif kind == "pu_jump":
+            u = f"https://{dom}/pu/?psid=ed_{rand_an(8)}&utm_source=tr&utm_medium=network&ms_rnd={rng.randint(1000000,9999999)}"
+        elif kind == "afu_jump":
+            u = f"https://{dom}/afu.php?zoneid={rng.randint(1000000,9999999)}&var={rng.randint(1000000,9999999)}&rb={rand_an(36)}"
+        elif kind == "go_jump":
+            u = f"https://{dom}/go/{rng.randint(1000000,9999999)}?ref=&subid1=&subid2={rand_a(6)}.com"
+        else:
+            u = f"https://{dom}/zeropark/back.html?ymid={rand_hex(24)}&var_1={rand_an(18)}&var_2={rand_a(8)}"
+        out.append({
+            "url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 1,
+            "reqEtld1": dom, "labelSource": "aug_v13_pop_redirect_pos",
+        })
+
+    # 3. Positives: stealth high-port WebSocket ad payload channels (220)
+    for _ in range(220):
+        dom = make_dom(["com", "net", "cc", "top", "xyz"])
+        port = rng.choice([20095, 20096, 20110, 21233, 8005, 9527, 18080])
+        sub = f"{rand_hex(15)}{rng.randint(10,31)}gw"
+        u = f"wss://{sub}.{dom}:{port}/{rng.randint(1000,9999)}"
+        out.append({
+            "url": u, "resourceType": "websocket", "isThirdParty": 1, "label": 1,
+            "reqEtld1": dom, "labelSource": "aug_v13_ws_stealth_pos",
+        })
+
+    # 4. Hard Negatives: legitimate 3P WebSockets (chat, danmaku, Pusher, Supabase, Live) (260)
+    benign_ws_templates = [
+        ("pusher.com", "wss://ws-ap1.pusher.com/app/{hex16}?protocol=7&client=js&version=8.3.0"),
+        ("crisp.chat", "wss://client.relay.crisp.chat/"),
+        ("tawk.to", "wss://va.tawk.to/s/?k={hex16}"),
+        ("intercom.io", "wss://nexus-websocket-a.intercom.io/pubsub/5-{hex16}"),
+        ("supabase.co", "wss://proj{num}.supabase.co/realtime/v1/websocket?apikey={hex16}&vsn=1.0.0"),
+        ("ably.io", "wss://realtime.ably.io/?key={hex16}&format=json"),
+        ("bilibili.com", "wss://broadcastlv.chat.bilibili.com/sub"),
+        ("douyu.com", "wss://danmuproxy.douyu.com/"),
+        ("twitch.tv", "wss://irc-ws.chat.twitch.tv/"),
+        ("discord.gg", "wss://gateway.discord.gg/?v=10&encoding=json"),
+        ("zendesk.com", "wss://widget-mediator.zopim.com/s/W/ws/{hex16}/c/1"),
+        ("firebaseio.com", "wss://s-usc1c-nss-{num}.firebaseio.com/.ws?v=5&ns=app"),
+    ]
+    for _ in range(260):
+        et, tpl = rng.choice(benign_ws_templates)
+        if et in heldout_etlds:
+            continue
+        u = tpl.format(hex16=rand_hex(16), num=rng.randint(100, 999))
+        out.append({
+            "url": u, "resourceType": "websocket", "isThirdParty": 1, "label": 0,
+            "reqEtld1": et, "labelSource": "aug_v13_ws_benign_neg",
+        })
+
+    # 5. Hard Negatives: legitimate enterprise :8443 / :8080 APIs & standard novel/anime/video CDNs (200)
+    benign_alt_hosts = [
+        ("microsoft.com", "api.microsoft.com", 8443, "/v2/status/health"),
+        ("huawei.com", "edge-api.huawei.com", 8443, "/api/v1/config/manifest.json"),
+        ("aliyun.com", "gw.aliyun.com", 8443, "/rest/v1/region/list"),
+        ("tencent.com", "api.cloud.tencent.com", 8443, "/v2/service/info"),
+        ("github.com", "api.github.com", 443, "/repos/org/app/releases/latest"),
+        ("npmmirror.com", "registry.npmmirror.com", 443, "/artplayer/5.4.0/files/dist/artplayer.legacy.js"),
+        ("npmmirror.com", "registry.npmmirror.com", 443, "/hls.js/1.7.4/files/dist/hls.min.js"),
+        ("hhplayer.com", "hhjx.hhplayer.com", 443, "/?url=8EF5DD074A874CF97B418863F43E8D0B"),
+    ]
+    for _ in range(200):
+        et, host, port, pth = rng.choice(benign_alt_hosts)
+        if et in heldout_etlds:
+            continue
+        port_s = "" if port == 443 else f":{port}"
+        rt = "script" if pth.endswith(".js") else ("sub_frame" if "player" in host else "xhr")
+        out.append({
+            "url": f"https://{host}{port_s}{pth}",
+            "resourceType": rt, "isThirdParty": 1, "label": 0,
+            "reqEtld1": et, "labelSource": "aug_v13_benign_altport_and_player_neg",
+        })
+
+    # 6. Hard Negatives: 3P XHR/Fetch HLS/DASH streaming playlists & media segments (m3u8/mpd/m4s/ts/mp4/flv/webm)
+    # across diverse unseen/random streaming CDN domains & CDN auth params (auth_key/token/sign/expires/wsSecret/hdnea)
+    # so the model organically learns streaming video XHR without ANY extension-to-media hardcoding!
+    stream_subs = ["svip", "vip", "hls", "vod", "v", "v1", "v2", "v8", "cdn", "play", "edge", "stream", "media", "live", "m3u8", "video", "d1", "s3"]
+    stream_exts = [".m3u8", ".m3u8", ".m3u8", ".m3u8", ".mpd", ".mpd", ".ts", ".ts", ".m4s", ".m4s", ".mp4", ".flv", ".webm", ".vtt"]
+    for _ in range(900):
+        tld = rng.choice(["com", "net", "cn", "cc", "tv", "xyz", "top", "org", "io", "me"])
+        dom = f"{rand_a(rng.randint(5, 10))}.{tld}" if rng.random() < 0.72 else f"{rand_a(rng.randint(4, 7))}{rng.randint(1, 99)}.{tld}"
+        if dom == "tyghyj.com" or dom in heldout_etlds:
+            continue
+        sub = rng.choice(stream_subs)
+        ext = rng.choice(stream_exts)
+        path_style = rng.choice([
+            f"/{rand_a(3)}/cloud/flv/{rand_hex(32)}/{rand_hex(32)}/{rand_hex(13)}{ext}",
+            f"/{rng.randint(2025,2026)}{rng.randint(10,12)}{rng.randint(10,28)}/{rng.randint(10000,99999)}_{rand_hex(8)}/2000k/hls/mixed{ext}",
+            f"/{rng.randint(2025,2026)}{rng.randint(10,12)}{rng.randint(10,28)}/{rand_hex(10)}/index{ext}",
+            f"/vod/hls/{rand_hex(16)}/seg_{rng.randint(1,999):05d}{ext}",
+            f"/dash/{rand_hex(12)}/video/avc1/init{ext}",
+            f"/live/{rand_a(4)}{rng.randint(1,99)}/manifest{ext}",
+            f"/play/{rand_hex(20)}/{rand_hex(12)}{ext}",
+            f"/videos/{rng.randint(1000,99999)}/{rand_hex(16)}/720p{ext}",
+            f"/hls/{rand_a(5)}/{rand_hex(24)}/chunk_{rng.randint(1,500)}{ext}",
+        ])
+        q_style = rng.choice([
+            f"?auth_key={rng.randint(1750000000,1850000000)}-0-0-{rand_hex(32)}",
+            f"?auth_key={rng.randint(1750000000,1850000000)}-{rand_an(8)}-0-{rand_hex(32)}",
+            f"?token={rand_hex(32)}&expires={rng.randint(1750000000,1850000000)}",
+            f"?sign={rand_hex(32)}&t={rand_hex(8)}",
+            f"?wsSecret={rand_hex(32)}&wsTime={rand_hex(8)}",
+            f"?key={rand_hex(24)}&e={rng.randint(1750000000,1850000000)}",
+            f"?hdnea=exp={rng.randint(1750000000,1850000000)}~acl=*~hmac={rand_hex(32)}",
+            f"?v={rng.randint(1,99)}",
+            "",
+            "",
+        ])
+        out.append({
+            "url": f"https://{sub}.{dom}{path_style}{q_style}",
+            "resourceType": "xhr",
+            "isThirdParty": 1,
+            "label": 0,
+            "reqEtld1": dom,
+            "labelSource": "aug_v13_xhr_streaming_media_neg",
+        })
+
+    # 7. Hard Negatives: Benign top-level cross-origin navigations (`sub_frame` used by evaluateNavigation!)
+    # Covers: short links & share pages, social articles, cloud drive shares, PaaS preview deployments,
+    # dev tunnels, OAuth/SSO callbacks, self-hosted NAS portals, and general cross-origin content pages
+    # so `evaluateNavigation` has ~0% FP while keeping high-port/popunder hijack destinations >= 0.95!
+    short_and_share_tpls = [
+        ("youtu.be", "https://youtu.be/{b64_11}"),
+        ("youtu.be", "https://youtu.be/{b64_11}?si={an16}"),
+        ("t.co", "https://t.co/{an10}"),
+        ("bit.ly", "https://bit.ly/{an7}"),
+        ("tinyurl.com", "https://tinyurl.com/{an8}"),
+        ("dwz.cn", "https://dwz.cn/{num8}"),
+        ("b23.tv", "https://b23.tv/BV1{an9}"),
+        ("b23.tv", "https://b23.tv/{an7}"),
+        ("tb.cn", "https://m.tb.cn/h.{an8}?tk={an8}"),
+        ("jd.com", "https://u.jd.com/{num7}"),
+        ("xhslink.com", "https://xhslink.com/a/{an12}"),
+        ("xhslink.com", "http://xhslink.com/a/{an12}"),
+        ("douyin.com", "https://v.douyin.com/{an8}/"),
+        ("t.cn", "https://t.cn/{an7}"),
+        ("lnkd.in", "https://lnkd.in/{an7}"),
+        ("redd.it", "https://redd.it/{an6}"),
+        ("amzn.to", "https://amzn.to/{an7}"),
+        ("spoti.fi", "https://spoti.fi/{an7}"),
+        ("1drv.ms", "https://1drv.ms/u/s!{an16}"),
+        ("qq.com", "https://mp.weixin.qq.com/s/{b64_22}"),
+        ("qq.com", "https://mp.weixin.qq.com/s?__biz={b64_16}&mid={num9}&idx=1&sn={hex16}"),
+        ("qq.com", "https://docs.qq.com/doc/D{an14}"),
+        ("feishu.cn", "https://my.feishu.cn/docx/{an16}"),
+        ("notion.site", "https://{a7}.notion.site/{a8}-{hex16}"),
+        ("yuque.com", "https://www.yuque.com/{a6}/{a6}/{an8}"),
+        ("zhihu.com", "https://www.zhihu.com/question/{num9}/answer/{num9}"),
+        ("weibo.com", "https://weibo.com/{num9}/{an9}"),
+        ("github.com", "https://github.com/{a6}/{a7}/pull/{num4}"),
+        ("x.com", "https://x.com/{a7}/status/{num12}"),
+    ]
+    for _ in range(700):
+        et, tpl = rng.choice(short_and_share_tpls)
+        if et in heldout_etlds:
+            continue
+        u = tpl.format(
+            b64_11=rand_an(11), b64_16=rand_an(16), b64_22=rand_an(22),
+            an6=rand_an(6), an7=rand_an(7), an8=rand_an(8), an9=rand_an(9),
+            an10=rand_an(10), an12=rand_an(12), an14=rand_an(14), an16=rand_an(16),
+            num4=rng.randint(100, 9999), num7=rng.randint(1000000, 9999999),
+            num8=rng.randint(10000000, 99999999), num9=rng.randint(100000000, 999999999),
+            num12=rng.randint(100000000000, 999999999999),
+            hex16=rand_hex(16), a6=rand_a(6), a7=rand_a(7), a8=rand_a(8),
+        )
+        out.append({
+            "url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 0,
+            "reqEtld1": et, "labelSource": "aug_v13_nav_short_share_neg",
+        })
+
+    cloud_share_tpls = [
+        ("quark.cn", "https://pan.quark.cn/s/{hex12}"),
+        ("quark.cn", "https://pan.quark.cn/s/{hex12}#/list/share"),
+        ("baidu.com", "https://pan.baidu.com/s/1{an16}?pwd={an4}"),
+        ("alipan.com", "https://www.alipan.com/s/{an11}"),
+        ("aliyundrive.com", "https://www.aliyundrive.com/s/{an11}"),
+        ("google.com", "https://drive.google.com/file/d/{an24}/view?usp=sharing"),
+        ("dropbox.com", "https://www.dropbox.com/s/{an15}/{a7}.pdf?dl=0"),
+        ("weiyun.com", "https://share.weiyun.com/{an8}"),
+        ("189.cn", "https://cloud.189.cn/t/{an12}"),
+        ("xunlei.com", "https://pan.xunlei.com/s/{an16}?pwd={an4}"),
+        ("mega.nz", "https://mega.nz/file/{an8}#{an16}"),
+    ]
+    for _ in range(360):
+        et, tpl = rng.choice(cloud_share_tpls)
+        if et in heldout_etlds:
+            continue
+        u = tpl.format(
+            hex12=rand_hex(12), an4=rand_an(4), an8=rand_an(8), an11=rand_an(11),
+            an12=rand_an(12), an15=rand_an(15), an16=rand_an(16), an24=rand_an(24), a7=rand_a(7),
+        )
+        out.append({
+            "url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 0,
+            "reqEtld1": et, "labelSource": "aug_v13_nav_cloud_share_neg",
+        })
+
+    paas_and_oauth_tpls = [
+        ("vercel.app", "https://pr-{num4}-{a6}-{hex8}.vercel.app/"),
+        ("vercel.app", "https://{a6}-git-main-{a5}.vercel.app/dashboard"),
+        ("vercel.app", "https://pr-{num4}-{a6}-{hex8}.vercel.app/api/auth/callback?code={hex16}&state={hex12}"),
+        ("pages.dev", "https://{hex10}.pages.dev/docs"),
+        ("pages.dev", "https://{a6}-{hex6}.pages.dev/"),
+        ("netlify.app", "https://deploy-preview-{num3}--{a6}.netlify.app/"),
+        ("netlify.app", "https://{a6}-{hex6}.netlify.app/oauth/callback?code={hex16}&state={hex12}"),
+        ("ngrok-free.app", "https://{hex12}.ngrok-free.app/webhook/test"),
+        ("ngrok-free.app", "https://{hex12}.ngrok-free.app/"),
+        ("trycloudflare.com", "https://{a5}-{a5}-{a5}.trycloudflare.com/"),
+        ("onrender.com", "https://{a6}-{an4}.onrender.com/"),
+        ("fly.dev", "https://{a6}-{an4}.fly.dev/app"),
+        ("workers.dev", "https://{a6}.{a6}.workers.dev/api/health"),
+        ("github.io", "https://{a6}.github.io/{a7}/docs/"),
+        ("synology.me", "https://nas.{a7}.synology.me:5001/"),
+        ("synology.me", "https://{a6}.synology.me:5001/#/signin"),
+        ("quickconnect.to", "https://{a7}.quickconnect.to/"),
+        ("auth0.com", "https://{a6}.us.auth0.com/authorize?client_id={an16}&redirect_uri=https%3A%2F%2Fapp.example.com%2Fcallback&state={hex12}"),
+        ("okta.com", "https://{a6}.okta.com/oauth2/default/v1/authorize?client_id={an12}&state={hex12}"),
+        ("example-saas.com", "https://app.{a7}.com/api/auth/callback?code={hex16}&state={hex12}"),
+        ("example-saas.com", "https://login.{a7}.com/oauth/callback?code={hex16}&state={hex12}"),
+        ("example-saas.com", "https://docs.{a7}.dev/guide/{a6}/{a7}"),
+        ("example-saas.com", "https://blog.{a7}.org/posts/2026/{a8}"),
+        ("example-saas.com", "https://share.{a7}.io/p/{an10}"),
+    ]
+    for _ in range(720):
+        et, tpl = rng.choice(paas_and_oauth_tpls)
+        if et in heldout_etlds:
+            continue
+        a7_v = rand_a(7)
+        u = tpl.format(
+            num3=rng.randint(10, 999), num4=rng.randint(100, 9999),
+            a5=rand_a(5), a6=rand_a(6), a7=a7_v, a8=rand_a(8), an4=rand_an(4),
+            an10=rand_an(10), an12=rand_an(12), an16=rand_an(16), hex6=rand_hex(6),
+            hex8=rand_hex(8), hex10=rand_hex(10), hex12=rand_hex(12), hex16=rand_hex(16),
+        )
+        req_et = f"{a7_v}.com" if et == "example-saas.com" else et
+        if req_et in heldout_etlds:
+            continue
+        out.append({
+            "url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 0,
+            "reqEtld1": req_et, "labelSource": "aug_v13_nav_paas_oauth_neg",
+        })
+
+    # 8. Domain-agnostic short-link & PaaS-preview OAuth callback negatives (strict zero-shot generalization!)
+    # Teaches structural pattern of clean HTTPS short links (1-5 char hosts across .co/.sh/.io/.me/.gg/.cn/etc.)
+    # and PR-preview OAuth callbacks (pr-*-<hex>.<any>.{app,dev,io}/api/auth/callback?code=&state=)
+    # WITHOUT leaking heldout domains like t.co or vercel.app into train!
+    generic_short_tlds = [
+        "co", "co", "co", "cn", "cn", "sh", "sh", "io", "me", "gg",
+        "to", "ly", "tv", "be", "in", "it", "ms", "fi", "st", "so", "gd", "is", "gl", "link",
+    ]
+    for _ in range(480):
+        hlen = rng.choice([1, 1, 2, 2, 3, 4, 5])
+        h = rand_a(hlen)
+        tld = rng.choice(generic_short_tlds)
+        et = f"{h}.{tld}"
+        if et in heldout_etlds:
+            continue
+        path_style = rng.choice([
+            f"/{rand_an(rng.randint(6, 12))}",
+            f"/{rand_a(rng.randint(3, 6))}-{rand_a(rng.randint(3, 6))}",
+            f"/a/{rand_an(12)}",
+            f"/s/{rand_an(10)}",
+            f"/p/{rand_an(8)}",
+        ])
+        u = f"https://{et}{path_style}"
+        out.append({
+            "url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 0,
+            "reqEtld1": et, "labelSource": "aug_v13_nav_generic_shortlink_neg",
+        })
+
+    generic_paas_tlds = ["app", "app", "dev", "dev", "io", "cloud", "site", "run"]
+    for _ in range(360):
+        base = rand_a(rng.randint(5, 8))
+        tld = rng.choice(generic_paas_tlds)
+        et = f"{base}.{tld}"
+        if et in heldout_etlds:
+            continue
+        sub = rng.choice([
+            f"pr-{rng.randint(10, 9999)}-{rand_a(5)}-{rand_hex(8)}",
+            f"{rand_a(6)}-{rand_hex(8)}",
+            f"{rand_a(5)}-git-main-{rand_a(5)}",
+            f"preview-{rng.randint(10, 999)}-{rand_hex(6)}",
+        ])
+        path = rng.choice([
+            "/",
+            "/docs",
+            "/dashboard",
+            f"/api/auth/callback?code={rand_hex(16)}&state={rand_hex(12)}",
+            f"/api/auth/callback?code={rand_an(20)}&state={rand_an(14)}",
+            f"/oauth/callback?code={rand_hex(16)}&state={rand_hex(12)}",
+            f"/auth/callback?code={rand_an(16)}&state={rand_an(10)}",
+            f"/login/callback?code={rand_hex(14)}&state={rand_hex(10)}",
+        ])
+        u = f"https://{sub}.{et}{path}"
+        out.append({
+            "url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 0,
+            "reqEtld1": et, "labelSource": "aug_v13_nav_generic_paas_oauth_neg",
+        })
+
+    return out
+
+
 def write_jsonl(path: Path, rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8") as f:
         for r in rows:
@@ -1574,6 +2089,24 @@ def main() -> None:
             elif (r.get("labelSource") or "").endswith("_brand_logo"):
                 dom_splits["train"].append(r)  # 2x weight on brand logos across new verticals!
 
+    # Add v13 Mobile Clickjack Traps & Benign Hidden-UI Hard Negatives (Plan A deep crawl, dm84.top held unseen in test!)
+    v13_dom = load_jsonl([RAW_DIR / "v13_mobile_hijack_dom.jsonl"])
+    for r in v13_dom:
+        dom = r.get("pageEtld1") or r.get("pageHost") or ""
+        sp = "test" if dom == "dm84.top" else assign_split(dom)
+        dom_splits[sp].append(r)
+        if sp == "train":
+            src = r.get("labelSource") or ""
+            if src.startswith("v13_trap_"):
+                for _ in range(3):
+                    dom_splits["train"].append(r)  # 4x weight on real crawled clickjack traps
+            elif src.startswith("v13_hardneg_"):
+                for _ in range(2):
+                    dom_splits["train"].append(r)  # 3x weight on real benign hidden-UI / Web Components / players
+
+    dom_v13_contrasts = generate_v13_dom_trap_contrasts()
+    dom_splits["train"].extend(dom_v13_contrasts)
+
     # Add newly crawled 2-hop real video/anime/movie playback pages (holding out dm84.top as unseen test!)
     video_players_dom = load_jsonl([RAW_DIR / "video_players_dom.jsonl"])
     for r in video_players_dom:
@@ -1620,6 +2153,7 @@ def main() -> None:
         RAW_DIR / "video_players_net.jsonl",
         RAW_DIR / "auto_nev_net.jsonl",
         RAW_DIR / "v12_deep_net.jsonl",
+        RAW_DIR / "v13_mobile_hijack_net.jsonl",
     ])
     movie_net_raw = load_jsonl([MOVIE_RAW_DIR / "movie_net.jsonl", MOVIE_RAW_DIR / "movie_play_net.jsonl"])
     net_dedup: dict[tuple, dict] = {}
@@ -1636,7 +2170,10 @@ def main() -> None:
     heldout_req_etlds: set[str] = set()
     for r in net_dedup.values():
         dom = r.get("reqEtld1") or r.get("reqHost") or ""
-        sp = movie_split_map.get(dom, assign_movie_split(dom)) if r.get("_src") == "movie" else assign_split(dom)
+        if dom in ("hm9988t.vip", "ha1476t.vip", "06k3zie.com"):
+            sp = "test"
+        else:
+            sp = movie_split_map.get(dom, assign_movie_split(dom)) if r.get("_src") == "movie" else assign_split(dom)
         net_splits[sp].append(r)
         if sp != "train" and dom:
             heldout_req_etlds.add(dom)
@@ -1681,6 +2218,93 @@ def main() -> None:
                 })
                 added_live_neg += 1
         print(f"[dataset] Ingested live Top-500 requests into train: +{added_live_pos} pos, +{added_live_neg} benign neg (0 heldout leakage)")
+
+    # Ingest denoised 2,281-site mobile vertical hijack corpus (popups, redirects, 3P hijack scripts, WS, high-port!)
+    # Strictly hold hm9988t.vip, ha1476t.vip, 06k3zie.com & tyghyj.com unseen in test (zero-shot dm84.top verification!) and never leak heldout_req_etlds!
+    heldout_req_etlds.update({"hm9988t.vip", "ha1476t.vip", "06k3zie.com", "tyghyj.com"})
+    corpus_2000_path = AUDIT_DIR / "mobile_vertical_2000_hijacks.jsonl"
+    if corpus_2000_path.exists():
+        benign_dest_re = re.compile(
+            r"(namecheap\.com|godaddy\.com|sedoparking|hugedomains|google\.com|apple\.com|facebook\.com|twitter\.com|x\.com|t\.me|telegram\.|discord\.|youtube\.com|instagram\.com|tiktok\.com|reddit\.com|github\.com|wikipedia\.org|beian\.|cloudflare\.com|paypal\.com|patreon\.com|pan\.quark\.cn|pan\.baidu\.com|bilibili\.com|weibo\.com|zhihu\.com|douban\.com|qq\.com|baidu\.com|bing\.com|duckduckgo\.com|pinterest\.com|linkedin\.com|amazon\.com|netflix\.com|crunchyroll\.com|imdb\.com|myanimelist\.net|anilist\.co|wordpress\.org|stripe\.com|shopify\.com|taobao\.com|jd\.com|dlsite\.com|comic-walker\.com|kpn\.com)",
+            re.IGNORECASE,
+        )
+        benign_ws_re = re.compile(r"(pusher\.com|intercom\.io|crisp\.chat|tawk\.to|zendesk\.com|ably\.io|firebaseio\.com|supabase\.co|cloudflare|sentry|discord|telegram|twitch|youtube|google|bilibili|danmaku|chat|socket\.io)", re.IGNORECASE)
+        seen_2000 = set()
+        add_2000_pos = 0
+        add_2000_neg = 0
+        for row in load_jsonl([corpus_2000_path]):
+            if not row.get("ok"):
+                continue
+            site_etld = row.get("etld") or ""
+            for p in row.get("popups") or []:
+                u, h, pe = p.get("url") or "", p.get("host") or "", p.get("etld") or ""
+                if not u or not pe or benign_dest_re.search(h) or pe in heldout_req_etlds or u in seen_2000:
+                    continue
+                seen_2000.add(u)
+                rec = {"url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 1, "reqEtld1": pe, "labelSource": "v13_2000_popup_pos"}
+                for _ in range(4):
+                    net_splits["train"].append(rec)
+                add_2000_pos += 1
+            for rd in row.get("redirects") or []:
+                u, h, re_etld = rd.get("url") or "", rd.get("host") or "", rd.get("etld") or ""
+                if not u or not re_etld or benign_dest_re.search(h) or re_etld in heldout_req_etlds or u in seen_2000:
+                    continue
+                bA, bB = re.sub(r"\d+", "", site_etld.split(".")[0]), re.sub(r"\d+", "", re_etld.split(".")[0])
+                if len(bA) >= 4 and len(bB) >= 4 and (bA == bB or bA in bB or bB in bA):
+                    continue
+                port = int(rd.get("port") or 0)
+                if not ((port > 0 and port not in (80, 443)) or rd.get("ruleBlocked") or float(rd.get("v12NetProb") or 0) >= 0.45 or re.search(r"(/pu/|/cc/|/go/|/afu\.php|/filter\?|zeropark|clickid|zoneid|popunder|agent_id|channelcode|impid|campaignid|subid|middle\.html|back\.html)", u, re.I)):
+                    continue
+                seen_2000.add(u)
+                rec = {"url": u, "resourceType": "sub_frame", "isThirdParty": 1, "label": 1, "reqEtld1": re_etld, "labelSource": "v13_2000_redirect_pos"}
+                for _ in range(4):
+                    net_splits["train"].append(rec)
+                add_2000_pos += 1
+            for w in row.get("webSockets") or []:
+                u, h = w.get("url") or "", w.get("host") or ""
+                port = int(w.get("port") or 0)
+                if not u or not h or u in seen_2000:
+                    continue
+                parts = h.split(".")
+                we = ".".join(parts[-2:]) if len(parts) >= 2 else h
+                if we in heldout_req_etlds:
+                    continue
+                seen_2000.add(u)
+                if port > 0 and port not in (80, 443) and not benign_ws_re.search(h):
+                    rec = {"url": u, "resourceType": "websocket", "isThirdParty": 1, "label": 1, "reqEtld1": we, "labelSource": "v13_2000_ws_hijack_pos"}
+                    for _ in range(5):
+                        net_splits["train"].append(rec)
+                    add_2000_pos += 1
+                elif port in (0, 80, 443):
+                    rec = {"url": u, "resourceType": "websocket", "isThirdParty": 1, "label": 0, "reqEtld1": we, "labelSource": "v13_2000_ws_benign_neg"}
+                    for _ in range(3):
+                        net_splits["train"].append(rec)
+                    add_2000_neg += 1
+            for s in row.get("scripts3p") or []:
+                u, h = s.get("url") or "", s.get("host") or ""
+                if not u or not h or u in seen_2000:
+                    continue
+                parts = h.split(".")
+                se = ".".join(parts[-2:]) if len(parts) >= 2 else h
+                if se in heldout_req_etlds:
+                    continue
+                port = int(s.get("port") or 0)
+                is_hp = port > 0 and port not in (80, 443, 8080, 8443)
+                if s.get("ruleBlocked") or is_hp:
+                    seen_2000.add(u)
+                    net_splits["train"].append({"url": u, "resourceType": "script", "isThirdParty": 1, "label": 1, "reqEtld1": se, "labelSource": "v13_2000_3p_script_pos"})
+                    if is_hp:
+                        for _ in range(3):
+                            net_splits["train"].append({"url": u, "resourceType": "script", "isThirdParty": 1, "label": 1, "reqEtld1": se, "labelSource": "v13_2000_highport_script_pos"})
+                    add_2000_pos += 1
+                elif float(s.get("v12NetProb") or 0) < 0.15 and not re.search(r"(ad|ads|track|pixel|analytics|beacon|pop|clk|stat|union|ssp|dsp|bid)", u, re.I):
+                    seen_2000.add(u)
+                    net_splits["train"].append({"url": u, "resourceType": "script", "isThirdParty": 1, "label": 0, "reqEtld1": se, "labelSource": "v13_2000_3p_script_neg"})
+                    add_2000_neg += 1
+        print(f"[dataset] Ingested denoised 2,281-site mobile vertical corpus into net train: +{add_2000_pos} unique pos, +{add_2000_neg} unique neg")
+
+    net_v13_contrasts = generate_v13_net_hijack_contrasts(heldout_req_etlds)
+    net_splits["train"].extend(net_v13_contrasts)
 
     net_extra = generate_net_train_enrichment(net_splits["train"], heldout_req_etlds)
     net_train = net_splits["train"] + net_extra

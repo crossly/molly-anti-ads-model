@@ -12,13 +12,13 @@ import math
 import re
 from urllib.parse import urlparse
 
-NUM_DOM_FEATURES = 56
+NUM_DOM_FEATURES = 62
 DOM_ATTR_BUCKETS = 16384
 DOM_ATTR_DIM = 48
 DOM_TEXT_BUCKETS = 24576
 DOM_TEXT_DIM = 48
 
-NUM_NET_FEATURES = 32
+NUM_NET_FEATURES = 38
 NET_URL_BUCKETS = 24576
 NET_URL_DIM = 48
 
@@ -82,12 +82,55 @@ AD_TOKEN_EXACT = {
     "adslot", "adunit", "adtag", "adsense", "adsbygoogle", "adnxs", "admob",
     "doubleclick", "googlesyndication", "pagead", "prebid", "pubads", "gpt",
     "dfp", "taboola", "outbrain", "criteo", "mgid", "revcontent", "popads",
-    "popunder", "banner", "banners", "sponsor", "sponsored", "promo", "promoted",
+    "popunder", "clickunder", "popcash", "interstitial", "banner", "banners",
+    "sponsor", "sponsored", "promo", "promoted",
     "tracker", "tracking", "telemetry", "beacon", "pixel", "analytics", "metrics",
     "collect", "impression", "impressions", "clicktrack", "retarget", "rtb",
     "bidder", "bidswitch", "ssp", "dsp", "cpro", "pos", "tanx", "alimama",
     "eclick", "union", "pangle", "csj", "gdt", "miaozhen", "cnzz", "hm",
 }
+
+STANDARD_HTML_TAGS = {
+    "html", "head", "body", "div", "span", "a", "img", "p", "li", "ul", "ol", "dl", "dt", "dd",
+    "section", "article", "header", "footer", "nav", "main", "aside", "h1", "h2", "h3", "h4", "h5", "h6",
+    "iframe", "video", "audio", "canvas", "svg", "path", "g", "rect", "circle", "polygon", "line", "polyline",
+    "style", "script", "noscript", "link", "meta", "title", "form", "input", "button", "label", "select", "option",
+    "textarea", "table", "thead", "tbody", "tr", "td", "th", "br", "hr", "b", "i", "em", "strong", "small", "ins",
+    "figure", "figcaption", "source", "picture", "pre", "code", "blockquote", "center", "font", "marquee", "dialog",
+    "template", "slot", "time", "mark", "abbr", "sub", "sup", "u", "s", "del", "details", "summary",
+}
+
+POP_REDIRECT_PATH_RE = re.compile(
+    r"(?:/(?:pu|cc|go|clk|jump|pop|popunder|clickunder|out|redir|redirect|afu\.php|zeropark|middle\.html|back\.html|sc/\d+|d/\d+|tag\d+/)(?:/|$|\?))",
+    re.IGNORECASE,
+)
+
+SUSPICIOUS_REDIRECT_QUERY_KEYS = {
+    "zoneid", "clickid", "subid", "subid1", "subid2", "impid", "campaignid",
+    "agent_id", "channelcode", "psid", "dpid", "ms_rnd", "is_not", "ymid",
+    "var_1", "var_2", "var_3", "jumpreferrer", "pstool",
+}
+
+COMMON_HOST_PREFIX_RE = re.compile(
+    r"^(?:cdn|static|assets|media|cloud|img|video|api|edge|node|srv|proxy|mail|shop|store|news|blog|docs|help|auth|login|account|pay|mall)",
+    re.IGNORECASE,
+)
+LEADING_DIGITS_ALPHA_RE = re.compile(r"^\d{3,}[a-z]")
+MIXED_DIGIT_CORE_RE = re.compile(r"[a-z]\d{2,}[a-z]")
+
+
+def is_random_alnum_host_label(label: str) -> bool:
+    if len(label) < 7:
+        return False
+    if not HAS_DIGIT_RE.search(label) or not HAS_ALPHA_RE.search(label):
+        return False
+    if COMMON_HOST_PREFIX_RE.match(label):
+        return False
+    if LEADING_DIGITS_ALPHA_RE.match(label) or MIXED_DIGIT_CORE_RE.search(label):
+        return True
+    if len(label) >= 10 and shannon_entropy(label) >= 3.0:
+        return True
+    return False
 
 RESOURCE_TYPES = (
     "script",
@@ -167,6 +210,17 @@ def video_aspect_similarity(w: float, h: float) -> float:
 
 
 def extract_dom_attr_ids(rec: dict, max_ids: int = 64, num_buckets: int = DOM_ATTR_BUCKETS) -> list[int]:
+    tag_lower = str(rec.get("tag") or "div").lower()
+    pos_lower = str(rec.get("position") or "static").lower()
+    vw = max(float(rec.get("vw") or 1), 1.0)
+    vh = max(float(rec.get("vh") or 1), 1.0)
+    w = max(float(rec.get("w") or 0), 0.0)
+    h = max(float(rec.get("h") or 0), 0.0)
+    cross_links = max(float(rec.get("crossOriginLinks") or 0), 0.0)
+    img_count = max(float(rec.get("imgCount") or 0), 0.0)
+    text_str = str(rec.get("text") or "")
+    text_len = max(float(rec.get("textLen") if rec.get("textLen") is not None else len(text_str)), 0.0)
+
     raw = " ".join(
         [
             str(rec.get("tag") or ""),
@@ -179,23 +233,32 @@ def extract_dom_attr_ids(rec: dict, max_ids: int = 64, num_buckets: int = DOM_AT
     ).lower()
     seen: set[int] = set()
     ids: list[int] = []
-    for tok in WORD_SPLIT_RE.split(raw):
-        if not tok or len(tok) < 2:
-            continue
-        b = hash_bucket("w:" + tok[:32], num_buckets)
+
+    def push_tok(tok: str) -> bool:
+        b = hash_bucket(tok, num_buckets)
         if b not in seen:
             seen.add(b)
             ids.append(b)
-            if len(ids) >= max_ids:
-                return ids
+        return len(ids) >= max_ids
+
+    if rec.get("isAfterBody") and push_tok("trap:afterbody"):
+        return ids
+    if tag_lower not in STANDARD_HTML_TAGS and "-" not in tag_lower and push_tok("trap:randomtag"):
+        return ids
+    if pos_lower in ("fixed", "absolute") and cross_links > 0 and text_len <= 12 and img_count == 0 and w >= vw * 0.45 and h >= vh * 0.25 and push_tok("trap:blanket3p"):
+        return ids
+    if float(rec.get("fixedTileClusterCount") or 0) >= 6 and push_tok("trap:tiledgrid"):
+        return ids
+
+    for tok in WORD_SPLIT_RE.split(raw):
+        if not tok or len(tok) < 2:
+            continue
+        if push_tok("w:" + tok[:32]):
+            return ids
         if 4 <= len(tok) <= 24:
             for i in range(0, min(len(tok) - 2, 10)):
-                gb = hash_bucket("g:" + tok[i : i + 3], num_buckets)
-                if gb not in seen:
-                    seen.add(gb)
-                    ids.append(gb)
-                    if len(ids) >= max_ids:
-                        return ids
+                if push_tok("g:" + tok[i : i + 3]):
+                    return ids
     return ids
 
 
@@ -298,7 +361,7 @@ def extract_dom_numeric(rec: dict) -> list[float]:
         1.0 if z >= 999.0 else 0.0,
         floating_bar,
         overlay_popup,
-        clamp(float(rec.get("opacity") or 1.0), 0.0, 1.0),
+        clamp(1.0 if rec.get("opacity") is None else float(rec.get("opacity")), 0.0, 1.0),
         1.0 if rec.get("hasShadowOrBorder") else 0.0,
         min(depth / 20.0, 2.0),
         min(math.log1p(child_count) / 5.0, 2.0),
@@ -334,6 +397,12 @@ def extract_dom_numeric(rec: dict) -> list[float]:
         is_pure_so_li,
         is_short_index,
         is_large_inflow_media,
+        1.0 if (pos in ("fixed", "absolute") and clamp(1.0 if rec.get("opacity") is None else float(rec.get("opacity")), 0.0, 1.0) < 0.08 and z >= 10.0) else 0.0,
+        1.0 if z >= 1000000.0 else 0.0,
+        1.0 if rec.get("isAfterBody") else 0.0,
+        1.0 if (tag not in STANDARD_HTML_TAGS and "-" not in tag) else 0.0,
+        1.0 if (pos in ("fixed", "absolute") and cross_links > 0 and text_len <= 12 and img_count == 0 and w >= vw * 0.45 and h >= vh * 0.25) else 0.0,
+        min(math.log1p(max(float(rec.get("fixedTileClusterCount") or 0), 0.0)) / 4.0, 2.0),
     ]
 
 
@@ -390,6 +459,11 @@ def extract_net_features(
     host = (parsed.hostname or "").lower()
     path = (parsed.path or "/").lower()
     query = (parsed.query or "")
+    scheme = (parsed.scheme or "").lower()
+    try:
+        port = int(parsed.port or 0)
+    except Exception:
+        port = 0
     query_lower = query.lower()
     url_lower = url.lower()
 
@@ -411,6 +485,7 @@ def extract_net_features(
                 query_keys.append(k)
 
     has_tracking = 1.0 if any(k in TRACKING_PARAMS or k.startswith("utm_") for k in query_keys) else 0.0
+    has_susp_redirect_query = 1.0 if any(k in SUSPICIOUS_REDIRECT_QUERY_KEYS for k in query_keys) else 0.0
     has_size = 1.0 if AD_SIZE_URL_RE.search(url_lower) else 0.0
     has_long_b64 = 1.0 if LONG_HEX_B64_RE.search(query) else 0.0
     has_uuid = 1.0 if UUID_RE.search(url_lower) else 0.0
@@ -419,6 +494,12 @@ def extract_net_features(
     path_toks = [t for t in re.split(r"[^a-z0-9]+", path) if t]
     has_ad_tok = 1.0 if any(t in AD_TOKEN_EXACT for t in host_toks + path_toks) else 0.0
     norm_path = normalize_path_hashes(path)
+
+    has_non_std_port = 1.0 if (port > 0 and port not in (80, 443)) else 0.0
+    is_uncommon_high_port = 1.0 if (port >= 1024 and port not in (8080, 8443)) else 0.0
+    is_websocket = 1.0 if (scheme in ("ws", "wss") or (resource_type or "").lower() == "websocket") else 0.0
+    has_pop_redirect_path = 1.0 if POP_REDIRECT_PATH_RE.search(path) else 0.0
+    has_random_alnum_host = 1.0 if any(is_random_alnum_host_label(p) for p in host_parts[:-1]) else 0.0
 
     numeric = [
         1.0 if is_third_party else 0.0,
@@ -444,8 +525,14 @@ def extract_net_features(
         1.0 if path.endswith(".js") or path.endswith(".mjs") else 0.0,
         1.0 if path.endswith((".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg")) else 0.0,
         1.0 if path.endswith(".gif") or "pixel" in path or "1x1" in url_lower else 0.0,
-        1.0 if (parsed.scheme or "").lower() == "https" else 0.0,
+        1.0 if scheme == "https" else 0.0,
         has_ad_tok,
+        has_non_std_port,
+        is_uncommon_high_port,
+        is_websocket,
+        has_pop_redirect_path,
+        has_susp_redirect_query,
+        has_random_alnum_host,
     ]
     assert len(numeric) == NUM_NET_FEATURES
 
@@ -459,6 +546,16 @@ def extract_net_features(
             seen.add(b)
             ids.append(b)
         return len(ids) >= 96
+
+    if has_non_std_port:
+        if add("port:nonstd"):
+            return numeric, ids
+        if add(f"port:{port}"):
+            return numeric, ids
+        if is_uncommon_high_port and add("port:high"):
+            return numeric, ids
+    if is_websocket and add("scheme:ws"):
+        return numeric, ids
 
     for t in host_toks:
         if len(t) >= 2 and add("h:" + t[:32]):

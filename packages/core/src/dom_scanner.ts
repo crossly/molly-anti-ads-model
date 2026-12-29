@@ -62,18 +62,45 @@ function buildStableSelector(el: Element): string {
   return '';
 }
 
-export function extractDomObservationFromElement(el: Element, pageEtld: string): DomObservation | null {
+export function extractDomObservationFromElement(
+  el: Element,
+  pageEtld: string,
+  fixedTileClusterCount = 0
+): DomObservation | null {
   const vw = window.innerWidth || 1;
   const vh = window.innerHeight || 1;
   const style = window.getComputedStyle(el);
-  if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity || '1') < 0.05) {
+  if (style.display === 'none' || style.visibility === 'hidden' || style.pointerEvents === 'none') {
     return null;
   }
   const rect = el.getBoundingClientRect();
-  if (rect.width < 28 || rect.height < 20) return null;
-  if (rect.width > vw * 0.99 && rect.height > vh * 0.92) return null;
-
+  const pos = style.position || 'static';
+  const zIndex = parseInt(style.zIndex || '0', 10) || 0;
+  const opacity = parseFloat(style.opacity || '1');
   const tag = el.tagName.toLowerCase();
+  const isAfterBody = el.parentElement === document.documentElement && tag !== 'body' && tag !== 'head';
+  const isFixedOrAbs = pos === 'fixed' || pos === 'absolute';
+  const isPotentialTrap =
+    isAfterBody ||
+    (isFixedOrAbs && (zIndex >= 50 || fixedTileClusterCount >= 6 || (!/^(div|span|a|img|p|li|ul|ol|section|article|header|footer|nav|main|aside|iframe|ins|figure|button|dialog)$/.test(tag) && !tag.includes('-'))));
+
+  if (opacity < 0.05 && !isPotentialTrap) {
+    return null;
+  }
+  if (rect.width < 28 || rect.height < 20) {
+    if (!(isPotentialTrap && rect.width >= 14 && rect.height >= 14)) return null;
+  }
+  if (rect.width > vw * 0.99 && rect.height > vh * 0.92) {
+    // Allow full-screen transparent / external-link / extreme-z clickjack overlays into the AI model!
+    const bg = style.backgroundColor || '';
+    const isTransparentFull = (bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') && (style.backgroundImage || 'none') === 'none';
+    const fullHref = tag === 'a' ? (el.getAttribute('href') || '') : (el.querySelector('a[href]')?.getAttribute('href') || '');
+    const fullHrefHost = fullHref ? safeHost(fullHref) : '';
+    const is3pFull = Boolean(fullHrefHost && getEtld1(fullHrefHost) !== pageEtld);
+    if (!(isFixedOrAbs && (is3pFull || zIndex >= 1000000 || (isTransparentFull && (opacity < 0.08 || isAfterBody))))) {
+      return null;
+    }
+  }
   let depth = 0;
   let p = el.parentElement;
   while (p && depth < 32) { depth++; p = p.parentElement; }
@@ -304,7 +331,9 @@ export function extractDomObservationFromElement(el: Element, pageEtld: string):
     siblingCount,
     siblingDissimilarity,
     hasDataAdAttr,
-    hasCanvasOrVideo: videos.length > 0 || tag === 'video' || tag === 'canvas' ? 1 : 0
+    hasCanvasOrVideo: videos.length > 0 || tag === 'video' || tag === 'canvas' ? 1 : 0,
+    isAfterBody: isAfterBody ? 1 : 0,
+    fixedTileClusterCount
   };
 }
 
@@ -394,13 +423,63 @@ export class MollyDomScanner {
     const maxPerPass = this.options.maxElementsPerPass ?? 160;
     const pageEtld = getEtld1(location.hostname);
 
-    const candidates = document.querySelectorAll('div, aside, section, iframe, ins, li, figure');
+    const candidates = document.querySelectorAll('div, aside, section, iframe, ins, li, figure, a[href]');
     const queue: Element[] = [];
-    // Prioritize freshly injected DOM nodes (e.g. dynamic floating ads/popups appended to <body>)
+    // Prioritize freshly injected DOM nodes (e.g. dynamic floating ads/popups/custom tags)
     while (this.pendingAdded.length > 0) {
       const n = this.pendingAdded.shift()!;
       if (n.isConnected) queue.push(n);
     }
+    // Include after-</body> sibling traps (direct children of <html> outside <head>/<body>)
+    if (document.documentElement) {
+      const htmlKids = document.documentElement.children;
+      for (let i = 0; i < htmlKids.length; i++) {
+        const kid = htmlKids[i];
+        const kt = kid.tagName.toLowerCase();
+        if (kt !== 'head' && kt !== 'body' && kt !== 'script' && kt !== 'style' && kt !== 'link') {
+          queue.push(kid);
+        }
+      }
+    }
+    // Include non-standard random custom tags directly under <body> (e.g. <kkgavpc>, <kbospbc>, <pt-redirect-layer>)
+    if (document.body) {
+      const bodyKids = document.body.children;
+      for (let i = 0; i < Math.min(bodyKids.length, 120); i++) {
+        const kid = bodyKids[i];
+        const kt = kid.tagName.toLowerCase();
+        if (!/^(div|span|a|img|p|ul|ol|section|article|header|footer|nav|main|aside|iframe|ins|figure|script|style|noscript|link|form|table|svg|video|canvas|dialog|h[1-6])$/.test(kt)) {
+          queue.push(kid);
+        }
+      }
+    }
+    // Pre-count fixed micro-tile clusters across pendingAdded, body direct children (where insertAdjacentHTML appends),
+    // html after-body children, and candidates (catches 4x10 opacity:0.01 & tiled base64 ad grids!)
+    const tileBuckets = new Map<string, number>();
+    const tileCounted = new Set<Element>();
+    const tileKeyOf = (el: Element): string => {
+      const cs = window.getComputedStyle(el);
+      if (cs.position !== 'fixed') return '';
+      const r = el.getBoundingClientRect();
+      if (r.width < 14 || r.height < 14 || r.width > (window.innerWidth || 1) * 0.25 || r.height > 80) return '';
+      return `${Math.round(r.width / 8)}x${Math.round(r.height / 8)}:${cs.zIndex}`;
+    };
+    const countTileEl = (el: Element): void => {
+      if (tileCounted.has(el)) return;
+      tileCounted.add(el);
+      const tk = tileKeyOf(el);
+      if (tk) tileBuckets.set(tk, (tileBuckets.get(tk) || 0) + 1);
+    };
+    for (let i = 0; i < queue.length; i++) countTileEl(queue[i]);
+    if (document.body) {
+      const bKids = document.body.children;
+      // Scan both head and tail of body children (scripts often append 40 tiles via insertAdjacentHTML('beforeend'))
+      const startTail = Math.max(0, bKids.length - 120);
+      for (let i = startTail; i < bKids.length; i++) {
+        countTileEl(bKids[i]);
+        queue.push(bKids[i]);
+      }
+    }
+    for (let i = 0; i < Math.min(candidates.length, 240); i++) countTileEl(candidates[i]);
     for (let i = 0; i < candidates.length; i++) queue.push(candidates[i]);
 
     let checked = 0;
@@ -413,17 +492,26 @@ export class MollyDomScanner {
       if (el.getAttribute('data-molly-ai-hidden') === '1') continue;
       const tag = el.tagName.toLowerCase();
       if (PROTECTED_TAGS.has(tag)) continue;
+      if (tag === 'a') {
+        const acs = window.getComputedStyle(el);
+        if (acs.position !== 'fixed' && acs.position !== 'absolute') {
+          this.scanned.add(el);
+          continue;
+        }
+      }
       // Only structural document root/native-video tag guard; all ad vs video-player & list decisions belong to the AI model!
       if (el.querySelector('main, article, nav, header, footer, video')) {
         this.scanned.add(el);
         continue;
       }
 
-      const obs = extractDomObservationFromElement(el, pageEtld);
+      const tk = tileKeyOf(el);
+      const tileCount = tk ? (tileBuckets.get(tk) || 0) : 0;
+      const obs = extractDomObservationFromElement(el, pageEtld, tileCount);
       this.scanned.add(el);
       if (!obs) continue;
 
-      // Skip only truly blank structural spacers (zero media, zero text, non-floating, no ad attrs/bg-image)
+      // Skip only truly blank structural spacers (zero media, zero text, non-floating, no ad attrs/bg-image/trap)
       if (
         obs.linkCount === 0 &&
         obs.imgCount === 0 &&
@@ -432,6 +520,8 @@ export class MollyDomScanner {
         obs.position !== 'fixed' &&
         obs.position !== 'sticky' &&
         !obs.hasDataAdAttr &&
+        !obs.isAfterBody &&
+        !(obs.fixedTileClusterCount && obs.fixedTileClusterCount >= 6) &&
         !obs.id &&
         !(obs.className && /ad|banner|sponsor|promo|slot|float|pop|tutu/i.test(obs.className))
       ) {

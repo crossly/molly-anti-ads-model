@@ -60,4 +60,14 @@ export class MollyAiNetShield {
     this.cache.set(cacheKey, decision);
     return { ...decision, cached: false };
   }
+
+  /** Evaluates a cross-origin popup / auto-redirect target URL (e.g. `onNewWindow` or script-triggered jump). */
+  public evaluateNavigation(url: string, isThirdParty: boolean): NetShieldDecision {
+    return this.evaluate(url, 'sub_frame', isThirdParty);
+  }
+
+  /** Evaluates a third-party WebSocket URL (`ws://` / `wss://`) for stealth ad payload loaders. */
+  public evaluateWebSocket(url: string, isThirdParty: boolean): NetShieldDecision {
+    return this.evaluate(url, 'websocket', isThirdParty);
+  }
 }

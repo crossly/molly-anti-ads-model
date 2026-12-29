@@ -6,13 +6,13 @@
  * 100% deterministic parity with training/features.py. Zero runtime dependencies.
  */
 
-export const NUM_DOM_FEATURES = 56;
+export const NUM_DOM_FEATURES = 62;
 export const DOM_ATTR_BUCKETS = 16384;
 export const DOM_ATTR_DIM = 48;
 export const DOM_TEXT_BUCKETS = 24576;
 export const DOM_TEXT_DIM = 48;
 
-export const NUM_NET_FEATURES = 32;
+export const NUM_NET_FEATURES = 38;
 export const NET_URL_BUCKETS = 24576;
 export const NET_URL_DIM = 48;
 
@@ -56,6 +56,8 @@ export interface DomObservation {
   siblingDissimilarity?: number;
   hasDataAdAttr?: number | boolean;
   hasCanvasOrVideo?: number | boolean;
+  isAfterBody?: number | boolean;
+  fixedTileClusterCount?: number;
 }
 
 export interface NetObservation {
@@ -107,12 +109,46 @@ const AD_TOKEN_EXACT = new Set<string>([
   'adslot', 'adunit', 'adtag', 'adsense', 'adsbygoogle', 'adnxs', 'admob',
   'doubleclick', 'googlesyndication', 'pagead', 'prebid', 'pubads', 'gpt',
   'dfp', 'taboola', 'outbrain', 'criteo', 'mgid', 'revcontent', 'popads',
-  'popunder', 'banner', 'banners', 'sponsor', 'sponsored', 'promo', 'promoted',
+  'popunder', 'clickunder', 'popcash', 'interstitial', 'banner', 'banners',
+  'sponsor', 'sponsored', 'promo', 'promoted',
   'tracker', 'tracking', 'telemetry', 'beacon', 'pixel', 'analytics', 'metrics',
   'collect', 'impression', 'impressions', 'clicktrack', 'retarget', 'rtb',
   'bidder', 'bidswitch', 'ssp', 'dsp', 'cpro', 'pos', 'tanx', 'alimama',
   'eclick', 'union', 'pangle', 'csj', 'gdt', 'miaozhen', 'cnzz', 'hm'
 ]);
+
+const STANDARD_HTML_TAGS = new Set<string>([
+  'html', 'head', 'body', 'div', 'span', 'a', 'img', 'p', 'li', 'ul', 'ol', 'dl', 'dt', 'dd',
+  'section', 'article', 'header', 'footer', 'nav', 'main', 'aside', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+  'iframe', 'video', 'audio', 'canvas', 'svg', 'path', 'g', 'rect', 'circle', 'polygon', 'line', 'polyline',
+  'style', 'script', 'noscript', 'link', 'meta', 'title', 'form', 'input', 'button', 'label', 'select', 'option',
+  'textarea', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'br', 'hr', 'b', 'i', 'em', 'strong', 'small', 'ins',
+  'figure', 'figcaption', 'source', 'picture', 'pre', 'code', 'blockquote', 'center', 'font', 'marquee', 'dialog',
+  'template', 'slot', 'time', 'mark', 'abbr', 'sub', 'sup', 'u', 's', 'del', 'details', 'summary', 'iframe'
+]);
+
+const POP_REDIRECT_PATH_RE =
+  /(?:\/(?:pu|cc|go|clk|jump|pop|popunder|clickunder|out|redir|redirect|afu\.php|zeropark|middle\.html|back\.html|sc\/\d+|d\/\d+|tag\d+\/)(?:\/|$|\?))/i;
+
+const SUSPICIOUS_REDIRECT_QUERY_KEYS = new Set<string>([
+  'zoneid', 'clickid', 'subid', 'subid1', 'subid2', 'impid', 'campaignid',
+  'agent_id', 'channelcode', 'psid', 'dpid', 'ms_rnd', 'is_not', 'ymid',
+  'var_1', 'var_2', 'var_3', 'jumpreferrer', 'pstool'
+]);
+
+const COMMON_HOST_PREFIX_RE =
+  /^(?:cdn|static|assets|media|cloud|img|video|api|edge|node|srv|proxy|mail|shop|store|news|blog|docs|help|auth|login|account|pay|mall)/i;
+const LEADING_DIGITS_ALPHA_RE = /^\d{3,}[a-z]/;
+const MIXED_DIGIT_CORE_RE = /[a-z]\d{2,}[a-z]/;
+
+function isRandomAlnumHostLabel(label: string): boolean {
+  if (label.length < 7) return false;
+  if (!HAS_DIGIT_RE.test(label) || !HAS_ALPHA_RE.test(label)) return false;
+  if (COMMON_HOST_PREFIX_RE.test(label)) return false;
+  if (LEADING_DIGITS_ALPHA_RE.test(label) || MIXED_DIGIT_CORE_RE.test(label)) return true;
+  if (label.length >= 10 && shannonEntropy(label) >= 3.0) return true;
+  return false;
+}
 
 const RESOURCE_TYPES = [
   'script', 'image', 'sub_frame', 'xhr', 'ping', 'stylesheet', 'font', 'media'
@@ -200,6 +236,16 @@ function videoAspectSimilarity(w: number, h: number): number {
 }
 
 export function extractDomAttrIds(rec: DomObservation, maxIds = 64, numBuckets = DOM_ATTR_BUCKETS): number[] {
+  const tagLower = (rec.tag || 'div').toLowerCase();
+  const posLower = (rec.position || 'static').toLowerCase();
+  const vw = Math.max(Number(rec.vw || 1), 1);
+  const vh = Math.max(Number(rec.vh || 1), 1);
+  const w = Math.max(Number(rec.w || 0), 0);
+  const h = Math.max(Number(rec.h || 0), 0);
+  const crossLinks = Math.max(Number(rec.crossOriginLinks || 0), 0);
+  const imgCount = Math.max(Number(rec.imgCount || 0), 0);
+  const textLen = Math.max(Number(rec.textLen ?? (rec.text || '').length), 0);
+
   const raw = [
     rec.tag || '',
     rec.id || '',
@@ -211,25 +257,29 @@ export function extractDomAttrIds(rec: DomObservation, maxIds = 64, numBuckets =
 
   const seen = new Set<number>();
   const ids: number[] = [];
+  const pushTok = (tok: string): boolean => {
+    const b = hashBucket(tok, numBuckets);
+    if (!seen.has(b)) {
+      seen.add(b);
+      ids.push(b);
+    }
+    return ids.length >= maxIds;
+  };
+
+  if (rec.isAfterBody && pushTok('trap:afterbody')) return ids;
+  if (!STANDARD_HTML_TAGS.has(tagLower) && !tagLower.includes('-') && pushTok('trap:randomtag')) return ids;
+  if ((posLower === 'fixed' || posLower === 'absolute') && crossLinks > 0 && textLen <= 12 && imgCount === 0 && w >= vw * 0.45 && h >= vh * 0.25 && pushTok('trap:blanket3p')) return ids;
+  if (Number(rec.fixedTileClusterCount || 0) >= 6 && pushTok('trap:tiledgrid')) return ids;
+
   const parts = raw.split(WORD_SPLIT_RE);
   for (let p = 0; p < parts.length; p++) {
     const tok = parts[p];
     if (!tok || tok.length < 2) continue;
-    const b = hashBucket('w:' + tok.slice(0, 32), numBuckets);
-    if (!seen.has(b)) {
-      seen.add(b);
-      ids.push(b);
-      if (ids.length >= maxIds) return ids;
-    }
+    if (pushTok('w:' + tok.slice(0, 32))) return ids;
     if (tok.length >= 4 && tok.length <= 24) {
       const limit = Math.min(tok.length - 2, 10);
       for (let i = 0; i < limit; i++) {
-        const gb = hashBucket('g:' + tok.slice(i, i + 3), numBuckets);
-        if (!seen.has(gb)) {
-          seen.add(gb);
-          ids.push(gb);
-          if (ids.length >= maxIds) return ids;
-        }
+        if (pushTok('g:' + tok.slice(i, i + 3))) return ids;
       }
     }
   }
@@ -374,6 +424,19 @@ export function extractDomNumeric(rec: DomObservation): Float32Array {
   out[53] = isPureSoLi;
   out[54] = isShortIndex;
   out[55] = isLargeInflowMedia;
+  const opacityVal = clamp(Number(rec.opacity ?? 1), 0, 1);
+  const isNearZeroOpOverlay = (pos === 'fixed' || pos === 'absolute') && opacityVal < 0.08 && z >= 10 ? 1 : 0;
+  const isExtremeZ = z >= 1000000 ? 1 : 0;
+  const isAfterBody = rec.isAfterBody ? 1 : 0;
+  const isCustomRandomTag = !STANDARD_HTML_TAGS.has(tag) && !tag.includes('-') ? 1 : 0;
+  const isBlanketExternalOverlay = (pos === 'fixed' || pos === 'absolute') && crossLinks > 0 && textLen <= 12 && imgCount === 0 && w >= vw * 0.45 && h >= vh * 0.25 ? 1 : 0;
+  const fixedTileCluster = Math.min(Math.log1p(Math.max(Number(rec.fixedTileClusterCount || 0), 0)) / 4, 2);
+  out[56] = isNearZeroOpOverlay;
+  out[57] = isExtremeZ;
+  out[58] = isAfterBody;
+  out[59] = isCustomRandomTag;
+  out[60] = isBlanketExternalOverlay;
+  out[61] = fixedTileCluster;
   return out;
 }
 
@@ -409,15 +472,18 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
   let path = '/';
   let query = '';
   let scheme = '';
+  let port = 0;
   try {
     const u = new URL(url);
     host = (u.hostname || '').toLowerCase();
     path = (u.pathname || '/').toLowerCase();
     query = u.search.startsWith('?') ? u.search.slice(1) : u.search;
     scheme = u.protocol.replace(/:$/, '').toLowerCase();
+    port = u.port ? Number(u.port) || 0 : 0;
   } catch {
     host = '';
     path = '/';
+    port = 0;
   }
   const queryLower = query.toLowerCase();
   const urlLower = url.toLowerCase();
@@ -439,11 +505,14 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
   }
 
   let hasTracking = 0;
+  let hasSuspRedirectQuery = 0;
   for (let i = 0; i < queryKeys.length; i++) {
     const k = queryKeys[i];
-    if (TRACKING_PARAMS.has(k) || k.startsWith('utm_')) {
+    if (!hasTracking && (TRACKING_PARAMS.has(k) || k.startsWith('utm_'))) {
       hasTracking = 1;
-      break;
+    }
+    if (!hasSuspRedirectQuery && SUSPICIOUS_REDIRECT_QUERY_KEYS.has(k)) {
+      hasSuspRedirectQuery = 1;
     }
   }
 
@@ -459,6 +528,15 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
     }
   }
   const normPath = normalizePathHashes(path);
+
+  const hasNonStandardPort = port > 0 && port !== 80 && port !== 443 ? 1 : 0;
+  const isUncommonHighPort = port >= 1024 && port !== 8080 && port !== 8443 ? 1 : 0;
+  const isWebSocket = scheme === 'ws' || scheme === 'wss' || (obs.resourceType || '').toLowerCase() === 'websocket' ? 1 : 0;
+  const hasPopRedirectPath = POP_REDIRECT_PATH_RE.test(path) ? 1 : 0;
+  let hasRandomAlnumHost = 0;
+  for (let i = 0; i < hostParts.length - 1; i++) {
+    if (isRandomAlnumHostLabel(hostParts[i])) { hasRandomAlnumHost = 1; break; }
+  }
 
   const numeric = new Float32Array(NUM_NET_FEATURES);
   numeric[0] = obs.isThirdParty ? 1 : 0;
@@ -488,6 +566,12 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
   numeric[29] = path.endsWith('.gif') || path.includes('pixel') || urlLower.includes('1x1') ? 1 : 0;
   numeric[30] = scheme === 'https' ? 1 : 0;
   numeric[31] = hasAdTok;
+  numeric[32] = hasNonStandardPort;
+  numeric[33] = isUncommonHighPort;
+  numeric[34] = isWebSocket;
+  numeric[35] = hasPopRedirectPath;
+  numeric[36] = hasSuspRedirectQuery;
+  numeric[37] = hasRandomAlnumHost;
 
   const seen = new Set<number>();
   const urlIds: number[] = [];
@@ -499,6 +583,13 @@ export function extractNetFeatures(obs: NetObservation, numBuckets = NET_URL_BUC
     }
     return urlIds.length >= 96;
   };
+
+  if (hasNonStandardPort) {
+    if (add('port:nonstd')) return { numeric, urlIds };
+    if (add('port:' + port)) return { numeric, urlIds };
+    if (isUncommonHighPort && add('port:high')) return { numeric, urlIds };
+  }
+  if (isWebSocket && add('scheme:ws')) return { numeric, urlIds };
 
   for (let i = 0; i < hostToks.length; i++) {
     if (hostToks[i].length >= 2 && add('h:' + hostToks[i].slice(0, 32))) return { numeric, urlIds };

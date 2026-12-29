@@ -114,7 +114,15 @@ def main() -> None:
             run(["colab", "exec", "-s", SESSION, "--timeout", "1500", "-f", str(ROOT / "training" / "distill_colab.py")])
 
         local_tar = models_dir / "trained_artifacts.tar.gz"
-        run(["colab", "download", "-s", SESSION, "content/trained_artifacts.tar.gz", str(local_tar)])
+        import time
+        for attempt in range(1, 6):
+            res = run(["colab", "download", "-s", SESSION, "content/trained_artifacts.tar.gz", str(local_tar)], check=False)
+            if res.returncode == 0 and local_tar.exists() and local_tar.stat().st_size > 1024:
+                break
+            if attempt == 5:
+                raise RuntimeError("Failed to download trained_artifacts.tar.gz after 5 attempts")
+            print(f"[colab-distill] Download retry {attempt}/5 in 4s...", flush=True)
+            time.sleep(4)
 
         # Remove only stale onnx files for models being replaced
         if net_only:
@@ -137,7 +145,7 @@ def main() -> None:
             if dom_m_path.exists() and (models_dir / "metrics.json").exists():
                 cur_m = json.loads((models_dir / "metrics.json").read_text(encoding="utf-8"))
                 new_m = json.loads(dom_m_path.read_text(encoding="utf-8"))
-                cur_m["version"] = "12.0.0-distilled"
+                cur_m["version"] = "13.0.0-distilled"
                 cur_m["gpu"] = new_m["gpu"]
                 cur_m["dom"] = new_m["dom"]
                 comb = cur_m["dom"]["artifact"]["bytes"] + cur_m["net"]["artifact"]["bytes"]
@@ -160,7 +168,7 @@ def main() -> None:
             if net_m_path.exists() and (models_dir / "metrics.json").exists():
                 cur_m = json.loads((models_dir / "metrics.json").read_text(encoding="utf-8"))
                 new_m = json.loads(net_m_path.read_text(encoding="utf-8"))
-                cur_m["version"] = "12.0.0-distilled"
+                cur_m["version"] = "13.0.0-distilled"
                 cur_m["gpu"] = new_m["gpu"]
                 cur_m["net"] = new_m["net"]
                 comb = cur_m["dom"]["artifact"]["bytes"] + cur_m["net"]["artifact"]["bytes"]

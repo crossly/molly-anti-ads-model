@@ -189,3 +189,87 @@ test('Guard 5: Baidu Mobile/Wide Logo, Captcha, Video Players (dm84), Auto DOM &
   });
   assert.ok(iabAdP >= dSafe, `Mobile IAB ad recall drop! Expected >= ${dSafe}, got ${iabAdP.toFixed(4)}`);
 });
+
+test('Guard 6: Mobile Clickjack Traps, High-Port Redirects & Stealth WebSockets vs Benign Hidden UI / WS (v13)', () => {
+  // 1. Net: zero-shot held-out high-port redirects, popunders & stealth WebSockets must block at Safe
+  const hijackNetPos = [
+    ['https://www.hm9988t.vip:9527/', 'sub_frame'],
+    ['https://www.ha1476t.vip:9527/', 'sub_frame'],
+    ['wss://6bccebb2f7edbd929gw.06k3zie.com:20095/8063', 'websocket'],
+    ['https://17985135000008063gc.qiq15od.com:8005/cc/8063?abc=defgh&is_not=1&target=1', 'sub_frame'],
+    ['https://298063g.82gd88v.com:8005/sc/8063?n=smlhsjnm', 'script'],
+    ['https://mb35c69e.fkl28l39c.cc:17888/?agent_id=101201', 'sub_frame'],
+    ['https://www.plpyvxfgxbz6nuhh.app:20110/js/in-static.js', 'script'],
+    ['https://s8ey.com/afu.php?zoneid=12347303&var=11234240&rb=PPzK9nIg7DDnQEGpmXo', 'sub_frame'],
+    ['https://cerdma.com/pu/?psid=ed_dbpmp0ww&utm_source=tr&utm_medium=network&ms_rnd=1234', 'sub_frame'],
+    ['https://djedforce.net/go/3536389?ref=&subid1=&subid2=dm233.me', 'sub_frame']
+  ];
+  for (const [url, rt] of hijackNetPos) {
+    const p = netModel.predictProbability({ url, resourceType: rt, isThirdParty: 1 });
+    assert.ok(p >= nSafe, `v13 Hijack Net miss! Expected >= ${nSafe} for ${url}, got ${p.toFixed(4)}`);
+  }
+
+  // 2. Net: benign WebSockets, enterprise :8443 APIs & streaming players must stay low-score ALLOW
+  const hijackNetNeg = [
+    ['wss://ws-ap1.pusher.com/app/a1b2c3d4e5f60718?protocol=7&client=js', 'websocket'],
+    ['wss://broadcastlv.chat.bilibili.com/sub', 'websocket'],
+    ['wss://gateway.discord.gg/?v=10&encoding=json', 'websocket'],
+    ['https://api.microsoft.com:8443/v2/status/health', 'xhr'],
+    ['https://hhjx.hhplayer.com/?url=8EF5DD074A874CF97B418863F43E8D0B', 'sub_frame'],
+    ['https://registry.npmmirror.com/artplayer/5.4.0/files/dist/artplayer.legacy.js', 'script'],
+    ['https://svip.tyghyj.com/wug/cloud/flv/f54b6938fd1fcc6bb6647d04880b2bb9/13322ff27799301eb52e1e3ace737278/6b3344de348b3.m3u8?auth_key=1798522082-0-0-0123456789abcdef', 'xhr']
+  ];
+  for (const [url, rt] of hijackNetNeg) {
+    const p = netModel.predictProbability({ url, resourceType: rt, isThirdParty: 1 });
+    assert.ok(p < 0.25, `v13 Benign WS/Player FP! Expected < 0.25 for ${url}, got ${p.toFixed(4)}`);
+  }
+
+  // 3. DOM: after-body traps, 4x10 low-opacity/base64 tiles, random custom tags & fullscreen 3P blanket links must hide at Safe
+  const domTrapPos = [
+    ['after-body trap', { viewport: 'mobile', vw: 390, vh: 844, tag: 'div', id: 'kFLQIIh_10', x: 351, y: 629, w: 39, h: 91, position: 'fixed', zIndex: 2147483646, opacity: 1, isAfterBody: 1, fixedTileClusterCount: 10, depth: 1, siblingCount: 10 }],
+    ['4x10 opacity:0.01 tile', { viewport: 'mobile', vw: 390, vh: 844, tag: 'div', x: 0, y: 813, w: 37, h: 31, position: 'fixed', zIndex: 100, opacity: 0.01, isAfterBody: 0, fixedTileClusterCount: 40, depth: 2, siblingCount: 40 }],
+    ['random tag <kkgavpc>', { viewport: 'mobile', vw: 390, vh: 844, tag: 'kkgavpc', x: 10, y: 200, w: 98, h: 98, position: 'fixed', zIndex: 2147483647, opacity: 1, linkCount: 1, crossOriginLinks: 1, links: 'https://jjfjtz.jjwdo3c.com/c.php?id=2662' }],
+    ['fullscreen <a> blanket 3P', { viewport: 'mobile', vw: 390, vh: 844, tag: 'a', x: 0, y: 0, w: 390, h: 844, position: 'absolute', zIndex: 0, opacity: 1, linkCount: 1, crossOriginLinks: 1, hasTargetBlank: 1, textLen: 0, imgCount: 0, links: 'https://ctjdmar.com/?params=tr' }],
+    ['<pt-redirect-layer> 3P', { viewport: 'mobile', vw: 390, vh: 844, tag: 'pt-redirect-layer', x: 0, y: 0, w: 390, h: 844, position: 'absolute', zIndex: 0, opacity: 1, linkCount: 1, crossOriginLinks: 1, textLen: 0, imgCount: 0, links: 'https://ctjdmar.com/?params=tr' }]
+  ];
+  for (const [name, obs] of domTrapPos) {
+    const p = domModel.predictProbability(obs);
+    assert.ok(p >= dSafe, `v13 DOM Trap miss! Expected >= ${dSafe} for ${name}, got ${p.toFixed(4)}`);
+  }
+
+  // 4. DOM: benign hidden UI (opacity:0 back-to-top) & hyphenated Web Components must stay below Aggressive
+  const domHardNeg = [
+    ['hongxiu opacity:0 back-to-top', { viewport: 'mobile', vw: 390, vh: 844, tag: 'a', id: 'gotop', className: 'back-top', x: 330, y: 760, w: 46, h: 46, position: 'fixed', zIndex: 100, opacity: 0, linkCount: 1, crossOriginLinks: 0, text: '' }],
+    ['dreametrip <video-cover>', { viewport: 'mobile', vw: 390, vh: 844, tag: 'video-cover', className: 'player-wrap', x: 0, y: 80, w: 338, h: 188, position: 'absolute', zIndex: 1, opacity: 1, hasCanvasOrVideo: 1 }],
+    ['uni-swiper-item', { viewport: 'mobile', vw: 390, vh: 844, tag: 'uni-swiper-item', className: 'swiper-item', x: 0, y: 120, w: 390, h: 200, position: 'relative', zIndex: 0, opacity: 1, imgCount: 1, imgAreaRatio: 0.9 }]
+  ];
+  for (const [name, obs] of domHardNeg) {
+    const p = domModel.predictProbability(obs);
+    assert.ok(p < dAgg, `v13 Benign Hidden UI / WebComp FP! Expected < ${dAgg} for ${name}, got ${p.toFixed(4)}`);
+  }
+});
+
+test('Guard 7: Benign Cross-Origin Navigations (Short Links, Cloud Shares, PaaS Previews, OAuth, NAS)', () => {
+  const benignNavs = [
+    'https://youtu.be/dQw4w9WgXcQ',
+    'https://t.co/AbCdEfGhIj',
+    'https://dwz.cn/12345678',
+    'https://pr-1234-myapp-7a8b9c1d.vercel.app/',
+    'https://bit.ly/3xYzAbC',
+    'https://m.tb.cn/h.5abcdef?tk=123456',
+    'https://pan.quark.cn/s/123456789abc',
+    'https://8f3a9c12b4e7.ngrok-free.app/webhook/test',
+    'https://pr-1234-myapp-7a8b9c1d.vercel.app/api/auth/callback?code=abc123def456&state=xyz789',
+    'https://mp.weixin.qq.com/s/AbCdEfGhIjKlMnOpQrStUv',
+    'https://u.jd.com/1234567',
+    'http://xhslink.com/a/1234567890ab',
+    'https://nas.myfamily.synology.me:5001/',
+    'https://b23.tv/BV1xx411c7mD',
+    'https://pan.baidu.com/s/1abcDEF23456789?pwd=moly',
+    'https://a1b2c3d4e5.pages.dev/docs'
+  ];
+  for (const url of benignNavs) {
+    const p = netModel.predictProbability({ url, resourceType: 'sub_frame', isThirdParty: 1 });
+    assert.ok(p < nBal, `Benign Navigation FP! Expected < ${nBal} for ${url}, got ${p.toFixed(4)}`);
+  }
+});

@@ -330,8 +330,10 @@ export class MollyNetModel {
   }
 
   public predictProbability(obs: NetObservation): number {
-    const { numeric, urlIds } = extractNetFeatures(obs, this.urlBuckets);
-    for (let i = 0; i < numeric.length; i++) {
+    const { numeric: rawFull, urlIds } = extractNetFeatures(obs, this.urlBuckets);
+    const nFeat = this.mean.length;
+    const numeric = rawFull.length === nFeat ? rawFull : rawFull.slice(0, nFeat);
+    for (let i = 0; i < nFeat; i++) {
       numeric[i] = (numeric[i] - this.mean[i]) / this.std[i];
     }
 
